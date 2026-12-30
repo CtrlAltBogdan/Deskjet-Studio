@@ -1,0 +1,43 @@
+Deskjet Studio for macOS • 2026
+Independent port. No affiliation with or endorsement by HP.
+This application is free software under GPL version 2 or later.
+Provided without warranty. See GPL.txt (HPLIP COPYING).
+Corresponding source and build scripts accompany the app in the disk image.
+
+Modified for macOS on 2026-12-30. Swift implementation in Device.swift
+adapts HPLIP 3.26.6 base/maint.py, device.py, pml.py, status.py, codes.py,
+prnt/pcl.py and data/models/models.dat. Original HPLIP control document
+data/ps/clean_page.pdf.gz is included uncompressed as Clean.pdf.
+(c) Copyright 2003-2015 HP Development Company, L.P.
+Authors include Don Welch, Narla Naga Samrat Chowdary, Yashwant Kumar Sahu.
+https://sourceforge.net/projects/hplip/files/hplip/3.26.6/
+The system CUPS and third-party Gutenprint packages are not redistributed.
+
+Dynamically linked libusb 1.0.30 available under LGPL 2.1 or later.
+Full upstream source included as Upstream/usb.tar.bz2. See LGPL.txt.
+ * Public libusb header file
+ * Copyright © 2001 Johannes Erdfelt <johannes@erdfelt.com>
+ * Copyright © 2007-2008 Daniel Drake <dsd@gentoo.org>
+ * Copyright © 2012 Pete Batard <pete@akeo.ie>
+ * Copyright © 2012-2023 Nathan Hjelm <hjelmn@cs.unm.edu>
+ * Copyright © 2014-2020 Chris Dickens <christopher.a.dickens@gmail.com>
+
+HPLIP USB reference io/hpmud/musb.c
+  (c) 2010 - 2014 Copyright HP Development Company, LP
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies
+  of the Software, and to permit persons to whom the Software is furnished to do
+  so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+  FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+  COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+  IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+  WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

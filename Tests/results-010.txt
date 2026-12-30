@@ -1,0 +1,28 @@
+HP DeskJet 980C - CUPS+Gutenprint v5.3.5 52
+["Resolution": "301x300dpi", "MediaType": "Plain", "StpQuality": "High", "StpiShrinkOutput": "Crop", "StpColorPrecision": "Best", "ColorModel": "RGB", "StpImageType": "TextGraphics", "PageSize": "A4", "Duplex": "None", "StpDitherAlgorithm": "EvenTone"]
+C   191   σH 0.0   σV 0.0   Evenness 100.0%
+M   153   σH 0.0   σV 0.0   Evenness 100.0%
+Y   247   σH 0.0   σV 0.0   Evenness 100.0%
+K   230   σH 0.0   σV 0.0   Evenness 100.0%
+C   0   σH 0.0   σV 0.0   Weak or missing
+M   135   σH 48.9   σV 0.0   Evenness 63.9%, Horizontal bands
+Y   247   σH 0.0   σV 0.0   Evenness 100.0%
+K   230   σH 0.0   σV 0.0   Evenness 100.0%
+Check nozzles
+Try profile
+Round trip public.png
+Round trip public.jpeg
+Round trip public.tiff
+Round trip public.heic
+Round trip public.avif
+Round trip public.jpeg-2000
+Round trip com.microsoft.bmp
+K [1804384, 0, 0, 0]
+MY [0, 0, 96954, 117724]
+High [1119087, 2007142, 2035364, 1997285]
+Standard [287855, 511618, 519523, 509181]
+Plane 0 [0, 603687, 0, 0]
+Plane 1 [0, 0, 476003, 0]
+Plane 2 [0, 0, 0, 542286]
+Plane 3 [1696270, 0, 0, 0]
+PASS

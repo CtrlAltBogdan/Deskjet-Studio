@@ -1,0 +1,15 @@
+.DS_Store
+*.app/
+*.o
+*.dmg
+*.log
+Release*/
+Upstream/hplip-*/
+Upstream/libusb-*/
+Tests/*.prn
+Tests/*.pcl
+Tests/Chart.pdf
+Tests/image.png
+Tests/target
+Tests/run
+issues

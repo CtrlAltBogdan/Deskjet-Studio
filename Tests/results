@@ -1,0 +1,20 @@
+Draft
+DEBUG: HWResolution = [ 150 150 ]
+DEBUG: Gutenprint:   Set special string PrintingMode to Color
+  122974 Tests/Draft.pcl
+Standard
+DEBUG: HWResolution = [ 300 300 ]
+DEBUG: Gutenprint:   Set special string PrintingMode to Color
+ 1079186 Tests/Standard.pcl
+High
+DEBUG: HWResolution = [ 600 600 ]
+DEBUG: Gutenprint:   Set special string PrintingMode to Color
+ 3992114 Tests/High.pcl
+Anti-Banding
+DEBUG: HWResolution = [ 600 600 ]
+DEBUG: Gutenprint:   Set special string PrintingMode to Color
+ 3964184 Tests/Anti-Banding.pcl
+Black
+DEBUG: HWResolution = [ 600 600 ]
+DEBUG: Gutenprint:   Set special string PrintingMode to BW
+  302566 Tests/Black.pcl

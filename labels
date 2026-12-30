@@ -1,0 +1,264 @@
+Print|Печать|Друк|Drucken
+Queue|Очередь|Черга|Warteschlange
+Cartridges|Картриджи|Картриджі|Patronen
+Print defects|Качество печати|Якість друку|Druckqualität
+Paper feed|Подача бумаги|Подавання паперу|Papiereinzug
+Diagnostics|Диагностика|Діагностика|Diagnose
+Open|Открыть|Відкрити|Öffnen
+Refresh|Обновить|Оновити|Aktualisieren
+Save PDF|Сохранить PDF|Зберегти PDF|PDF sichern
+Quit|Завершить|Завершити|Beenden
+No progress|Нет изменений более 3 минут|Без змін понад 3 хвилини|Über 3 Minuten ohne Fortschritt
+Continue|Продолжить|Продовжити|Weiter
+Stop sequence|Остановить серию|Зупинити серію|Serie stoppen
+Print again?|Повторить отправку?|Надіслати повторно?|Erneut senden?
+Cancel|Отменить|Скасувати|Abbrechen
+Drop documents|Перетащите документы сюда|Перетягніть документи сюди|Dokumente hier ablegen
+Profile|Профиль|Профіль|Profil
+My profiles|Мои профили|Мої профілі|Meine Profile
+Name|Название|Назва|Name
+Save|Сохранить|Зберегти|Speichern
+Pages|Страницы|Сторінки|Seiten
+Range|Диапазон|Діапазон|Bereich
+All|Все|Усі|Alle
+Odd|Нечётные|Непарні|Ungerade
+Even|Чётные|Парні|Gerade
+Copies|Копии|Копії|Kopien
+Reverse|Обратный порядок|Зворотний порядок|Rückwärts
+Feed|Подача|Подавання|Einzug
+Batch|Пакет|Пакет|Stapel
+One by one|По одной странице|По сторінці|Einzeln
+Manual feed|Ручная подача|Ручне подавання|Manueller Einzug
+Manual duplex|Ручной дуплекс|Ручний дуплекс|Manueller Duplexdruck
+Layout|Макет|Макет|Layout
+Landscape|Альбомная|Альбомна|Querformat
+Auto rotate|Автоповорот|Автоповорот|Automatisch drehen
+Fit|Вписать в лист|Вмістити на аркуші|Einpassen
+Per sheet|На листе|На аркуші|Pro Blatt
+Photo box|Рамка фото|Рамка фото|Fotoformat
+Off|Выкл.|Вимк.|Aus
+Margins|Поля|Поля|Ränder
+Advanced|Дополнительно|Додатково|Erweitert
+RGB ICC for images|RGB ICC для изображений|RGB ICC для зображень|RGB-ICC für Bilder
+Economy|Экономичный|Економний|Sparmodus
+Documents|Документы|Документи|Dokumente
+Black text|Чёткий чёрный текст|Чіткий чорний текст|Schwarztext
+Colour|Цветные документы|Кольорові документи|Farbdokumente
+High quality|Максимальное качество|Найвища якість|Höchste Qualität
+Photos|Фотографии|Фотографії|Fotos
+Nozzle check|Проверка сопел|Перевірка сопел|Düsentest
+Custom|Пользовательский|Власний|Benutzerdefiniert
+Media Size|Формат|Формат|Format
+Media Type|Тип бумаги|Тип паперу|Papiertyp
+Print Quality|Качество|Якість|Qualität
+Resolution|Разрешение|Роздільність|Auflösung
+Color Model|Цвет|Колір|Farbmodell
+Image Type|Содержимое|Вміст|Bildtyp
+Density|Плотность чернил|Щільність чорнила|Tintendichte
+Color Correction|Цветокоррекция|Корекція кольору|Farbkorrektur
+Brightness|Яркость|Яскравість|Helligkeit
+Contrast|Контраст|Контраст|Kontrast
+Saturation|Насыщенность|Насиченість|Sättigung
+2-Sided Printing|Дуплекс|Дуплекс|Duplex
+Clean 1|1 · Очистка|1 · Очищення|1 · Reinigen
+Deep clean 2|2 · Глубокая очистка|2 · Глибоке очищення|2 · Tiefenreinigung
+Maximum clean 3|3 · Максимальная очистка|3 · Максимальне очищення|3 · Intensivreinigung
+Align cartridges|Выровнять картриджи|Вирівняти картриджі|Patronen ausrichten
+No device status|Нет ответа USB|Немає відповіді USB|Keine USB-Antwort
+Idle|Свободен|Вільний|Bereit
+Busy|Занят|Зайнятий|Beschäftigt
+Printing|Печать на устройстве|Друк на пристрої|Druckt
+I/O stalled|Сбой обмена|Збій обміну|E/A blockiert
+Drying|Сушка|Сушіння|Trocknen
+Load paper|Загрузите бумагу|Завантажте папір|Papier einlegen
+Paper jam|Замятие|Зминання|Papierstau
+Carriage stalled|Каретка заблокирована|Каретку заблоковано|Wagen blockiert
+Feed stalled|Подача остановлена|Подавання зупинено|Einzug blockiert
+Cartridge error|Ошибка картриджа|Помилка картриджа|Patronenfehler
+Paper size mismatch|Неверный формат|Хибний формат|Falsches Format
+Out of ink|Нет чернил|Немає чорнила|Tinte leer
+Device status|Код принтера|Код принтера|Gerätestatus
+Waiting|Ожидание|Очікування|Wartet
+Held|Удержано|Утримано|Angehalten
+Processing|Обработка CUPS|Обробка CUPS|In Bearbeitung
+Stopped|Остановлено|Зупинено|Gestoppt
+Cancelled|Отменено|Скасовано|Abgebrochen
+Aborted|Прервано|Перервано|Fehlgeschlagen
+CUPS completed|CUPS завершил задание|CUPS завершив завдання|CUPS-Auftrag beendet
+Unknown|Неизвестно|Невідомо|Unbekannt
+Check queue|Проверьте очередь|Перевірте чергу|Warteschlange prüfen
+Check history|Нет данных о задании. Проверьте историю.|Немає даних про завдання. Перевірте історію.|Auftragsdaten fehlen. Verlauf prüfen.
+Already open|Файл уже открыт|Файл уже відкрито|Bereits geöffnet
+Sent to CUPS|Передано CUPS|Передано CUPS|An CUPS gesendet
+Restart app|Перезапустите приложение|Перезапустіть програму|App neu starten
+Pause|Пауза|Пауза|Anhalten
+Resume|Возобновить|Відновити|Fortsetzen
+Resume as admin|Включить с правами администратора|Увімкнути як адміністратор|Als Admin fortsetzen
+History|История|Історія|Verlauf
+Check installation|Проверьте установку|Перевірте встановлення|Sitz prüfen
+Wrong cartridge|Неверный картридж|Хибний картридж|Falsche Patrone
+Failed|Неисправен|Несправний|Defekt
+CMYK test|Открыть тест CMYK|Відкрити тест CMYK|CMYK-Test öffnen
+Black test|Тест чёрного|Тест чорного|Schwarztest
+Symptom|Симптом|Симптом|Symptom
+Multiple sheets|Захват нескольких листов|Захоплення кількох аркушів|Mehrfacheinzug
+No pickup|Нет захвата|Немає захоплення|Kein Einzug
+Skew|Перекос|Перекіс|Schieflauf
+Result|Результат|Результат|Ergebnis
+Fixed|Работает|Працює|Funktioniert
+Only stack|Сбой только со стопкой|Збій лише зі стосом|Nur im Stapel
+Single fails|Сбой с одним листом|Збій з одним аркушем|Auch einzeln
+Manual|Руководство|Посібник|Handbuch
+Serial verified|Серийный номер совпадает|Серійний номер збігається|Seriennummer bestätigt
+Check USB|Проверьте USB и очередь|Перевірте USB і чергу|USB und Warteschlange prüfen
+Reconnect|Открыть USB заново|Відкрити USB знову|USB neu öffnen
+Printer settings|Настройки принтера|Параметри принтера|Druckereinstellungen
+Set up queue|Создать очередь|Створити чергу|Warteschlange einrichten
+Notifications|Уведомления|Сповіщення|Mitteilungen
+Log|Журнал|Журнал|Protokoll
+Show in Finder|Показать в Finder|Показати у Finder|Im Finder anzeigen
+Before|До обслуживания|До обслуговування|Vorher
+After|После обслуживания|Після обслуговування|Nachher
+Analyze|Анализ|Аналіз|Analysieren
+Reset|Сброс|Скинути|Zurücksetzen
+Missing|Нет цвета|Бракує кольору|Fehlend
+Bands|Полосы|Смуги|Streifen
+Smearing|Смазывание|Розмазування|Verschmiert
+Offset|Смещение|Зсув|Versatz
+Weak or missing|Слабый или отсутствует|Слабкий або відсутній|Schwach oder fehlt
+Horizontal bands|Горизонтальные полосы|Горизонтальні смуги|Querstreifen
+Vertical bands|Вертикальные полосы|Вертикальні смуги|Längsstreifen
+Possible offset|Возможен сдвиг|Можливий зсув|Versatz möglich
+Check crosses|Проверьте кресты|Перевірте хрести|Kreuze prüfen
+Cannot open file|Не удалось открыть файл|Не вдалося відкрити файл|Datei nicht lesbar
+PDF error|Ошибка PDF|Помилка PDF|PDF-Fehler
+Check page range|Проверьте диапазон страниц|Перевірте діапазон сторінок|Seitenbereich prüfen
+Check PPD|Проверьте PPD|Перевірте PPD|PPD prüfen
+Margins too large|Слишком большие поля|Завеликі поля|Ränder zu breit
+RGB ICC error|Ошибка профиля RGB ICC|Помилка профілю RGB ICC|Fehler im RGB-ICC-Profil
+Weight note|Weight is a loading note only. Check the paper pack.|Плотность сохранится как памятка. Сверьте с упаковкой.|Щільність збережеться як підказка. Звірте з пакованням.|Grammatur nur als Ladehinweis. Packung prüfen.
+Limits|No borderless, direction or pass controls. Gray cannot guarantee K alone. Duplex requires the rear module.|Нет печати без полей, управления направлением и проходами. Gray не гарантирует только K. Для дуплекса нужен задний модуль.|Немає друку без полів, керування напрямком і проходами. Gray не гарантує лише K. Для дуплексу потрібен задній модуль.|Kein Randlosdruck, keine Richtungs- oder Durchgangswahl. Gray garantiert kein reines K. Duplex benötigt das Modul.
+Wait info|Wait for CUPS and USB idle. This cannot fix pickup wear.|Ожидание CUPS и готовности USB не устраняет износ механизма.|Очікування CUPS і готовності USB не усуває знос механізму.|Wartet auf CUPS und USB. Verschleiß bleibt bestehen.
+Load one sheet|Load one sheet face down.|Загрузите один лист стороной для печати вниз.|Вкладіть один аркуш боком для друку вниз.|Ein Blatt mit Druckseite nach unten einlegen.
+Reload back|Wait for ejection and drying. Turn over along the long edge. Blank side down, same top edge first.|Дождитесь выхода и высыхания листа. Переверните по длинной стороне. Чистая сторона вниз, верхний край снова вперёд.|Дочекайтеся виходу й висихання. Переверніть уздовж довгого краю. Чистий бік униз, верхній край знову вперед.|Ausgabe und Trocknen abwarten. An langer Kante wenden. Leere Seite unten, Oberkante zuerst.
+Require idle|Check USB serial, paper and queue. Wait for idle and check existing jobs before retrying.|Проверьте USB, бумагу и очередь. Дождитесь готовности и проверьте задания перед повтором.|Перевірте USB, папір і чергу. Дочекайтеся готовності й перевірте завдання перед повтором.|USB, Papier und Aufträge prüfen. Vor Wiederholung Bereitschaft abwarten.
+USB recovery|If sending fails, check the last sheet and pending jobs. Reconnect USB directly, refresh, then resume the queue once. Do not resubmit.|Если не удаётся отправить данные, проверьте последний лист и задания. Переподключите USB напрямую, обновите статус и один раз возобновите очередь. Не отправляйте документ заново.|Якщо дані не передаються, перевірте останній аркуш і завдання. Під’єднайте USB напряму, оновіть стан і раз відновіть чергу. Не надсилайте документ повторно.|Bei Sendefehler Blatt und Aufträge prüfen. USB direkt neu verbinden, aktualisieren, einmal fortsetzen. Nicht erneut senden.
+CUPS note|CUPS may combine filtering and USB transfer. Completion does not confirm paper output. Check the tray.|CUPS может объединять обработку и передачу по USB. Завершение задания не подтверждает выход листа. Проверьте лоток.|CUPS може об’єднувати обробку й передачу USB. Завершення завдання не підтверджує вихід аркуша. Перевірте лоток.|CUPS kann Filterung und USB-Übertragung zusammenfassen. Abschluss bestätigt keine Blattausgabe. Fach prüfen.
+Ink estimate|Printer estimates. A dash means no reliable reading.|Оценка принтера. Прочерк означает отсутствие надёжных данных.|Оцінка принтера. Риска означає брак надійних даних.|Schätzung des Druckers. Strich bei fehlenden Werten.
+Clean warning|Start with 1. Inspect a test before each next level. Stop if good or if nothing changes after level 3.|Начните с 1. Между этапами проверяйте тест. Остановитесь при улучшении до нормы или после третьего уровня.|Почніть з 1. Між етапами перевіряйте тест. Зупиніться за нормальної якості або після рівня 3.|Mit 1 beginnen. Nach jedem Schritt testen. Bei guter Qualität oder nach Stufe 3 aufhören.
+Confirm service|Load plain paper. This consumes ink and may print a sheet. Run once?|Загрузите обычную бумагу. Процедура расходует чернила и может напечатать лист. Выполнить один раз?|Вкладіть звичайний папір. Процедура витрачає чорнило й може надрукувати аркуш. Виконати один раз?|Normalpapier einlegen. Verbraucht Tinte und eventuell Papier. Einmal ausführen?
+Test note|Replaces the current list in preview only. Inspect fine lines, smooth ramps, solids and crosses.|Заменяет список в предпросмотре. Проверьте тонкие линии, плавность градиентов, заливки и кресты.|Замінює список у перегляді. Перевірте тонкі лінії, градієнти, заливки й хрести.|Ersetzt die Vorschauliste. Linien, Verläufe, Flächen und Kreuze prüfen.
+Mechanism|Pickup rollers advance the sheet. The separator holds the rest. No double-feed sensor is exposed.|Ролики захватывают лист, площадка отделения удерживает остальные. Данных о двойном захвате нет.|Ролики захоплюють аркуш, майданчик відділення утримує решту. Даних про подвійне захоплення немає.|Rollen ziehen das Blatt ein. Das Trennpolster hält weitere Blätter zurück. Keine Doppelbogenmeldung.
+Paper trial|Try one fresh flat sheet, then five identical sheets. Align edges and set guides without bending paper.|Проверьте один ровный сухой лист, затем пять одинаковых. Выровняйте стопку и придвиньте направляющие без изгиба бумаги.|Перевірте один рівний сухий аркуш, тоді п’ять однакових. Вирівняйте стос і підсуньте напрямні без згинання.|Ein trockenes Blatt, dann fünf gleiche testen. Kanten ausrichten, Führungen locker anlegen.
+Clear jam|Stop the queue. Power off, unplug, open rear door or duplexer. Gently remove paper and scraps from the rear. Stop if stuck.|Остановите очередь. Выключите принтер, отключите питание, откройте заднюю дверцу или дуплексер. Осторожно выньте бумагу и обрывки сзади. При сопротивлении остановитесь.|Зупиніть чергу. Вимкніть принтер, від’єднайте живлення, відкрийте задні дверцята або дуплексер. Обережно вийміть папір і клаптики ззаду. Не тягніть силоміць.|Warteschlange anhalten. Ausschalten, Netzstecker ziehen. Hintere Klappe oder Duplexmodul öffnen. Papier und Reste hinten vorsichtig entfernen. Keine Gewalt.
+Keep dry|Use dry stock from one pack. Avoid overfilling.|Используйте сухую бумагу одной партии. Не переполняйте лоток.|Беріть сухий папір однієї партії. Не переповнюйте лоток.|Trockenes Papier einer Packung verwenden. Fach nicht überfüllen.
+Separator|If a fresh stack still doubles, have the separator and pickup pressure checked.|Если новая пачка тоже подаётся по несколько листов, нужна проверка площадки отделения и прижима.|Якщо зі свіжим папером також захоплює кілька аркушів, перевірте майданчик відділення й притиск у сервісі.|Bei Mehrfacheinzug mit neuem Papier Trennpolster und Anpressdruck prüfen lassen.
+Guide|Check both guides, scraps and uneven roller grip.|Проверьте обе направляющие, обрывки и равномерность захвата роликами.|Перевірте обидві напрямні, клаптики та рівномірність захоплення.|Führungen, Papierreste und ungleichen Rollengriff prüfen.
+Rollers|Suspect dirty or worn rollers, obstruction or pickup actuator. Service if persistent.|Возможны загрязнение или износ роликов, препятствие или сбой привода захвата. При повторении обратитесь в сервис.|Можливі бруд чи знос роликів, перешкода або збій приводу. Якщо повториться, зверніться до сервісу.|Rollen, Blockade oder Einzugsantrieb prüfen. Bei Wiederholung Service kontaktieren.
+Maintenance|Power off with the button and unplug. Wipe accessible rubber rollers with a lint-free cloth barely damp with distilled water. Avoid solvents and force. Let dry completely and refit the rear door or module.|Выключите кнопкой и выньте вилку. Доступную резину роликов протрите безворсовой тканью, слегка смоченной дистиллированной водой. Без растворителей и усилия. Полностью высушите и установите дверцу или модуль.|Вимкніть кнопкою й витягніть вилку. Гуму доступних роликів протріть безворсовою тканиною, ледь зволоженою дистильованою водою. Без розчинників і зусиль. Висушіть і встановіть дверцята чи модуль.|Ausschalten und Netzstecker ziehen. Erreichbare Gummirollen mit einem fusselfreien, mit destilliertem Wasser leicht angefeuchteten Tuch abwischen. Keine Lösungsmittel oder Gewalt. Trocknen lassen und Klappe oder Modul einsetzen.
+Mechanical limits|No verified PML roller cleaning or pressure adjustment. Single-sheet mode only limits the stack.|Команды PML для очистки роликов и изменения прижима не подтверждены. Подача по листу лишь ограничивает стопку.|Команди PML для очищення роликів і зміни притиску не підтверджені. Подавання по аркушу лише обмежує стос.|Keine bestätigte PML-Rollenreinigung oder Druckeinstellung. Einzelblattbetrieb begrenzt nur den Stapel.
+Scan instructions|Use this CMYK test only. Keep the arrow up, camera parallel. Drag across the outer frame from corner to corner in each image.|Только тест CMYK этого приложения. Стрелка вверх, камера параллельна листу. На каждом снимке протяните рамку от угла до угла внешнего контура.|Лише тест CMYK цієї програми. Стрілка вгору, камера паралельна аркушу. На кожному фото виділіть зовнішню рамку від кута до кута.|Nur diesen CMYK-Test verwenden. Pfeil nach oben, Kamera parallel. Außenrahmen in jedem Bild von Ecke zu Ecke markieren.
+Scan limits|Signal and row/column deviations (σH/σV). Compare under identical lighting. Shadows, tilt and colour conversion can mimic defects. Individual nozzles cannot be identified.|Сигнал и разброс по строкам и столбцам (σH/σV). Сравнивайте при одинаковом свете. Тени, наклон и цветокоррекция искажают результат. Отдельные сопла не идентифицируются.|Сигнал і розкид за рядками та стовпцями (σH/σV). Порівнюйте за однакового світла. Тіні, нахил і корекція кольору спотворюють результат. Окремі сопла не визначаються.|Signal und Streuung nach Zeilen und Spalten (σH/σV). Bei gleichem Licht vergleichen. Schatten, Neigung und Farbkorrektur verfälschen Werte. Einzelne Düsen sind nicht bestimmbar.
+Check nozzles|Check line gaps and ink. Try clean 1, then retest. Persistent gaps suggest dried or damaged nozzles. Check the cartridge.|Проверьте разрывы линий и чернила. Очистка 1, затем повторный тест. Стойкие пропуски возможны при засохших или повреждённых соплах. Проверьте картридж.|Перевірте розриви ліній і чорнило. Очищення 1, тоді повторний тест. Стійкі пропуски можливі через засохлі чи пошкоджені сопла. Перевірте картридж.|Linienlücken und Tinte prüfen. Stufe 1, erneut testen. Bleibende Lücken deuten auf trockene oder defekte Düsen. Patrone prüfen.
+Try profile|Compare Standard with High + EvenTone on the same plain paper. Leave density at driver default first.|Сравните Standard и High + EvenTone на одной бумаге Plain. Начните со штатной плотности чернил.|Порівняйте Standard і High + EvenTone на одному папері Plain. Почніть зі штатної щільності чорнила.|Standard mit High + EvenTone auf demselben Normalpapier vergleichen. Zunächst Standarddichte verwenden.
+Dry advice|Check media and drying time. Try one lower density step and compare.|Проверьте тип бумаги и время высыхания. Снизьте плотность чернил на один шаг и сравните.|Перевірте тип паперу й час висихання. Зменште щільність чорнила на крок і порівняйте.|Papiertyp und Trockenzeit prüfen. Dichte eine Stufe senken und vergleichen.
+USB transfer|Передача по USB|Передавання USB|USB-Übertragung
+Filtering|Обработка драйвером|Обробка драйвером|Treiberverarbeitung
+Filter progress|Обработка страницы|Обробка сторінки|Seitenverarbeitung
+Pen warning|The printer reports a cartridge fault. Ink estimates do not rule it out. If the cartridge light flashes, open the top cover, wait until the carriage stops and check the symbol under the yellow arrow. Verify HP 45 and HP 78 are seated and latched. Close the cover. Do not retry a queued job.|Принтер сообщил об ошибке картриджа. Оценка чернил её не исключает. Если мигает индикатор картриджей, откройте крышку, дождитесь остановки каретки и посмотрите, на какой значок указывает жёлтая стрелка. Проверьте посадку и защёлки HP 45 и HP 78. Закройте крышку. Не дублируйте задание.|Принтер повідомив про помилку картриджа. Оцінка чорнила її не виключає. Якщо блимає індикатор картриджів, відкрийте кришку, дочекайтеся зупинки каретки й перевірте значок під жовтою стрілкою. Перевірте фіксацію HP 45 та HP 78. Закрийте кришку. Не дублюйте завдання.|Patronenfehler trotz Tintenanzeige möglich. Blinkt die Patronenleuchte, Deckel öffnen, Stillstand des Wagens abwarten und Symbol am gelben Pfeil prüfen. Sitz und Verriegelung von HP 45 und HP 78 prüfen. Deckel schließen. Auftrag nicht erneut senden.
+Unconfirmed|Not confirmed|Не подтверждено|Не підтверджено|Unbestätigt
+Latch|Check latch|Проверьте защёлку|Перевірте фіксатор|Verriegelung prüfen
+Missing pen|Missing cartridge|Нет картриджа|Немає картриджа|Patrone fehlt
+Cleaning|Очистка|Очищення|Reinigung
+Checking|Проверка картриджей|Перевірка картриджів|Patronenprüfung
+Duplex missing|Duplexer missing|Нет дуплексера|Немає дуплексера|Duplexmodul fehlt
+Hardware error|Аппаратная ошибка|Апаратна помилка|Hardwarefehler
+Power save|Энергосбережение|Енергозбереження|Energiesparen
+HPLIP sheet|HPLIP control sheet|Контрольный лист HPLIP|Контрольний аркуш HPLIP|HPLIP-Kontrollblatt
+Pen change|Cartridge change|Замена картриджа|Заміна картриджа|Patronenwechsel
+Cover open|Крышка открыта|Кришку відкрито|Deckel offen
+Cartridge light|Индикатор картриджей|Індикатор картриджів|Patronenleuchte
+Yellow arrow|Жёлтая стрелка|Жовта стрілка|Gelber Pfeil
+Low ink|Мало чернил|Мало чорнила|Wenig Tinte
+Arrow instructions|If the light blinks, open the top cover. Wait for the carriage to stop and select the symbol indicated by its yellow arrow.|Если лампа мигает, откройте верхнюю крышку. Дождитесь остановки каретки и выберите значок, на который указывает жёлтая стрелка.|Якщо лампа блимає, відкрийте верхню кришку. Дочекайтеся зупинки каретки й виберіть значок під жовтою стрілкою.|Bei blinkender Leuchte Deckel öffnen. Warten, bis der Wagen steht. Symbol am gelben Pfeil wählen.
+Reseat|Check the part number. With carriage stopped, release latch and reseat this cartridge once, holding the sides. Avoid contacts and nozzles. Latch it and close the cover. Both cartridges are required. If the same error returns, test a known good replacement.|Сверьте номер. После остановки каретки откройте защёлку и один раз переустановите этот картридж, держа за бока. Не касайтесь контактов и сопел. Зафиксируйте защёлку, закройте крышку. Нужны оба картриджа. При повторении проверьте с заведомо исправным.|Звірте номер. Коли каретка зупиниться, відкрийте фіксатор і один раз перевстановіть цей картридж, тримаючи за боки. Не торкайтеся контактів і сопел. Зафіксуйте й закрийте кришку. Потрібні обидва картриджі. Якщо помилка повториться, перевірте зі справним.|Nummer prüfen. Bei stehendem Wagen Verriegelung öffnen und Patrone einmal neu einsetzen. Seitlich halten, Kontakte und Düsen nicht berühren. Verriegeln und Deckel schließen. Beide Patronen erforderlich. Bei erneutem Fehler mit intakter Patrone testen.
+Replace low|Prepare a replacement. Cleaning uses more ink.|Подготовьте замену. Очистка расходует чернила.|Підготуйте заміну. Очищення витрачає чорнило.|Ersatz bereithalten. Reinigen verbraucht Tinte.
+MY note|M + Y checks magenta above and yellow below. Cleaning affects the whole cartridge.|M + Y проверяет пурпурный сверху и жёлтый снизу. Очистка затрагивает весь картридж.|M + Y перевіряє пурпурний угорі й жовтий унизу. Очищення стосується всього картриджа.|M + Y prüft oben Magenta und unten Gelb. Die Reinigung betrifft die ganze Patrone.
+
+Edit|Править|Редагувати|Bearbeiten
+Apply|Применить|Застосувати|Anwenden
+Crop|Кадрирование|Кадрування|Zuschneiden
+Centre|По центру|По центру|Zentrieren
+Aspect|Пропорции|Пропорції|Seitenverhältnis
+Original|Оригинал|Оригінал|Original
+Zoom|Увеличение|Збільшення|Zoom
+Move frame|Увеличьте фото и перетащите рамку.|Збільште фото й перетягніть рамку.|Foto vergrößern und Rahmen ziehen.
+Adjust|Коррекция|Корекція|Anpassen
+Print colour|Режим печати|Режим друку|Farbmodus
+Full colour|Цветная|Кольоровий|Farbe
+Monochrome|Чёрно-белая|Чорно-білий|Schwarzweiß
+USB offline|Нет связи с HP 980C по USB. Можно редактировать и сохранять PDF.|Немає зв’язку з HP 980C через USB. Можна редагувати й зберігати PDF.|Keine USB-Verbindung zum HP 980C. Bearbeiten und PDF-Export sind möglich.
+Auto USB|Resume empty queue after USB failure|Возобновлять пустую очередь после сбоя USB|Відновлювати порожню чергу після збою USB|Leere Warteschlange nach USB-Fehler fortsetzen
+Auto USB note|One attempt after two idle readings. No jobs are resent.|Одна попытка после двух подтверждений готовности. Задания повторно не отправляются.|Одна спроба після двох підтверджень готовності. Завдання повторно не надсилаються.|Ein Versuch nach zwei Bereitschaftsmeldungen. Kein erneuter Druck.
+Done|Готово|Готово|Fertig
+Frame|Кадр или страница|Кадр або сторінка|Bild oder Seite
+Save image|Сохранить фото|Зберегти фото|Bild sichern
+Undo edits|Отменить правки|Скасувати зміни|Änderungen verwerfen
+Image export failed|Не удалось сохранить снимок в этом формате|Не вдалося зберегти фото в цьому форматі|Bildexport fehlgeschlagen
+Outside range|Выбранное фото вне диапазона печати|Вибране фото поза діапазоном друку|Foto außerhalb des Druckbereichs
+Approximate preview|Цвет на листе может отличаться|Колір на аркуші може відрізнятися|Druckfarben können abweichen
+Composition|Письма и макеты|Листи й макети|Briefe und Layout
+Letter|Письмо|Лист|Brief
+Sender|Отправитель|Відправник|Absender
+Recipient|Получатель|Одержувач|Empfänger
+Subject|Тема письма|Тема листа|Betreff
+Letter body|Dear …|Здравствуйте!|Вітаю!|Guten Tag,
+Signature|С уважением,|З повагою,|Mit freundlichen Grüßen
+Text|Текст|Текст|Text
+Photo|Фото|Фото|Foto
+Project|Проект|Проєкт|Projekt
+Snap|Привязка к миллиметрам|Прив’язка до міліметрів|Millimeterraster
+Cut marks|Метки обрезки|Мітки обрізання|Schnittmarken
+Pack photos|Разместить фото на листах…|Розкласти фото на аркушах…|Fotos anordnen…
+Fill notice|Photos fill their frames. Edges may be cropped.|Фото заполняет рамку. Края могут обрезаться.|Фото заповнює рамку. Краї можуть обрізатися.|Fotos füllen den Rahmen. Ränder können entfallen.
+Select block|Select a block to edit it. Drag the corner to resize.|Выберите блок для правки. Тяните за угол, чтобы изменить размер.|Оберіть блок для змін. Тягніть за кут, щоб змінити розмір.|Block zum Bearbeiten wählen. Größe an der Ecke ändern.
+Text overflow|Text exceeds the frame. Enlarge it or split the text.|Текст не помещается. Увеличьте рамку или разделите текст.|Текст не вміщується. Збільште рамку або розділіть текст.|Text zu lang. Rahmen vergrößern oder Text teilen.
+Blank page|Пустая страница|Порожня сторінка|Leere Seite
+Limit reached|Достигнут предел страниц|Досягнуто межі сторінок|Seitenlimit erreicht
+To print|Перейти к печати|Перейти до друку|Zum Druck
+Replace list|Replace the current print list?|Заменить текущий список печати?|Замінити поточний список друку?|Aktuelle Druckliste ersetzen?
+Replace draft|Replace the current draft?|Заменить текущий черновик?|Замінити поточну чернетку?|Aktuellen Entwurf ersetzen?
+Bold|Полужирный|Напівжирний|Fett
+Align|Выравнивание|Вирівнювання|Ausrichtung
+Duplicate|Дублировать|Дублювати|Duplizieren
+Consumption|Покрытие и стоимость|Покриття й вартість|Deckung und Kosten
+Calculate|Рассчитать без печати|Обчислити без друку|Ohne Druck berechnen
+Heavy coverage|Много чернил на листе. Дайте ему высохнуть.|Багато чорнила. Дайте аркушу висохнути.|Hoher Farbauftrag. Trocknen lassen.
+Exclude blanks|Исключить пустые листы|Виключити порожні аркуші|Leere Seiten auslassen
+Rate note|Enter paper cost per sheet and ink cost per 5% coverage for each channel in the same currency. Approximate, excludes cleaning.|Укажите цену листа и стоимость чернил на 5% покрытия одного канала в одной валюте. Оценка без очисток.|Вкажіть ціну аркуша й вартість чорнила на 5% покриття одного каналу в одній валюті. Без очищення.|Kosten pro Blatt und pro Kanal bei 5 % Deckung in derselben Währung. Ohne Reinigung.
+Sheet price|Цена листа|Ціна аркуша|Blattpreis
+Estimated cost|Стоимость тиража|Вартість накладу|Gesamtkosten
+Unknown raster|Unsupported Gutenprint raster|Не удалось разобрать растр Gutenprint|Не вдалося розібрати растр Gutenprint|Unbekanntes Gutenprint-Raster
+Service log|Журнал обслуживания|Журнал обслуговування|Wartungsprotokoll
+Refill|Заправка|Заправлення|Nachgefüllt
+Replacement|Замена|Заміна|Ersetzt
+Confirmed pages|Подтверждённые страницы|Підтверджені сторінки|Bestätigte Seiten
+Record pages|Учесть напечатанные страницы|Врахувати надруковані сторінки|Gedruckte Seiten zählen
+Recovery|Восстановление|Відновлення|Wiederherstellung
+Old worker|Previous USB process still active|Остался процесс USB предыдущего задания|Залишився USB-процес попереднього завдання|Früherer USB-Prozess noch aktiv
+Disconnect hint|Wait for motion to stop. Check the paper path and reconnect USB.|Дождитесь остановки механизма. Проверьте тракт бумаги и переподключите USB.|Дочекайтеся зупинки. Перевірте тракт паперу та під’єднайте USB знову.|Stillstand abwarten. Papierweg prüfen und USB neu verbinden.
+Export report|Сохранить отчёт…|Зберегти звіт…|Bericht sichern…
+Resume hint|Count completed output sheets yourself. Select the first missing one. This changes the preview for one copy only.|Проверьте вышедшие листы и выберите первый недостающий. Обновится макет для одной копии, без отправки.|Перевірте аркуші й оберіть перший відсутній. Зміниться макет однієї копії без друку.|Ausgabe prüfen. Erstes fehlendes Blatt wählen. Nur Vorschau für eine Kopie.
+First sheet|Начать с листа|Почати з аркуша|Ab Blatt
+Prepare remainder|Подготовить оставшиеся листы|Підготувати решту аркушів|Rest vorbereiten
+Reconnected|Связь по USB установлена|Зв’язок USB встановлено|USB verbunden
+Evenness|Равномерность|Рівномірність|Gleichmäßigkeit
+Period|Шаг полос|Крок смуг|Streifenabstand
+Full sheet|На полном листе|На повному аркуші|Ganzes Blatt
+Low PPI|Для детализации уменьшите размер фото.|Для деталізації зменште розмір фото.|Für mehr Details Foto kleiner drucken.
+Poster|Плакат|Плакат|Poster
+Prepare poster|Разбить на листы|Розбити на аркуші|Auf Blätter verteilen
+Restore files|Reopen files and settings at launch|Восстанавливать файлы и настройки при запуске|Відновлювати файли й параметри при запуску|Dateien und Einstellungen beim Start öffnen
+Arrange pages|Порядок страниц|Порядок сторінок|Seitenfolge
+Proof profile|Цветопроба ICC|Кольоропроба ICC|ICC-Proof
+Proof only|Preview only. Use a matching paper and printer profile.|Только просмотр. Нужен профиль принтера и бумаги.|Лише перегляд. Потрібен профіль принтера й паперу.|Nur Vorschau. Passendes Papier- und Druckerprofil wählen.
