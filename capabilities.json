@@ -426,11 +426,11 @@
     "en": "Cancel the job in Queue",
     "ru": "Отменить задание в разделе «Очередь»"
    },
-   "status": "ready",
+   "status": "verified",
    "date": "2026-12-31",
    "note": {
-    "en": "Job data are decoded and checked before sending. No page printed yet",
-    "ru": "Данные декодируются и проверяются до отправки. Ещё ни одной страницы не напечатано"
+    "en": "Confirmed on paper 2026-12-31 in black at 300 dpi. Colour is not confirmed yet",
+    "ru": "Подтверждено на бумаге 31.12.2026: чёрный, 300 dpi. Цвет ещё не подтверждён"
    }
   },
   {
@@ -520,11 +520,11 @@
     "en": "Cancel the job in Queue",
     "ru": "Отменить задание в разделе «Очередь»"
    },
-   "status": "ready",
+   "status": "verified",
    "date": "2026-12-31",
    "note": {
-    "en": "Next step: the one-sheet 01/02 test in Engineering",
-    "ru": "Следующий шаг: тест 01/02 на одном листе в Инженерном центре"
+    "en": "Confirmed on paper 2026-12-31: one A4 sheet, both sides, black, 300 dpi, long edge",
+    "ru": "Подтверждено на бумаге 31.12.2026: один лист A4, обе стороны, чёрный, 300 dpi, длинный край"
    }
   },
   {
