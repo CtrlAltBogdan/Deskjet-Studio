@@ -4,6 +4,7 @@ import UserNotifications
 struct QueueView: View {
   @AppStorage("recoverUSB") var recoverUSB = false
   @ObservedObject var m: Center
+  @LocalState var resend = false
   var body: some View {
     Form {
       Section(queueName) {
@@ -17,9 +18,20 @@ struct QueueView: View {
         if !m.reason.isEmpty { Text(m.reason).textSelection(.enabled) }
         HStack {
           Button(t("Pause")) { m.control(0, 0) }
-          Button(t("Resume")) { m.control(0, 1) }
-          if m.state == "5" { Button(t("Resume as admin")) { m.admin(false) } }
+          Button(t("Resume")) {
+            // CUPS restarts an unfinished job from page 1.
+            if m.state == "5" && !m.active.isEmpty { resend = true } else { m.control(0, 1) }
+          }
+          if m.state == "5" {
+            Button(t("Resume as admin")) { m.admin(false) }.disabled(!m.active.isEmpty)
+          }
         }.disabled(m.busy)
+        .confirmationDialog(t("Resend warning"), isPresented: $resend) {
+          Button(t("Cancel jobs"), role: .destructive) {
+            for j in m.active { m.control(j.id, 4) }
+          }
+          Button(t("Resend")) { m.control(0, 1) }
+        }
         Toggle(t("Auto USB"), isOn: $recoverUSB)
         Text(t("Auto USB note")).font(.caption).foregroundStyle(.secondary)
         Text(t("USB recovery")).foregroundStyle(.secondary)
@@ -58,6 +70,10 @@ struct QueueView: View {
 struct Supplies: View {
   @ObservedObject var m: Center
   @LocalState var selected: Service?
+  @AppStorage("cleanStage") var stage = 0
+  @AppStorage("cleanSent") var sent = 0
+  @AppStorage("overridePens") var overridePens = false
+  @LocalState var lamp = 0
   @LocalState var arrow = 0
   var body: some View {
     Form {
@@ -99,23 +115,53 @@ struct Supplies: View {
           Text(t("Arrow instructions"))
         } else if arrow == 5 {
           Text(m.device.status)
+          if m.device.penError { Text(t("Arrow conflict")).foregroundStyle(.orange) }
         } else {
           Text(
             (arrow % 2 == 1 ? "HP 78  ·  C6578DN/C6578AN" : "HP 45  ·  51645A") + "\n"
               + t(arrow <= 2 ? "Reseat" : "Replace low"))
         }
+        Picker(t("Lamp test"), selection: $lamp) {
+          Text("—").tag(0)
+          Text(t("Lamp stops")).tag(1)
+          Text(t("Lamp flashes")).tag(2)
+        }
+        if lamp > 0 { Text(t(lamp == 1 ? "Lamp low" : "Lamp fault")) }
+        if arrow > 0 && arrow < 5 {
+          Button(t("Record")) {
+            remember(
+              t("Yellow arrow") + ": " + (arrow % 2 == 1 ? "HP 78" : "HP 45") + " · "
+                + t(arrow <= 2 ? "Cartridge error" : "Low ink") + " · " + m.device.status)
+          }
+        }
         Button(t("Refresh")) { m.refresh() }
+      }
+      Section(t("Cartridge control")) {
+        Toggle(t("Override pens"), isOn: $overridePens)
+        Text(t("Override note")).font(.caption).foregroundStyle(.secondary)
+        Text(t("Both pens")).font(.caption).foregroundStyle(.secondary)
       }
       Section("Embedded PML  ·  PCL3GUI") {
         Text(t("Clean warning"))
         ForEach(Service.allCases, id: \.rawValue) { s in
           HStack {
             Button(s.title) { selected = s }.disabled(
-              !m.free || !m.matched || m.device.code != 1000)
+              !m.free || !m.matched || m.device.code != 1000 || m.state != "3"
+                || !m.active.isEmpty || locked(s))
             Spacer()
             Text((s == .align ? "1.1.5.2" : "1.4.1.5.1.1") + "  ·  \(s.rawValue)").font(
               .caption.monospaced()
             ).foregroundStyle(.secondary)
+          }
+        }
+      }
+      if sent > 0 {
+        Section(t("Clean result")) {
+          Text(t("Clean judge"))
+          HStack {
+            Button(t("Better")) { judge("Better", 0) }
+            Button(t("Unchanged")) { judge("Unchanged", min(2, sent)) }
+            Button(t("Worse")) { judge("Worse", 0) }
           }
         }
       }
@@ -125,11 +171,23 @@ struct Supplies: View {
       isPresented: Binding(get: { selected != nil }, set: { if !$0 { selected = nil } }),
       presenting: selected
     ) { s in
-      Button(t("Continue")) { m.service(s) }
+      Button(t("Continue")) {
+        if s != .align { sent = s.rawValue / 100 }
+        m.service(s)
+      }
       Button(t("Cancel"), role: .cancel) {}
     } message: { _ in
       Text(t("Confirm service"))
     }
+  }
+}
+extension Supplies {
+  /// A stronger level opens only after the previous one was judged on paper.
+  func locked(_ s: Service) -> Bool { s != .align && (sent > 0 || s.rawValue / 100 > stage + 1) }
+  func judge(_ result: String, _ next: Int) {
+    remember(t("Clean result") + " \(sent): " + t(result))
+    stage = next
+    sent = 0
   }
 }
 struct Tests: View {
@@ -188,12 +246,13 @@ struct Feed: View {
         }
       }
       Section("03") {
+        Text(t("HP paper"))
         Text(t("Maintenance"))
         Text(t("Mechanical limits")).foregroundStyle(.secondary)
         Link(
           t("Manual"),
           destination: URL(
-            string: "https://www.notice-facile.com/en/manual/1276868/hp%2Bdeskjet-980cxi")!)
+            string: "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf")!)
       }
     }.formStyle(.grouped)
   }
@@ -285,8 +344,16 @@ struct Defects: View {
                   scans.reports[i] = ""
                 }
                 HStack {
+                  Button(t("Straighten")) {
+                    if let flat = s.straightened() {
+                      scans.photos[i] = flat
+                      scans.reports[i] = ""
+                    } else {
+                      scans.reports[i] = t("No frame")
+                    }
+                  }
                   Button(t("Analyze")) {
-                    scans.reports[i] = s.analyze()
+                    scans.reports[i] = s.lighting() + "\n" + s.analyze()
                     remember(t(i == 0 ? "Before" : "After") + "\n" + scans.reports[i])
                   }
                   Button(t("Reset")) {

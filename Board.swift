@@ -9,6 +9,10 @@ final class Draft: ObservableObject {
   @Published var message = ""
   @Published var image: NSImage?
   @Published var clipped = Set<UUID>()
+  @Published var past = [Paper]()
+  @Published var future = [Paper]()
+  var lastTrack = Date.distantPast
+  var stepping = false
   var revision = 0
   let writes = DispatchQueue(label: "local.deskjet.draft")
   var saveTask: DispatchWorkItem?
@@ -96,6 +100,7 @@ struct Board: View {
   @LocalState var size = 0
   @LocalState var replace = false
   @LocalState var importing = false
+  @LocalState var signing = false
   @LocalState var start: Block?
   @LocalState var snap = true
   let sizes = [(35, 45), (40, 60), (90, 130), (100, 150), (130, 180), (150, 200)]
@@ -103,27 +108,51 @@ struct Board: View {
     HSplitView {
       VStack {
         HStack {
-          Button {
-            d.newPage(Paper.letter())
+          Menu {
+            ForEach(Paper.styles.indices, id: \.self) { i in
+              Button(t(Paper.styles[i])) { d.newPage(Paper.letter(i)) }
+            }
           } label: {
-            Label(t("Letter"), systemImage: "envelope")
-          }
+            Label(t("Letter"), systemImage: "doc.text")
+          }.fixedSize()
+          Menu {
+            Button(t("Draw signature")) { signing = true }
+            Button(t("Signature file") + "…") { mark(Block(x: 20, y: 250, w: 64, h: 24, role: 5)) }
+            Button(t("Logo") + "…") { mark(Block(x: 150, y: 12, w: 40, h: 20, role: 5)) }
+          } label: {
+            Label(t("Sign"), systemImage: "signature")
+          }.fixedSize()
+          Button {
+            d.step(back: true)
+          } label: {
+            Label(t("Undo"), systemImage: "arrow.uturn.backward").labelStyle(.iconOnly).help(t("Undo"))
+          }.disabled(d.past.isEmpty).keyboardShortcut("z", modifiers: [.command, .option])
+          Button {
+            d.step(back: false)
+          } label: {
+            Label(t("Redo"), systemImage: "arrow.uturn.forward").labelStyle(.iconOnly).help(t("Redo"))
+          }.disabled(d.future.isEmpty).keyboardShortcut("z", modifiers: [.command, .option, .shift])
           Button {
             d.add(Block(x: 20, y: 20, w: 130, h: 30, text: t("Text")))
           } label: {
-            Label(t("Text"), systemImage: "textformat")
+            Label(t("Text"), systemImage: "textformat").labelStyle(.iconOnly).help(t("Text"))
           }
           Button {
             photos(false)
           } label: {
-            Label(t("Photo"), systemImage: "photo")
+            Label(t("Photo"), systemImage: "photo").labelStyle(.iconOnly).help(t("Photo"))
+          }
+          Button {
+            m.section = 7
+          } label: {
+            Label(t("Envelopes"), systemImage: "envelope").labelStyle(.iconOnly).help(t("Envelopes"))
           }
           Spacer()
           Menu(t("Project")) {
             Button(t("Save")) { save() }
             Button(t("Open")) { importing = true }
             Button(t("Save PDF")) { export() }
-          }
+          }.fixedSize()
         }
         GeometryReader { g in
           let scale = min((g.size.width - 30) / 210, (g.size.height - 30) / 297)
@@ -177,6 +206,10 @@ struct Board: View {
           Section("A4 · mm") {
             Toggle(t("Snap"), isOn: $snap)
             Toggle(t("Cut marks"), isOn: $d.paper.marks)
+            Toggle(
+              t("Page numbers"),
+              isOn: Binding(
+                get: { d.paper.numbered == true }, set: { d.paper.numbered = $0 ? true : nil }))
             Picker(t("Photo box"), selection: $size) {
               ForEach(sizes.indices, id: \.self) { i in Text("\(sizes[i].0) × \(sizes[i].1)").tag(i)
               }
@@ -202,12 +235,23 @@ struct Board: View {
         if !d.message.isEmpty || !d.clipped.isEmpty {
           Text(d.message.isEmpty ? t("Text overflow") : d.message).foregroundStyle(.orange).padding(
             .horizontal)
+          if !d.clipped.isEmpty {
+            Button(t("Continue on next page")) { d.flow() }
+          }
         }
         Button(t("To print")) { if m.files.isEmpty { d.transfer(m) } else { replace = true } }
           .buttonStyle(.borderedProminent).controlSize(.large).padding(.bottom)
       }.frame(minWidth: 308, idealWidth: 330, maxWidth: 395)
-    }.onAppear { d.render() }.onChange(of: d.paper) { _, _ in d.render(true) }.onChange(of: d.page)
+    }.onAppear { d.render() }.onChange(of: d.paper) { old, _ in
+      d.track(old)
+      d.render(true)
+    }.onChange(of: d.page)
     { _, _ in d.render() }
+    .sheet(isPresented: $signing) {
+      SignaturePad { png in
+        d.add(Block(x: 20, y: 250, w: 64, h: 24, photo: png, role: 5))
+      }
+    }
     .confirmationDialog(t("Replace list"), isPresented: $replace) {
       Button(t("Continue")) { d.transfer(m) }
     }
@@ -273,6 +317,17 @@ struct Board: View {
       }
     } catch { d.message = error.localizedDescription }
   }
+  func mark(_ block: Block) {
+    let p = NSOpenPanel()
+    p.allowedContentTypes = [.image]
+    guard p.runModal() == .OK, let url = p.url else { return }
+    do {
+      guard let image = try Source(url).image else { throw Failure("Cannot open file") }
+      var b = block
+      b.photo = try Formats.data(image, type: .png)
+      d.add(b)
+    } catch { d.message = error.localizedDescription }
+  }
   func save() {
     let p = NSSavePanel()
     p.allowedContentTypes = [.json]
@@ -304,10 +359,16 @@ struct Inspector: View {
   @ObservedObject var d: Draft
   var body: some View {
     Section(t("Layout")) {
-      if b.photo == nil {
+      if b.rule == true {
+        Text(t("Line"))
+      } else if b.photo == nil {
         TextEditor(text: $b.text).frame(minHeight: 105)
         Stepper("\(Int(b.size)) pt", value: $b.size, in: 6...96)
         Toggle(t("Bold"), isOn: $b.bold)
+        Picker(t("Font"), selection: $b.font) {
+          Text(t("System font")).tag(String?.none)
+          ForEach(Block.fonts, id: \.self) { Text($0).tag(Optional($0)) }
+        }
         Picker(t("Align"), selection: $b.align) {
           ForEach(["left", "center", "right"].indices, id: \.self) { i in
             Image(systemName: "text.align" + ["left", "center", "right"][i]).tag(i)
@@ -356,5 +417,33 @@ struct Inspector: View {
           copy.limit()
           b = copy
         }), format: .number.precision(.fractionLength(0...1)))
+  }
+}
+extension Draft {
+  func track(_ old: Paper) {
+    if stepping {
+      stepping = false
+      return
+    }
+    future = []
+    // Typing and dragging within a second is one step.
+    if Date().timeIntervalSince(lastTrack) > 1 || past.isEmpty {
+      past.append(old)
+      if past.count > 60 { past.removeFirst() }
+    }
+    lastTrack = Date()
+  }
+  func step(back: Bool) {
+    guard let target = back ? past.popLast() : future.popLast() else { return }
+    if back { future.append(paper) } else { past.append(paper) }
+    stepping = true
+    page = min(page, target.pages.count - 1)
+    chosen = nil
+    paper = target
+  }
+  func flow() {
+    var copy = paper
+    copy.flow(page)
+    if copy != paper { paper = copy } else { message = t("Text overflow") }
   }
 }

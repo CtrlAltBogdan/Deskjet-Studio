@@ -4,10 +4,11 @@ import UserNotifications
 
 let sections = [
   "Print", "Queue", "Cartridges", "Print defects", "Paper feed", "Diagnostics", "Composition",
+  "Envelopes", "Engineering",
 ]
 let symbols = [
   "printer", "list.bullet.rectangle", "drop", "chart.bar.xaxis", "doc.on.doc", "waveform.path.ecg",
-  "doc.badge.plus",
+  "doc.badge.plus", "envelope", "wrench.and.screwdriver",
 ]
 @main struct Studio: App {
   @StateObject var m = Center()
@@ -103,7 +104,11 @@ struct Root: View {
       VStack(spacing: 0) {
         if !m.matched && !m.info.isEmpty {
           HStack {
-            Label(t("USB offline"), systemImage: "cable.connector.slash")
+            Label(t(m.link == 1 ? "USB silent" : "USB offline"), systemImage: "cable.connector.slash")
+            if let seen = m.seen {
+              Text(t("Last answer") + " " + seen.formatted(date: .omitted, time: .standard))
+                .foregroundStyle(.secondary)
+            }
             Spacer()
             Button(t("Refresh")) { m.refresh() }
           }.padding(10).background(.orange.opacity(0.10))
@@ -136,6 +141,8 @@ struct Root: View {
           case 4: Feed(m: m)
           case 5: Diagnostics(m: m, notifications: $notifications)
           case 6: Board(d: m.draft, m: m)
+          case 7: EnvelopeView(m: m)
+          case 8: Engineer(m: m)
           default: PrintView(m: m)
           }
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -195,6 +202,22 @@ struct Root: View {
     .alert(
       m.error, isPresented: Binding(get: { !m.error.isEmpty }, set: { if !$0 { m.error = "" } })
     ) { Button("OK") { m.error = "" } }
+    .alert(
+      t("Print via HPLIP"),
+      isPresented: Binding(get: { m.built != nil }, set: { if !$0 { m.built = nil } }),
+      presenting: m.built
+    ) { b in
+      Button(t("Print")) { m.send(b) }
+      Button(t("Cancel"), role: .cancel) {}
+    } message: { b in
+      Text(t("Sheets") + ": \(b.sheets). " + t("HPLIP confirm"))
+    }
+    .alert(t("Second sheet"), isPresented: $m.secondSheet) {
+      Button(t("Cancel test job"), role: .destructive) { if let id = m.trial { m.control(id, 4) } }
+      Button(t("Leave"), role: .cancel) {}
+    } message: {
+      Text(t("Second sheet note"))
+    }
     .alert(t("Print again?"), isPresented: $m.duplicate) {
       Button(t("Print")) { m.printNow(true) }
       Button(t("Cancel"), role: .cancel) {}
@@ -293,7 +316,10 @@ struct PrintView: View {
           Spacer()
           Image(systemName: "doc.on.doc").font(.system(size: 44, weight: .light)).foregroundStyle(
             .secondary)
-          Button(t("Letter")) { m.section = 6 }
+          HStack {
+            Button(t("Letter")) { m.section = 6 }
+            Button(t("Envelopes")) { m.section = 7 }
+          }
           Text(t("Drop documents")).font(.title2.weight(.medium))
           Text("JPEG  ·  HEIC  ·  PNG  ·  TIFF  ·  WebP  ·  AVIF  ·  RAW  ·  PSD  ·  PDF").help(
             Formats.extensions
@@ -307,6 +333,21 @@ struct PrintView: View {
         Form {
           if let file = m.files.first(where: { $0.id == editing }) {
             PhotoEditor(m: m, file: file) { editing = nil }.id(file.id)
+          }
+          Section(t("Driver")) {
+            Picker(
+              t("Driver"),
+              selection: Binding(
+                get: { m.prefs.native ? 1 : 0 },
+                set: { m.prefs.engine = $0 == 1 ? 1 : nil })
+            ) {
+              Text("Gutenprint").tag(0)
+              Text(t("HPLIP short")).tag(1).disabled(!Hplip.available)
+            }.labelsHidden()
+            if m.prefs.native {
+              Text(t("HPLIP uses")).font(.caption).foregroundStyle(.secondary)
+              if let issue = m.nativeIssue { Text(issue).font(.caption).foregroundStyle(.orange) }
+            }
           }
           Section(t("Profile")) {
             if let models = driver.values["ColorModel"], models.contains("RGB"),
@@ -407,10 +448,26 @@ struct PrintView: View {
         Text("10 × 15 cm").tag(2)
         Text("13 × 18 cm").tag(3)
         Text("15 × 20 cm").tag(4)
+        Text(t("Custom size")).tag(5)
+      }
+      if m.prefs.photo == 5 {
+        HStack {
+          TextField(t("Width cm"), value: centimetres(\.photoW, 100), format: .number)
+          TextField(t("Height cm"), value: centimetres(\.photoH, 150), format: .number)
+        }
+      }
+      if let dpi = m.files.compactMap({ resolution($0, m.prefs) }).min() {
+        Text("\(Int(dpi)) dpi" + (dpi < 150 ? " · " + t("Low resolution") : "")).font(.caption)
+          .foregroundStyle(dpi < 150 ? Color.orange : Color.secondary)
       }
       Stepper(t("Margins") + "   \(Int(m.prefs.margin)) mm", value: $m.prefs.margin, in: 0...60)
       Slider(value: $m.prefs.scale, in: 10...200, step: 1) { Text("\(Int(m.prefs.scale))%") }
     }
+  }
+  func centimetres(_ key: WritableKeyPath<Settings, Double?>, _ standard: Double) -> Binding<Double> {
+    Binding(
+      get: { (m.prefs[keyPath: key] ?? standard) / 10 },
+      set: { m.prefs[keyPath: key] = min(600, max(10, $0 * 10)) })
   }
   var settings: some View {
     Section("Gutenprint") {

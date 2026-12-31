@@ -1,0 +1,1747 @@
+{
+ "model": "HP Deskjet 980cxi C6500A",
+ "usb": "03F0:3004",
+ "updated": "2026-12-31",
+ "items": [
+  {
+   "id": "device-id",
+   "group": "status",
+   "daily": true,
+   "title": {
+    "en": "IEEE 1284 device ID",
+    "ru": "Идентификатор IEEE 1284",
+    "uk": "Ідентифікатор IEEE 1284",
+    "de": "IEEE-1284-Kennung"
+   },
+   "purpose": {
+    "en": "Model, languages, status and pens in one read",
+    "ru": "Модель, языки, состояние и картриджи одним запросом"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "io/hpmud/musb.c:1218"
+    },
+    {
+     "name": "USB Printer Class 1.1",
+     "url": "https://www.usb.org/document-library/printer-device-class-document-11",
+     "ref": "4.2.1 GET_DEVICE_ID"
+    }
+   ],
+   "transport": "USB EP0, class request 0",
+   "direction": "in",
+   "scope": "USB 03F0:3004",
+   "conditions": {
+    "en": "USB connected",
+    "ru": "USB подключён"
+   },
+   "consumes": "none",
+   "reply": "text ≤ 1022 B",
+   "timeout": "1.8 s",
+   "stop": {
+    "en": "Not needed, read only",
+    "ru": "Не требуется, только чтение"
+   },
+   "status": "verified",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Read on this printer: CMD:MLC,PCL,PML",
+    "ru": "Прочитан на этом принтере: CMD:MLC,PCL,PML"
+   }
+  },
+  {
+   "id": "port-status",
+   "group": "status",
+   "daily": true,
+   "title": {
+    "en": "USB port status",
+    "ru": "Состояние порта USB",
+    "uk": "Стан порту USB",
+    "de": "USB-Portstatus"
+   },
+   "purpose": {
+    "en": "Three standard bits: paper empty, selected, no error",
+    "ru": "Три стандартных бита: нет бумаги, выбран, нет ошибки"
+   },
+   "sources": [
+    {
+     "name": "USB Printer Class 1.1",
+     "url": "https://www.usb.org/document-library/printer-device-class-document-11",
+     "ref": "4.2.2 GET_PORT_STATUS"
+    }
+   ],
+   "transport": "USB EP0, class request 1",
+   "direction": "in",
+   "scope": "any USB printer",
+   "conditions": {
+    "en": "USB connected",
+    "ru": "USB подключён"
+   },
+   "consumes": "none",
+   "reply": "1 byte",
+   "timeout": "1.8 s",
+   "stop": {
+    "en": "Not needed, read only",
+    "ru": "Не требуется, только чтение"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Shown raw next to the 1284 status once read",
+    "ru": "Показывается рядом со статусом 1284 после первого чтения"
+   }
+  },
+  {
+   "id": "soft-reset",
+   "group": "service",
+   "daily": false,
+   "title": {
+    "en": "USB soft reset",
+    "ru": "Программный сброс USB",
+    "uk": "Програмне скидання USB",
+    "de": "USB-Soft-Reset"
+   },
+   "purpose": {
+    "en": "Flushes the printer's USB buffers",
+    "ru": "Очищает буферы USB принтера"
+   },
+   "sources": [
+    {
+     "name": "USB Printer Class 1.1",
+     "url": "https://www.usb.org/document-library/printer-device-class-document-11",
+     "ref": "4.2.3 SOFT_RESET"
+    }
+   ],
+   "transport": "USB EP0, class request 2",
+   "direction": "out",
+   "scope": "any USB printer",
+   "conditions": {
+    "en": "Only with no job in the queue",
+    "ru": "Только без заданий в очереди"
+   },
+   "consumes": "none",
+   "reply": "none",
+   "timeout": "1.8 s",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "source",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Not offered: its effect on a half-sent page is unknown. Test idea: idle printer, then compare the device ID",
+    "ru": "Не предлагается: влияние на недопечатанную страницу неизвестно. Проверка: на свободном принтере сравнить Device ID до и после"
+   }
+  },
+  {
+   "id": "status-code",
+   "group": "status",
+   "daily": true,
+   "title": {
+    "en": "Status code",
+    "ru": "Код состояния",
+    "uk": "Код стану",
+    "de": "Statuscode"
+   },
+   "purpose": {
+    "en": "1000 idle, 1009 paper, 1014 jam, 1017 cartridge and others",
+    "ru": "1000 готов, 1009 бумага, 1014 замятие, 1017 картридж и другие"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "base/status.py:148, 154-292; base/codes.py"
+    }
+   ],
+   "transport": "IEEE 1284 S field",
+   "direction": "in",
+   "scope": "980C, S rev 00",
+   "conditions": {
+    "en": "USB connected",
+    "ru": "USB подключён"
+   },
+   "consumes": "none",
+   "reply": "2 hex digits + 1000",
+   "timeout": "1.8 s",
+   "stop": {
+    "en": "Not needed, read only",
+    "ru": "Не требуется, только чтение"
+   },
+   "status": "verified",
+   "date": "2026-12-31",
+   "note": {
+    "en": "1009 was reported when the printer really asked for paper",
+    "ru": "1009 совпал с реальным запросом бумаги"
+   }
+  },
+  {
+   "id": "duplexer-field",
+   "group": "status",
+   "daily": true,
+   "title": {
+    "en": "Duplexer reported",
+    "ru": "Наличие дуплексера по статусу",
+    "uk": "Наявність дуплексера за статусом",
+    "de": "Gemeldete Duplexeinheit"
+   },
+   "purpose": {
+    "en": "Digit 4 of the S field",
+    "ru": "Позиция 4 поля S"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "prnt/hpijs/dj9xxvip.cpp:2073 names the field"
+    },
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "base/status.py:187 tests bits 0xC"
+    }
+   ],
+   "transport": "IEEE 1284 S field",
+   "direction": "in",
+   "scope": "980C, S rev 00",
+   "conditions": {
+    "en": "USB connected",
+    "ru": "USB подключён"
+   },
+   "consumes": "none",
+   "reply": "0 or 8",
+   "timeout": "1.8 s",
+   "stop": {
+    "en": "Not needed, read only",
+    "ru": "Не требуется, только чтение"
+   },
+   "status": "verified",
+   "date": "2026-12-31",
+   "note": {
+    "en": "This printer reports 8. HP sources call the field “duplexer” and test 0xC. They do not say that the module works",
+    "ru": "Этот принтер сообщает 8. В коде HP поле названо «duplexer», проверяются биты 0xC. Об исправности модуля там ничего нет"
+   }
+  },
+  {
+   "id": "pen-status",
+   "group": "status",
+   "daily": true,
+   "title": {
+    "en": "Cartridge health",
+    "ru": "Состояние картриджей",
+    "uk": "Стан картриджів",
+    "de": "Patronenzustand"
+   },
+   "purpose": {
+    "en": "Type, health and level trigger of each pen",
+    "ru": "Тип, исправность и порог уровня каждого картриджа"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "base/status.py:222-257"
+    }
+   ],
+   "transport": "IEEE 1284 S field",
+   "direction": "in",
+   "scope": "980C, S rev 00",
+   "conditions": {
+    "en": "USB connected",
+    "ru": "USB подключён"
+   },
+   "consumes": "none",
+   "reply": "8 hex digits per pen",
+   "timeout": "1.8 s",
+   "stop": {
+    "en": "Not needed, read only",
+    "ru": "Не требуется, только чтение"
+   },
+   "status": "verified",
+   "date": "2026-12-31",
+   "note": {
+    "en": "1017 has appeared while both pens reported health 0. Then the cause stays unknown",
+    "ru": "1017 появлялся, когда оба картриджа сообщали исправность 0. Тогда причина остаётся неизвестной"
+   }
+  },
+  {
+   "id": "ink-level",
+   "group": "status",
+   "daily": true,
+   "title": {
+    "en": "Ink estimate",
+    "ru": "Оценка чернил",
+    "uk": "Оцінка чорнила",
+    "de": "Tintenschätzung"
+   },
+   "purpose": {
+    "en": "Counter kept by the printer, not a sensor",
+    "ru": "Счётчик принтера, а не датчик"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "base/status.py:257"
+    }
+   ],
+   "transport": "IEEE 1284 S field",
+   "direction": "in",
+   "scope": "980C, S rev 00",
+   "conditions": {
+    "en": "USB connected",
+    "ru": "USB подключён"
+   },
+   "consumes": "none",
+   "reply": "0…100",
+   "timeout": "1.8 s",
+   "stop": {
+    "en": "Not needed, read only",
+    "ru": "Не требуется, только чтение"
+   },
+   "status": "verified",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Reads 99. Refilled or old cartridges make it meaningless",
+    "ru": "Показывает 99. Для заправленных картриджей значение ничего не значит"
+   }
+  },
+  {
+   "id": "raw-flags",
+   "group": "status",
+   "daily": false,
+   "title": {
+    "en": "Undocumented status fields",
+    "ru": "Недокументированные поля статуса",
+    "uk": "Недокументовані поля статусу",
+    "de": "Undokumentierte Statusfelder"
+   },
+   "purpose": {
+    "en": "P, J and flag digits of the S field",
+    "ru": "Поля P, J и цифры флагов поля S"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "base/status.py does not decode them"
+    }
+   ],
+   "transport": "IEEE 1284",
+   "direction": "in",
+   "scope": "980C, S rev 00",
+   "conditions": {
+    "en": "USB connected",
+    "ru": "USB подключён"
+   },
+   "consumes": "none",
+   "reply": "raw text",
+   "timeout": "1.8 s",
+   "stop": {
+    "en": "Not needed, read only",
+    "ru": "Не требуется, только чтение"
+   },
+   "status": "nodata",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Shown raw. A log of values next to observed events could explain them",
+    "ru": "Показываются как есть. Понять их поможет журнал значений рядом с реальными событиями"
+   }
+  },
+  {
+   "id": "print-pcl3",
+   "group": "print",
+   "daily": true,
+   "title": {
+    "en": "Print through Gutenprint",
+    "ru": "Печать через Gutenprint",
+    "uk": "Друк через Gutenprint",
+    "de": "Drucken über Gutenprint"
+   },
+   "purpose": {
+    "en": "Plain PCL3, dithering on the Mac",
+    "ru": "Обычный PCL3, растрирование на Mac"
+   },
+   "sources": [
+    {
+     "name": "Gutenprint 5.3.5",
+     "url": "https://downloads.sourceforge.net/project/gimp-print/gutenprint-5.3/5.3.5/gutenprint-5.3.5.tar.xz",
+     "ref": "src/main/print-pcl.c:1042, 2965-3000"
+    }
+   ],
+   "transport": "CUPS → USB bulk",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "paper, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "verified",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Everyday driver. Pages have been printed on this unit",
+    "ru": "Повседневный драйвер. Страницы на этом принтере печатались"
+   }
+  },
+  {
+   "id": "print-pcl3gui",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Print through HPLIP PCL3GUI",
+    "ru": "Печать через HPLIP PCL3GUI",
+    "uk": "Друк через HPLIP PCL3GUI",
+    "de": "Drucken über HPLIP PCL3GUI"
+   },
+   "purpose": {
+    "en": "HP's own language for this family, separation in the printer",
+    "ru": "Собственный язык HP для серии, цветоделение в принтере"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "prnt/hpcups/Pcl3Gui2.cpp:111-245; prnt/hpijs/dj9xxvip.cpp"
+    }
+   ],
+   "transport": "CUPS raw → USB bulk",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "paper, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Job data are decoded and checked before sending. No page printed yet",
+    "ru": "Данные декодируются и проверяются до отправки. Ещё ни одной страницы не напечатано"
+   }
+  },
+  {
+   "id": "duplex-gutenprint",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Automatic duplex, Gutenprint",
+    "ru": "Автодуплекс через Gutenprint",
+    "uk": "Автодуплекс через Gutenprint",
+    "de": "Duplex über Gutenprint"
+   },
+   "purpose": {
+    "en": "ESC&l1S or 2S in plain PCL3",
+    "ru": "ESC&l1S или 2S в обычном PCL3"
+   },
+   "sources": [
+    {
+     "name": "Gutenprint 5.3.5",
+     "url": "https://downloads.sourceforge.net/project/gimp-print/gutenprint-5.3/5.3.5/gutenprint-5.3.5.tar.xz",
+     "ref": "src/main/print-pcl.c:3127-3166, 3634"
+    }
+   ],
+   "transport": "CUPS → USB bulk",
+   "direction": "out",
+   "scope": "generic “DeskJet 900” entry",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "paper, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "refused",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Failed twice here: two single sheets, then a request for a second sheet (1009)",
+    "ru": "Дважды не сработало: два отдельных листа, затем запрос второго листа (1009)"
+   }
+  },
+  {
+   "id": "duplex-hplip",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Automatic duplex, HPLIP",
+    "ru": "Автодуплекс через HPLIP",
+    "uk": "Автодуплекс через HPLIP",
+    "de": "Duplex über HPLIP"
+   },
+   "purpose": {
+    "en": "ESC&l2S on every side inside PCL3GUI, back page turned by the driver",
+    "ru": "ESC&l2S на каждой стороне внутри PCL3GUI, оборот поворачивает драйвер"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "prnt/hpcups/PrinterCommands.h:47; Pcl3Gui2.cpp:139-142"
+    },
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 45-46, 104-106"
+    },
+    {
+     "name": "HP User's Guide 990C",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08293.pdf",
+     "ref": "p. 21: the sheet is held while the ink dries, then pulled back in"
+    }
+   ],
+   "transport": "CUPS raw → USB bulk",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP, module C6463A",
+   "conditions": {
+    "en": "Duplexer reported, A4 or Letter 60-90 g/m²",
+    "ru": "Дуплексер заявлен, A4 или Letter 60–90 г/м²"
+   },
+   "consumes": "1 sheet, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Next step: the one-sheet 01/02 test in Engineering",
+    "ru": "Следующий шаг: тест 01/02 на одном листе в Инженерном центре"
+   }
+  },
+  {
+   "id": "black-only",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Black pen only",
+    "ru": "Только чёрный картридж",
+    "uk": "Лише чорний картридж",
+    "de": "Nur schwarze Patrone"
+   },
+   "purpose": {
+    "en": "Gray command with value 2 plus a neutral raster",
+    "ru": "Команда серого со значением 2 и нейтральный растр"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "prnt/hpcups/PrinterCommands.h:44; hp-deskjet_980c.ppd:274 KGray"
+    }
+   ],
+   "transport": "PCL3GUI ESC*o5W 0B010000 02",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "paper, black ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Both cartridges must still be installed and accepted",
+    "ru": "Оба картриджа всё равно должны стоять и приниматься принтером"
+   }
+  },
+  {
+   "id": "composite-gray",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Composite gray",
+    "ru": "Составной серый",
+    "uk": "Складений сірий",
+    "de": "Mischgrau"
+   },
+   "purpose": {
+    "en": "Gray from colour ink, value 1",
+    "ru": "Серый из цветных чернил, значение 1"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "hp-deskjet_980c.ppd:273 CMYGray"
+    }
+   ],
+   "transport": "PCL3GUI ESC*o5W",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "paper, colour ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Useful to check HP 78 against HP 45",
+    "ru": "Помогает сравнить HP 78 и HP 45"
+   }
+  },
+  {
+   "id": "quality",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Print quality",
+    "ru": "Качество печати",
+    "uk": "Якість друку",
+    "de": "Druckqualität"
+   },
+   "purpose": {
+    "en": "Draft -1, Normal 0, Best 1",
+    "ru": "Черновик -1, обычное 0, высокое 1"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "prnt/hpcups/Pcl3Gui2.cpp:125; PPD OutputMode"
+    }
+   ],
+   "transport": "PCL3GUI ESC*o#M",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "paper, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "The number of passes is chosen by the firmware",
+    "ru": "Число проходов выбирает прошивка"
+   }
+  },
+  {
+   "id": "photo-1200",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "High-resolution photo",
+    "ru": "Фото высокого разрешения",
+    "uk": "Фото високої роздільності",
+    "de": "Hochauflösendes Foto"
+   },
+   "purpose": {
+    "en": "1200 dpi data, 2400 × 1200 on photo paper",
+    "ru": "Данные 1200 dpi, 2400 × 1200 на фотобумаге"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "prnt/hpijs/dj9xxvip.cpp:212-232; PPD OutputMode Photo"
+    },
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 93"
+    }
+   ],
+   "transport": "PCL3GUI",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "Photo paper",
+    "ru": "Фотобумага"
+   },
+   "consumes": "photo paper, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "source",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Not built in: the decoder is checked at 300 and 600 dpi only",
+    "ru": "Не включено: декодер проверен только на 300 и 600 dpi"
+   }
+  },
+  {
+   "id": "media-type",
+   "group": "print",
+   "daily": true,
+   "title": {
+    "en": "Paper type",
+    "ru": "Тип бумаги",
+    "uk": "Тип паперу",
+    "de": "Papiertyp"
+   },
+   "purpose": {
+    "en": "Plain, glossy or film",
+    "ru": "Обычная, глянцевая или плёнка"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "PPD MediaType; Pcl3Gui2.cpp:125"
+    }
+   ],
+   "transport": "ESC&l#M",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "paper, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Choosing the type turns the sensor scan off",
+    "ru": "Явный выбор отключает сканирование датчиком"
+   }
+  },
+  {
+   "id": "paper-sensor",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Automatic paper-type sensor",
+    "ru": "Датчик типа бумаги",
+    "uk": "Датчик типу паперу",
+    "de": "Papiertyp-Sensor"
+   },
+   "purpose": {
+    "en": "The printer scans the first sheet",
+    "ru": "Принтер сканирует первый лист"
+   },
+   "sources": [
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 8, 47-48, 85"
+    },
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "PPD MediaType Automatic (-1)"
+    }
+   ],
+   "transport": "ESC&l#M",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "paper, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "source",
+   "date": "2026-12-31",
+   "note": {
+    "en": "The manual advises against it for printed or lined paper",
+    "ru": "Руководство не советует его для бумаги с печатью или линовкой"
+   }
+  },
+  {
+   "id": "dry-time",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Extra drying time",
+    "ru": "Дополнительная сушка",
+    "uk": "Додаткове сушіння",
+    "de": "Zusätzliche Trockenzeit"
+   },
+   "purpose": {
+    "en": "Embedded PML after the duplex command",
+    "ru": "Встроенный PML после команды дуплекса"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "prnt/hpijs/dj9xxvip.cpp:49, 528-540"
+    },
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 75, step 7"
+    }
+   ],
+   "transport": "Embedded PML ESC&b16W",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "Duplex",
+    "ru": "Дуплекс"
+   },
+   "consumes": "none",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "source",
+   "date": "2026-12-31",
+   "note": {
+    "en": "It is not known whether the value survives power-off, so the app does not send it",
+    "ru": "Неизвестно, сохраняется ли значение после выключения, поэтому приложение его не посылает"
+   }
+  },
+  {
+   "id": "speed-mech",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Fast page change",
+    "ru": "Ускоренная смена страниц",
+    "uk": "Прискорена зміна сторінок",
+    "de": "Schneller Blattwechsel"
+   },
+   "purpose": {
+    "en": "Starts the next sheet early",
+    "ru": "Раннее начало следующего листа"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "prnt/hpcups/PrinterCommands.h:67-69; Pcl3Gui2.cpp:141 turns it off for duplex"
+    }
+   ],
+   "transport": "PCL3GUI ESC*o5W 0D",
+   "direction": "out",
+   "scope": "newer models",
+   "conditions": {
+    "en": "—",
+    "ru": "—"
+   },
+   "consumes": "none",
+   "reply": "none",
+   "timeout": "—",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "unsupported",
+   "date": "2026-12-31",
+   "note": {
+    "en": "The 980C PPD never enables it and HP disables it for duplex",
+    "ru": "PPD 980C его не включает, для дуплекса HP его отключает"
+   }
+  },
+  {
+   "id": "borderless",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Borderless printing",
+    "ru": "Печать без полей",
+    "uk": "Друк без полів",
+    "de": "Randlosdruck"
+   },
+   "purpose": {
+    "en": "Overspray commands",
+    "ru": "Команды печати за край"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "prnt/hpcups/Pcl3Gui2.cpp:184-215"
+    },
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 104, minimum margins"
+    }
+   ],
+   "transport": "PCL3GUI ESC*o5W 0E",
+   "direction": "out",
+   "scope": "newer models",
+   "conditions": {
+    "en": "—",
+    "ru": "—"
+   },
+   "consumes": "—",
+   "reply": "none",
+   "timeout": "—",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "unsupported",
+   "date": "2026-12-31",
+   "note": {
+    "en": "HP lists minimum margins for this printer",
+    "ru": "Для этого принтера HP указывает минимальные поля"
+   }
+  },
+  {
+   "id": "clean-1",
+   "group": "service",
+   "daily": true,
+   "title": {
+    "en": "Cleaning, level 1",
+    "ru": "Очистка, уровень 1",
+    "uk": "Очищення, рівень 1",
+    "de": "Reinigung Stufe 1"
+   },
+   "purpose": {
+    "en": "Wipe of both cartridges, value 100",
+    "ru": "Протирка обоих картриджей, значение 100"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "base/maint.py:1395; base/pml.py OID_CLEAN"
+    }
+   ],
+   "transport": "Embedded PML 1.4.1.5.1.1 = 100",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP (clean-type 1)",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "ink of both pens",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Wait for idle, then judge a test sheet",
+    "ru": "Дождаться готовности и оценить тестовый лист"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Bytes match HPLIP. It cannot be limited to HP 78",
+    "ru": "Байты совпадают с HPLIP. Ограничить очистку одним HP 78 нельзя"
+   }
+  },
+  {
+   "id": "clean-2",
+   "group": "service",
+   "daily": true,
+   "title": {
+    "en": "Cleaning, level 2",
+    "ru": "Очистка, уровень 2",
+    "uk": "Очищення, рівень 2",
+    "de": "Reinigung Stufe 2"
+   },
+   "purpose": {
+    "en": "Prime, value 200",
+    "ru": "Прокачка, значение 200"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "base/maint.py:1399"
+    }
+   ],
+   "transport": "Embedded PML 1.4.1.5.1.1 = 200",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "After level 1 did not help",
+    "ru": "Если уровень 1 не помог"
+   },
+   "consumes": "more ink of both pens",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Wait for idle",
+    "ru": "Дождаться готовности"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "The app asks for the result of level 1 first",
+    "ru": "Приложение сначала спрашивает результат уровня 1"
+   }
+  },
+  {
+   "id": "clean-3",
+   "group": "service",
+   "daily": true,
+   "title": {
+    "en": "Cleaning, level 3",
+    "ru": "Очистка, уровень 3",
+    "uk": "Очищення, рівень 3",
+    "de": "Reinigung Stufe 3"
+   },
+   "purpose": {
+    "en": "Wipe and spit, value 300",
+    "ru": "Протирка с прочисткой, значение 300"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "base/maint.py:1403"
+    }
+   ],
+   "transport": "Embedded PML 1.4.1.5.1.1 = 300",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "After level 2 did not help",
+    "ru": "Если уровень 2 не помог"
+   },
+   "consumes": "most ink of both pens",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Wait for idle",
+    "ru": "Дождаться готовности"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "HP: unnecessary cleaning wastes ink and shortens cartridge life",
+    "ru": "HP: лишняя очистка тратит чернила и сокращает срок картриджа"
+   }
+  },
+  {
+   "id": "align",
+   "group": "service",
+   "daily": true,
+   "title": {
+    "en": "Cartridge alignment",
+    "ru": "Выравнивание картриджей",
+    "uk": "Вирівнювання картриджів",
+    "de": "Patronenausrichtung"
+   },
+   "purpose": {
+    "en": "The printer prints and reads a calibration page",
+    "ru": "Принтер печатает и сам считывает страницу калибровки"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "base/maint.py:48; OID_AUTO_ALIGNMENT"
+    },
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 55, 64, 75"
+    }
+   ],
+   "transport": "Embedded PML 1.1.5.2 = 1100",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP (align-type 1)",
+   "conditions": {
+    "en": "Plain paper loaded",
+    "ru": "Загружена обычная бумага"
+   },
+   "consumes": "1 sheet, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "HP also prints this page after every cartridge change",
+    "ru": "HP печатает эту страницу и после каждой замены картриджа"
+   }
+  },
+  {
+   "id": "hp-test-page",
+   "group": "service",
+   "daily": true,
+   "title": {
+    "en": "HPLIP control sheet",
+    "ru": "Контрольный лист HPLIP",
+    "uk": "Контрольний аркуш HPLIP",
+    "de": "HPLIP-Kontrollblatt"
+   },
+   "purpose": {
+    "en": "Compare before and after cleaning",
+    "ru": "Сравнение до и после очистки"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "base/device.py:2466; data/ps/clean_page.pdf.gz"
+    }
+   ],
+   "transport": "CUPS",
+   "direction": "out",
+   "scope": "any HP",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "1 sheet, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Rendered through the selected driver",
+    "ru": "Печатается через выбранный драйвер"
+   }
+  },
+  {
+   "id": "arrow",
+   "group": "panel",
+   "daily": true,
+   "title": {
+    "en": "Yellow arrow",
+    "ru": "Жёлтая стрелка",
+    "uk": "Жовта стрілка",
+    "de": "Gelber Pfeil"
+   },
+   "purpose": {
+    "en": "Five icons under the cover name the bad or low cartridge",
+    "ru": "Пять значков под крышкой указывают картридж с ошибкой или низким уровнем"
+   },
+   "sources": [
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 50-52"
+    }
+   ],
+   "transport": "Printer cover",
+   "direction": "look",
+   "scope": "980cxi",
+   "conditions": {
+    "en": "Printer on, cover open",
+    "ru": "Принтер включён, крышка открыта"
+   },
+   "consumes": "none",
+   "reply": "icon 1-5",
+   "timeout": "—",
+   "stop": {
+    "en": "Not needed, read only",
+    "ru": "Не требуется, только чтение"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "If the light stops flashing when the cover opens, HP says the cause is low ink",
+    "ru": "Если лампа гаснет при открытой крышке, по данным HP причина в низком уровне чернил"
+   }
+  },
+  {
+   "id": "one-pen",
+   "group": "panel",
+   "daily": false,
+   "title": {
+    "en": "Printing with one cartridge",
+    "ru": "Печать с одним картриджем",
+    "uk": "Друк з одним картриджем",
+    "de": "Druck mit einer Patrone"
+   },
+   "purpose": {
+    "en": "Reserve mode known from later models",
+    "ru": "Резервный режим более новых моделей"
+   },
+   "sources": [
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 51, 53: “The printer requires both print cartridges”"
+    },
+    {
+     "name": "HP User's Guide 990C",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08293.pdf",
+     "ref": "p. 44: does not print with only one cartridge"
+    }
+   ],
+   "transport": "—",
+   "direction": "—",
+   "scope": "980cxi",
+   "conditions": {
+    "en": "—",
+    "ru": "—"
+   },
+   "consumes": "—",
+   "reply": "—",
+   "timeout": "—",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "unsupported",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Leave an empty cartridge in place instead of removing it",
+    "ru": "Пустой картридж оставляйте в каретке, а не вынимайте"
+   }
+  },
+  {
+   "id": "resume-button",
+   "group": "panel",
+   "daily": true,
+   "title": {
+    "en": "Resume button",
+    "ru": "Кнопка Resume",
+    "uk": "Кнопка Resume",
+    "de": "Resume-Taste"
+   },
+   "purpose": {
+    "en": "Continue after loading paper or clearing a jam",
+    "ru": "Продолжить после загрузки бумаги или замятия"
+   },
+   "sources": [
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 6, 66-67"
+    }
+   ],
+   "transport": "Printer panel",
+   "direction": "press",
+   "scope": "980cxi",
+   "conditions": {
+    "en": "Resume light flashes",
+    "ru": "Мигает лампа Resume"
+   },
+   "consumes": "none",
+   "reply": "light goes out",
+   "timeout": "—",
+   "stop": {
+    "en": "Cancel button",
+    "ru": "Кнопка Cancel"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "If a CUPS job is waiting, it continues",
+    "ru": "Ожидающее задание CUPS продолжится"
+   }
+  },
+  {
+   "id": "panel-selftest",
+   "group": "panel",
+   "daily": false,
+   "title": {
+    "en": "Self-test from the buttons",
+    "ru": "Самотест с кнопок",
+    "uk": "Самотест кнопками",
+    "de": "Selbsttest per Tasten"
+   },
+   "purpose": {
+    "en": "Page printed without a computer",
+    "ru": "Страница без компьютера"
+   },
+   "sources": [
+    {
+     "name": "Search of HP documents",
+     "url": "https://support.hp.com/za-en/product/setup-user-guides/hp-deskjet-900-printer-series/model/28738",
+     "ref": "No sequence for the 980cxi was found"
+    }
+   ],
+   "transport": "Printer panel",
+   "direction": "press",
+   "scope": "other Deskjets",
+   "conditions": {
+    "en": "—",
+    "ru": "—"
+   },
+   "consumes": "1 sheet",
+   "reply": "—",
+   "timeout": "—",
+   "stop": {
+    "en": "Do not try sequences of other models",
+    "ru": "Не пробуйте комбинации от других моделей"
+   },
+   "status": "nodata",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Button sequences found online belong to other models. A C6500A service manual would settle it",
+    "ru": "Найденные комбинации относятся к другим моделям. Нужна сервисная книга C6500A"
+   }
+  },
+  {
+   "id": "duplex-reseat",
+   "group": "panel",
+   "daily": true,
+   "title": {
+    "en": "Reseat the duplex module",
+    "ru": "Переустановка модуля дуплекса",
+    "uk": "Перевстановлення модуля дуплекса",
+    "de": "Duplexmodul neu einsetzen"
+   },
+   "purpose": {
+    "en": "Side buttons release it, both sides must snap in",
+    "ru": "Боковые кнопки освобождают модуль, обе стороны должны защёлкнуться"
+   },
+   "sources": [
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 82, 84"
+    }
+   ],
+   "transport": "Rear of the printer",
+   "direction": "mechanical",
+   "scope": "C6463A",
+   "conditions": {
+    "en": "Printer off",
+    "ru": "Принтер выключен"
+   },
+   "consumes": "none",
+   "reply": "both sides latched",
+   "timeout": "—",
+   "stop": {
+    "en": "Not needed, read only",
+    "ru": "Не требуется, только чтение"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "HP's own advice when only one side prints",
+    "ru": "Совет HP на случай, когда печатается одна сторона"
+   }
+  },
+  {
+   "id": "envelope",
+   "group": "print",
+   "daily": true,
+   "title": {
+    "en": "Envelope slot",
+    "ru": "Щель для конвертов",
+    "uk": "Щілина для конвертів",
+    "de": "Umschlagschlitz"
+   },
+   "purpose": {
+    "en": "One envelope, flap left and up",
+    "ru": "Один конверт, клапан слева и вверх"
+   },
+   "sources": [
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 18-19, 95-96"
+    }
+   ],
+   "transport": "OUT tray, single slot",
+   "direction": "mechanical",
+   "scope": "980cxi",
+   "conditions": {
+    "en": "75-90 g/m², OUT tray down",
+    "ru": "75–90 г/м², выходной лоток опущен"
+   },
+   "consumes": "1 envelope",
+   "reply": "—",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "HP lists No. 10, A2, DL and C6. C5 exists in the PPD but not in HP's list",
+    "ru": "HP указывает No. 10, A2, DL и C6. C5 есть в PPD, но не в списке HP"
+   }
+  },
+  {
+   "id": "banner",
+   "group": "print",
+   "daily": false,
+   "title": {
+    "en": "Banner paper",
+    "ru": "Рулонная бумага-гармошка",
+    "uk": "Папір-гармошка",
+    "de": "Endlospapier"
+   },
+   "purpose": {
+    "en": "Up to 20 joined sheets",
+    "ru": "До 20 соединённых листов"
+   },
+   "sources": [
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 34, 95-96"
+    }
+   ],
+   "transport": "OUT tray up",
+   "direction": "out",
+   "scope": "980cxi",
+   "conditions": {
+    "en": "Fan-fold paper",
+    "ru": "Фальцованная бумага"
+   },
+   "consumes": "paper, ink",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "source",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Neither PPD has a banner mode",
+    "ru": "Ни в одном PPD нет такого режима"
+   }
+  },
+  {
+   "id": "infrared",
+   "group": "status",
+   "daily": false,
+   "title": {
+    "en": "Infrared printing",
+    "ru": "Инфракрасная печать",
+    "uk": "Інфрачервоний друк",
+    "de": "Infrarotdruck"
+   },
+   "purpose": {
+    "en": "IrDA from old laptops and Palm",
+    "ru": "IrDA со старых ноутбуков и Palm"
+   },
+   "sources": [
+    {
+     "name": "HP Quick Help 9xx (980cxi C6500A)",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08643.pdf",
+     "ref": "p. 42-44, 103; the 980 specification lists only USB and parallel"
+    },
+    {
+     "name": "HP User's Guide 990C",
+     "url": "https://h10032.www1.hp.com/ctg/Manual/bpd08293.pdf",
+     "ref": "p. 22"
+    }
+   ],
+   "transport": "IrDA",
+   "direction": "in",
+   "scope": "990 series",
+   "conditions": {
+    "en": "—",
+    "ru": "—"
+   },
+   "consumes": "—",
+   "reply": "—",
+   "timeout": "—",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "unsupported",
+   "date": "2026-12-31",
+   "note": {
+    "en": "The 980cxi interface list has no infrared, Macs have no IrDA",
+    "ru": "В списке интерфейсов 980cxi нет ИК, у Mac нет IrDA"
+   }
+  },
+  {
+   "id": "mlc",
+   "group": "transport",
+   "daily": false,
+   "title": {
+    "en": "MLC channels",
+    "ru": "Каналы MLC",
+    "uk": "Канали MLC",
+    "de": "MLC-Kanäle"
+   },
+   "purpose": {
+    "en": "Parallel print and PML channels over one cable",
+    "ru": "Параллельные каналы печати и PML по одному кабелю"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "io/hpmud/mlc.c; models.dat:16723 io-mode=1"
+    },
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "live ID: CMD:MLC,PCL,PML"
+    }
+   ],
+   "transport": "USB bulk",
+   "direction": "in/out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "Exclusive USB interface, CUPS stopped",
+    "ru": "Монопольный интерфейс USB, CUPS остановлен"
+   },
+   "consumes": "none",
+   "reply": "PML answers",
+   "timeout": "—",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "source",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Would compete with CUPS for the interface. HPLIP itself uses this model without MLC",
+    "ru": "Конкурировал бы с CUPS за интерфейс. Сам HPLIP работает с этой моделью без MLC"
+   }
+  },
+  {
+   "id": "dot4",
+   "group": "transport",
+   "daily": false,
+   "title": {
+    "en": "DOT4 (IEEE 1284.4)",
+    "ru": "DOT4 (IEEE 1284.4)",
+    "uk": "DOT4 (IEEE 1284.4)",
+    "de": "DOT4 (IEEE 1284.4)"
+   },
+   "purpose": {
+    "en": "Successor of MLC",
+    "ru": "Преемник MLC"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "io/hpmud/dot4.c"
+    }
+   ],
+   "transport": "USB bulk",
+   "direction": "in/out",
+   "scope": "newer models",
+   "conditions": {
+    "en": "—",
+    "ru": "—"
+   },
+   "consumes": "—",
+   "reply": "—",
+   "timeout": "—",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "unsupported",
+   "date": "2026-12-31",
+   "note": {
+    "en": "The printer does not list DOT4 in CMD",
+    "ru": "Принтер не указывает DOT4 в поле CMD"
+   }
+  },
+  {
+   "id": "pjl",
+   "group": "transport",
+   "daily": false,
+   "title": {
+    "en": "PJL",
+    "ru": "PJL",
+    "uk": "PJL",
+    "de": "PJL"
+   },
+   "purpose": {
+    "en": "Only UEL and ENTER LANGUAGE=PCL3GUI are confirmed",
+    "ru": "Подтверждены только UEL и ENTER LANGUAGE=PCL3GUI"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "prnt/hpcups/Encapsulator.cpp:50; base/maint.py"
+    }
+   ],
+   "transport": "USB bulk",
+   "direction": "out",
+   "scope": "980C, DJ9xxVIP",
+   "conditions": {
+    "en": "USB, status 1000, empty queue",
+    "ru": "USB, код 1000, пустая очередь"
+   },
+   "consumes": "none",
+   "reply": "none",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Cancel the job in Queue",
+    "ru": "Отменить задание в разделе «Очередь»"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "PJL is not in CMD, so queries (INFO, USTATUS) are not sent",
+    "ru": "PJL нет в поле CMD, поэтому запросы INFO и USTATUS не посылаются"
+   }
+  },
+  {
+   "id": "resume-ipp",
+   "group": "queue",
+   "daily": true,
+   "title": {
+    "en": "Resume the queue",
+    "ru": "Возобновить очередь",
+    "uk": "Відновити чергу",
+    "de": "Warteschlange fortsetzen"
+   },
+   "purpose": {
+    "en": "IPP Resume-Printer after a USB failure",
+    "ru": "IPP Resume-Printer после сбоя USB"
+   },
+   "sources": [
+    {
+     "name": "CUPS / IPP",
+     "url": "https://www.cups.org/doc/spec-ipp.html",
+     "ref": "Resume-Printer 0x0011"
+    }
+   ],
+   "transport": "IPP localhost",
+   "direction": "out",
+   "scope": "CUPS",
+   "conditions": {
+    "en": "Queue stopped",
+    "ru": "Очередь остановлена"
+   },
+   "consumes": "none; an active job restarts from page 1",
+   "reply": "IPP status",
+   "timeout": "CUPS",
+   "stop": {
+    "en": "Pause",
+    "ru": "Пауза"
+   },
+   "status": "verified",
+   "date": "2026-12-31",
+   "note": {
+    "en": "Job 83 restarted from page 1 after a resume",
+    "ru": "Задание 83 после возобновления началось с первой страницы"
+   }
+  },
+  {
+   "id": "firmware",
+   "group": "service",
+   "daily": false,
+   "title": {
+    "en": "Firmware update",
+    "ru": "Обновление прошивки",
+    "uk": "Оновлення прошивки",
+    "de": "Firmware-Update"
+   },
+   "purpose": {
+    "en": "Replace the program inside the printer",
+    "ru": "Замена программы внутри принтера"
+   },
+   "sources": [
+    {
+     "name": "HPLIP 3.26.6",
+     "url": "https://sourceforge.net/projects/hplip/files/hplip/3.26.6/",
+     "ref": "data/models/models.dat:16720 fw-download=False"
+    }
+   ],
+   "transport": "—",
+   "direction": "—",
+   "scope": "980C",
+   "conditions": {
+    "en": "—",
+    "ru": "—"
+   },
+   "consumes": "—",
+   "reply": "—",
+   "timeout": "—",
+   "stop": {
+    "en": "Never sent by the app",
+    "ru": "Приложение не отправляет"
+   },
+   "status": "nodata",
+   "date": "2026-12-31",
+   "note": {
+    "en": "No image and no upload method were found. The HPLIP flag only describes the driver, not the chip",
+    "ru": "Не найдены ни образ, ни способ загрузки. Флаг HPLIP описывает драйвер, а не микросхему"
+   }
+  },
+  {
+   "id": "icc",
+   "group": "print",
+   "daily": true,
+   "title": {
+    "en": "Input ICC profile",
+    "ru": "Входной профиль ICC",
+    "uk": "Вхідний профіль ICC",
+    "de": "Eingangs-ICC-Profil"
+   },
+   "purpose": {
+    "en": "Colour of photos before printing",
+    "ru": "Цвет фотографий до печати"
+   },
+   "sources": [
+    {
+     "name": "Deskjet Studio",
+     "url": "https://github.com/CtrlAltBogdan/Deskjet-Studio",
+     "ref": "Layout.swift"
+    }
+   ],
+   "transport": "Mac",
+   "direction": "—",
+   "scope": "images only",
+   "conditions": {
+    "en": "RGB profile",
+    "ru": "Профиль RGB"
+   },
+   "consumes": "none",
+   "reply": "—",
+   "timeout": "—",
+   "stop": {
+    "en": "Not needed, read only",
+    "ru": "Не требуется, только чтение"
+   },
+   "status": "ready",
+   "date": "2026-12-31",
+   "note": {
+    "en": "No measured output profile exists for this printer",
+    "ru": "Измеренного выходного профиля для этого принтера нет"
+   }
+  }
+ ]
+}

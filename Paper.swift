@@ -8,10 +8,12 @@ struct Block: Identifiable, Codable, Equatable {
   var x: Double, y: Double, w: Double, h: Double
   var text = "", size = 12.0, bold = false, align = 0
   var photo: Data?
+  // Optional so that drafts of earlier versions still open.
+  var font: String?, rule: Bool?, role: Int?
   var rect: CGRect { CGRect(x: x, y: y, width: w, height: h) }
   mutating func limit() {
     w = min(200, max(8, w))
-    h = min(281, max(6, h))
+    h = min(281, max(rule == true ? 0.3 : 6, h))
     x = max(5, min(205 - w, x))
     y = max(4, min(285 - h, y))
     size = min(96, max(6, size))
@@ -20,15 +22,29 @@ struct Block: Identifiable, Codable, Equatable {
     guard let photo, let src = CGImageSourceCreateWithData(photo as CFData, nil) else { return nil }
     return CGImageSourceCreateImageAtIndex(src, 0, nil)
   }
+  static let fonts = ["Georgia", "Times New Roman", "Helvetica Neue", "Avenir Next", "Snell Roundhand"]
+  static func face(_ name: String?, _ size: Double, _ bold: Bool) -> NSFont {
+    guard let name, let base = NSFont(name: name, size: size) else {
+      return .systemFont(ofSize: size, weight: bold ? .bold : .regular)
+    }
+    return bold ? NSFontManager.shared.convert(base, toHaveTrait: .boldFontMask) : base
+  }
   func draw(_ c: CGContext) throws -> Bool {
     c.saveGState()
     defer { c.restoreGState() }
     let box = CGRect(
       x: x * mmUnit, y: 842 - (y + h) * mmUnit, width: w * mmUnit, height: h * mmUnit)
     c.clip(to: box)
+    if rule == true {
+      c.setFillColor(gray: 0, alpha: 1)
+      c.fill(box)
+      return true
+    }
     if photo != nil {
       guard let cg = image else { throw Failure("Cannot open file") }
-      let f = max(box.width / CGFloat(cg.width), box.height / CGFloat(cg.height))
+      // Photos fill their box; a signature or logo (role 5) must not be cropped.
+      let ratios = [box.width / CGFloat(cg.width), box.height / CGFloat(cg.height)]
+      let f = role == 5 ? ratios.min()! : ratios.max()!
       let width = CGFloat(cg.width) * f
       let height = CGFloat(cg.height) * f
       c.interpolationQuality = .high
@@ -44,7 +60,7 @@ struct Block: Identifiable, Codable, Equatable {
       string: text,
       attributes: [
         .paragraphStyle: style,
-        .font: NSFont.systemFont(ofSize: size, weight: bold ? .bold : .regular),
+        .font: Self.face(font, size, bold),
         .foregroundColor: NSColor.black,
       ])
     if str.length == 0 { return true }
@@ -59,15 +75,46 @@ struct Block: Identifiable, Codable, Equatable {
 struct Paper: Codable, Equatable {
   var pages: [[Block]] = [[]]
   var marks = false
-  static func letter() -> [Block] {
-    [
-      Block(x: 20, y: 16, w: 90, h: 30, text: t("Sender"), size: 10),
-      Block(x: 110, y: 47, w: 80, h: 34, text: t("Recipient")),
+  // Optional for drafts of earlier versions.
+  var numbered: Bool?
+  static let styles = ["Classic", "Modern", "Window DIN 5008"]
+  static func letter(_ style: Int = 0) -> [Block] {
+    let date = Date().formatted(date: .long, time: .omitted)
+    if style == 1 {
+      let f = "Avenir Next"
+      return [
+        Block(x: 20, y: 18, w: 170, h: 12, text: t("Sender name"), size: 22, bold: true, font: f),
+        Block(x: 20, y: 31, w: 170, h: 8, text: t("Sender line"), size: 9, font: f, role: 1),
+        Block(x: 20, y: 41, w: 170, h: 0.7, rule: true),
+        Block(x: 20, y: 52, w: 90, h: 34, text: t("Recipient"), font: f, role: 2),
+        Block(x: 120, y: 52, w: 70, h: 8, text: date, size: 10, align: 2, font: f),
+        Block(x: 20, y: 96, w: 170, h: 12, text: t("Subject"), size: 15, bold: true, font: f),
+        Block(x: 20, y: 112, w: 170, h: 126, text: t("Letter body"), size: 11, font: f, role: 3),
+        Block(x: 20, y: 244, w: 90, h: 30, text: t("Signature"), size: 11, font: f),
+      ]
+    }
+    if style == 2 {
+      // DIN 5008 form B: address window at 20/45 mm, 85 x 45 mm; folds at 105 and 210 mm.
+      return [
+        Block(x: 25, y: 14, w: 165, h: 22, text: t("Sender name"), size: 14, bold: true),
+        Block(x: 25, y: 46, w: 80, h: 6, text: t("Sender line"), size: 7, role: 1),
+        Block(x: 25, y: 62.7, w: 80, h: 27.3, text: t("Recipient"), size: 11, role: 2),
+        Block(x: 125, y: 50, w: 65, h: 8, text: date, size: 11),
+        Block(x: 25, y: 98, w: 165, h: 9, text: t("Subject"), size: 12, bold: true),
+        Block(x: 25, y: 112, w: 165, h: 126, text: t("Letter body"), size: 11, role: 3),
+        Block(x: 25, y: 244, w: 90, h: 30, text: t("Signature"), size: 11),
+        Block(x: 7, y: 105, w: 8, h: 0.3, rule: true),
+        Block(x: 7, y: 210, w: 8, h: 0.3, rule: true),
+      ]
+    }
+    return [
+      Block(x: 20, y: 16, w: 90, h: 30, text: t("Sender"), size: 10, role: 1),
+      Block(x: 110, y: 47, w: 80, h: 34, text: t("Recipient"), role: 2),
       Block(
         x: 20, y: 82, w: 170, h: 10, text: Date().formatted(date: .long, time: .omitted), size: 11,
         align: 2),
       Block(x: 20, y: 98, w: 170, h: 14, text: t("Subject"), size: 16, bold: true),
-      Block(x: 20, y: 118, w: 170, h: 120, text: t("Letter body")),
+      Block(x: 20, y: 118, w: 170, h: 120, text: t("Letter body"), role: 3),
       Block(x: 20, y: 244, w: 170, h: 30, text: t("Signature")),
     ]
   }
@@ -102,6 +149,13 @@ struct Paper: Codable, Equatable {
             }
             c.strokePath()
           }
+        }
+        if numbered == true {
+          let line = CTLineCreateWithAttributedString(
+            NSAttributedString(
+              string: "\(i + 1) / \(pages.count)", attributes: [.font: NSFont.systemFont(ofSize: 9)]))
+          c.textPosition = CGPoint(x: 297.5 - CTLineGetTypographicBounds(line, nil, nil, nil) / 2, y: 42)
+          CTLineDraw(line, c)
         }
         c.endPDFPage()
       }

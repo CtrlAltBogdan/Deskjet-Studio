@@ -7,14 +7,41 @@ struct Ink {
   var pixels = 0
   var blank: Bool { dots.allSatisfy { $0 == 0 } }
   var fraction: [Double] { dots.map { Double($0) / Double(max(1, pixels)) } }
-  static func decode(_ data: Data) throws -> Ink {
+  /// Coarse picture of the first page: one pixel per 8 x 8 dots, all planes together.
+  var thumb = [Int](), columns = 0
+  func image() -> CGImage? {
+    guard columns > 0, !thumb.isEmpty else { return nil }
+    let gray = thumb.map { UInt8(255 - min(255, $0 * 255 / 64)) }
+    guard let p = CGDataProvider(data: Data(gray) as CFData) else { return nil }
+    return CGImage(
+      width: columns, height: gray.count / columns, bitsPerComponent: 8, bitsPerPixel: 8,
+      bytesPerRow: columns, space: CGColorSpaceCreateDeviceGray(),
+      bitmapInfo: CGBitmapInfo(rawValue: 0), provider: p, decode: nil, shouldInterpolate: true,
+      intent: .defaultIntent)
+  }
+  static func decode(_ data: Data, picture: Bool = false) throws -> Ink {
     let bad = Failure("Unknown raster")
     guard let start = data.range(of: Data("\u{1b}*r1A".utf8)), start.lowerBound < 1024 else {
       throw bad
     }
     let header = String(decoding: data.prefix(start.lowerBound), as: UTF8.self)
     guard header.contains("\u{1b}*b2M") else { throw bad }
-    let planes = header.contains("\u{1b}*r-4U") ? 4 : 1
+    // Duplex jobs describe the raster with a descriptor: format 2, plane count, then
+    // horizontal dpi, vertical dpi and levels for every plane.
+    var described: (planes: Int, dpi: Int)?
+    if let mark = header.range(of: "\u{1b}\\*g[0-9]+W", options: .regularExpression),
+      let at = data.range(of: Data(header[mark].utf8))?.upperBound,
+      let size = Int(header[mark].dropFirst(3).dropLast())
+    {
+      let d = [UInt8](data[at..<min(at + size, start.lowerBound)])
+      guard d.count == size, size >= 8, d[0] == 2, size == 2 + 6 * Int(d[1]) else { throw bad }
+      let parts = (0..<Int(d[1])).map { Array(d[(2 + 6 * $0)..<(8 + 6 * $0)]) }
+      guard [1, 4].contains(parts.count), parts.allSatisfy({ $0 == parts[0] }),
+        parts[0][0...1] == parts[0][2...3], parts[0][4] == 0, parts[0][5] == 2
+      else { throw bad }
+      described = (parts.count, Int(parts[0][0]) * 256 + Int(parts[0][1]))
+    }
+    let planes = described?.planes ?? (header.contains("\u{1b}*r-4U") ? 4 : 1)
     func integer(_ mark: String, _ terminator: Character) throws -> Int {
       for part in header.components(separatedBy: mark).dropFirst() {
         let digits = part.prefix(while: { $0.isNumber })
@@ -29,7 +56,15 @@ struct Ink {
     let height = try integer("\u{1b}*r", "T")
     var ink = Ink()
     ink.pixels = width * height
-    ink.dpi = try integer("\u{1b}*t", "R")
+    ink.dpi = try described?.dpi ?? integer("\u{1b}*t", "R")
+    if picture && width <= 10000 && height <= 17000 {
+      ink.columns = (width + 7) / 8
+      ink.thumb = Array(repeating: 0, count: ink.columns * (height / 8 + 1))
+    }
+    func plot(_ column: Int, _ row: Int, _ bits: Int) {
+      let i = row / 8 * ink.columns + column
+      if column < ink.columns && i < ink.thumb.count { ink.thumb[i] += bits }
+    }
     var pos = start.upperBound
     var plane = 0
     var rows = 0
@@ -64,12 +99,18 @@ struct Ink {
         if code < 128 {
           let n = code + 1
           guard pos + n <= end else { throw bad }
-          for j in pos..<(pos + n) { ink.dots[plane] += bytes[j].nonzeroBitCount }
+          for j in pos..<(pos + n) {
+            let bits = bytes[j].nonzeroBitCount
+            ink.dots[plane] += bits
+            if picture { plot(decoded + j - pos, rows, bits) }
+          }
           pos += n
           decoded += n
         } else if code > 128 {
           guard pos < end else { throw bad }
-          ink.dots[plane] += (257 - code) * bytes[pos].nonzeroBitCount
+          let bits = bytes[pos].nonzeroBitCount
+          ink.dots[plane] += (257 - code) * bits
+          if picture && bits > 0 { for j in 0..<(257 - code) { plot(decoded + j, rows, bits) } }
           pos += 1
           decoded += 257 - code
         }
@@ -81,6 +122,9 @@ struct Ink {
     throw bad
   }
   static func filter(_ pdf: Data, _ prefs: Settings) throws -> Ink {
+    try decode(pcl(pdf, prefs))
+  }
+  static func pcl(_ pdf: Data, _ prefs: Settings) throws -> Data {
     let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
     try FileManager.default.createDirectory(
       at: dir, withIntermediateDirectories: false, attributes: [.posixPermissions: 448])
@@ -102,7 +146,7 @@ struct Ink {
     let raster = pipe.fileHandleForReading.readDataToEndOfFile()
     proc.waitUntilExit()
     guard proc.terminationStatus == 0 else { throw Failure("Check PPD") }
-    return try decode(raster)
+    return raster
   }
 }
 func bandPeriod(_ values: [Double]) -> Int? {

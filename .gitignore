@@ -13,3 +13,6 @@ Tests/image.png
 Tests/target
 Tests/run
 issues
+Native/build/
+Tests/protocol
+Tests/letters

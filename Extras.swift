@@ -33,7 +33,7 @@ extension Center {
     do {
       let session = try JSONDecoder().decode(Session.self, from: data)
       let s = session.settings
-      guard [1, 2, 4, 6, 9].contains(s.nup), (0...4).contains(s.photo), (0...3).contains(s.feed)
+      guard [1, 2, 4, 6, 9].contains(s.nup), (0...5).contains(s.photo), (0...3).contains(s.feed)
       else { throw Failure("Cannot open file") }
       let list = try session.inputs.map { entry -> Source in
         guard entry.url.isFileURL, (0...3).contains(entry.edit.turns),

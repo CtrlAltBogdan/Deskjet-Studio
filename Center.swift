@@ -35,6 +35,17 @@ class Center: ObservableObject {
   @Published var section: Int? = 0
   @Published var info = Row()
   @Published var device = Device("")
+  /// 0 not on the bus, 1 connected but silent, 2 answering.
+  @Published var link = 0
+  @Published var port = -1
+  @Published var seen: Date?
+  @Published var trace = [String: Date]()
+  @Published var built: Built?
+  @Published var building = false
+  /// CUPS id of the one-sheet duplex test while it runs.
+  @Published var trial: Int?
+  @Published var secondSheet = false
+  var watch: USBWatch?
   @Published var jobs = [Job]()
   @Published var busy = false
   @Published var notice = ""
@@ -61,8 +72,7 @@ class Center: ObservableObject {
   @Published var profiles = [String: Settings]()
   var recovery = Recovery()
   var canPrint: Bool {
-    free && orphans.isEmpty && output != nil && matched && device.code == 1000 && !device.coverOpen
-      && state == "3"
+    free && orphans.isEmpty && output != nil && matched && accepts(device) && state == "3"
       && active.isEmpty && info["jobsOK"] as? Bool == true
       && info["printer-is-accepting-jobs"] as? String != "false"
   }
@@ -100,9 +110,9 @@ class Center: ObservableObject {
       .compactMap { info[$0] as? String }.filter { !$0.isEmpty && $0 != "none" }.joined(
         separator: " · ")
   }
-  var matched: Bool { device.matches(info["device-uri"] as? String ?? "") }
+  var matched: Bool { link == 2 && device.matches(info["device-uri"] as? String ?? "") }
   var active: [Job] { jobs.filter { $0.state < 7 } }
-  var free: Bool { !busy && pending.isEmpty && tracked == 0 }
+  var free: Bool { !busy && !building && pending.isEmpty && tracked == 0 }
   init() {
     timer = Timer.scheduledTimer(withTimeInterval: 4, repeats: true) { [weak self] _ in
       self?.refresh()
@@ -114,6 +124,7 @@ class Center: ObservableObject {
     prefs.preset(1)
     if driver.sizes["A4"] != nil { prefs.options["PageSize"] = "A4" }
     restore()
+    watch = USBWatch { [weak self] in self?.refresh() }
     refresh()
   }
   func record(_ message: String) {
@@ -133,9 +144,10 @@ class Center: ObservableObject {
       }
     }
   }
-  func alert(_ msg: String) {
+  /// `log` replaces the text in the log when the message names a document.
+  func alert(_ msg: String, log: String? = nil) {
     error = msg
-    record(msg)
+    record(log ?? msg)
   }
   func notify(_ msg: String) {
     guard UserDefaults.standard.bool(forKey: "notify") else { return }
@@ -153,6 +165,8 @@ class Center: ObservableObject {
     io.async {
       let snap = snapshot() as? Row ?? [:]
       let dev = Device(probe() ?? "")
+      let link = Int(linkState())
+      let port = Int(portStatus())
       let ids = Set((snap["jobs"] as? [Row] ?? []).map(Job.init).filter { $0.state < 7 }.map(\.id))
       let workers =
         inspect && snap["jobsOK"] as? Bool == true
@@ -161,7 +175,15 @@ class Center: ObservableObject {
         if let workers { self.orphans = workers }
         self.fetching = false
         self.info = snap
-        self.device = dev
+        if link != self.link { addHistory(t(["USB offline", "USB silent", "USB connected"][link])) }
+        self.link = link
+        self.port = port
+        // A silent printer keeps its last answer on screen, marked as old.
+        if link != 1 {
+          if dev.code != self.device.code, dev.code != nil { addHistory(dev.status) }
+          self.device = dev
+        }
+        if link == 2 && dev.code != nil { self.seen = Date() }
         self.jobs = (snap["jobs"] as? [Row] ?? []).map(Job.init).sorted { $0.id > $1.id }
         self.react()
       }
@@ -173,6 +195,7 @@ class Center: ObservableObject {
       record(matched ? "USB connected" : "USB disconnected")
       if matched { notify(t("Reconnected")) }
     }
+    follow()
     let key =
       state + " " + reason + " " + device.status + " "
       + active.map { "#\($0.id) \($0.label) \($0.details)" }.joined()
@@ -220,7 +243,7 @@ class Center: ObservableObject {
           notify(notice)
           return
         }
-        if state == "3" && active.isEmpty && matched && device.code == 1000 && !device.coverOpen {
+        if state == "3" && active.isEmpty && matched && accepts(device) {
           ticks += 1
         } else {
           ticks = 0
@@ -240,11 +263,12 @@ class Center: ObservableObject {
   func add(_ urls: [URL]) {
     for url in urls {
       if files.contains(where: { $0.url == url }) {
-        alert(t("Already open") + " · " + url.lastPathComponent)
+        alert(t("Already open") + " · " + url.lastPathComponent, log: t("Already open"))
         continue
       }
       do { files.append(try Source(url)) } catch {
-        alert(url.lastPathComponent + " · " + error.localizedDescription)
+        alert(
+          url.lastPathComponent + " · " + error.localizedDescription, log: error.localizedDescription)
       }
     }
     section = 0
@@ -361,6 +385,11 @@ class Center: ObservableObject {
   }
   func printNow(_ confirmed: Bool = false) {
     guard free, let doc = output, let data = doc.dataRepresentation() else { return }
+    // Gutenprint prints the 980C in plain PCL3, where the duplexer is not driven.
+    if !prefs.native, prefs.feed == 0, prefs.get("Duplex").hasPrefix("Duplex") {
+      alert(t("Duplex needs HPLIP"))
+      return
+    }
     var hash = SHA256()
     for file in files {
       if let url = file.url, let bytes = try? Data(contentsOf: url, options: .mappedIfSafe) {
@@ -377,6 +406,12 @@ class Center: ObservableObject {
       duplicate = true
       return
     }
+    if prefs.native {
+      prepareNative(doc, digest)
+      return
+    }
+    trace = [:]
+    mark("PDF ready")
     var opts = driver.valid(prefs.options)
     let title = files.count == 1 ? files[0].name : "Deskjet · \(files.count)"
     opts["PageSize"] = prefs.get("PageSize")
@@ -442,9 +477,9 @@ class Center: ObservableObject {
       var msg = ""
       var id: Int32 = 0
       let uri = snap["device-uri"] as? String ?? ""
-      if snap["jobsOK"] as? Bool != true || !dev.matches(uri) || dev.coverOpen
+      if snap["jobsOK"] as? Bool != true || !dev.matches(uri) || !self.accepts(dev)
         || !(snap["printer-make-and-model"] as? String ?? "").uppercased().contains("980C")
-        || snap["printer-state"] as? String != "3" || dev.code != 1000
+        || snap["printer-state"] as? String != "3"
         || (snap["jobs"] as? [Row] ?? []).contains(where: { ($0["state"] as? Int ?? 0) < 7 })
         || snap["printer-is-accepting-jobs"] as? String == "false"
       {
@@ -455,7 +490,7 @@ class Center: ObservableObject {
         defer { try? FileManager.default.removeItem(at: file) }
         do {
           try p.data.write(to: file, options: .atomic)
-          id = submit(file.path, p.title, p.options)
+          id = submit(file.path, p.title, p.options.filter { $0.key != "trial" })
           if id <= 0 { msg = lastError() ?? "CUPS" }
         } catch { msg = error.localizedDescription }
       }
@@ -470,6 +505,8 @@ class Center: ObservableObject {
         }
         self.pending.removeFirst()
         self.tracked = result
+        if p.options["trial"] != nil { self.trial = result }
+        self.mark("CUPS accepted")
         self.notice = "#\(result) · " + t("Sent to CUPS")
         self.record(self.notice + " " + String(describing: p.options))
         self.refresh()

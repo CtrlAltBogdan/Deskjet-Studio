@@ -41,3 +41,11 @@ HPLIP USB reference io/hpmud/musb.c
   COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
   IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
   WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+HPLIP hpcups (Native/hpcups), offline print filter, modified on 2026-12-31:
+only the PCL3GUI encapsulator is built (mac.cpp), Pcl3Gui2.cpp restores the
+separate black plane used by HPIJS for this printer, and a byte order check was
+added to CommonDefinitions.h. hp-deskjet_980c.ppd is HPLIP's unmodified file.
+(c) Copyright HP Development Company, L.P. License: HPLIP-COPYING.txt.
+The files keep their original notices. Native/render.m is part of Deskjet Studio.
+hpcups links only the macOS system libraries.

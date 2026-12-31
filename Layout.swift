@@ -92,11 +92,43 @@ func selection(_ count: Int, _ range: String, _ parity: Int, _ reverse: Bool) th
   guard !result.isEmpty else { throw Failure("Check page range") }
   return reverse ? Array(result.reversed()) : Array(result)
 }
+/// Printable rectangle of the driver that will really be used.
+func printable(_ s: Settings) -> [Double]? {
+  let media = s.get("PageSize")
+  guard s.native, let d = driver.sizes[media], d.count == 2 else { return driver.areas[media] }
+  let r = Hplip.area(CGSize(width: d[0], height: d[1]), duplex: s.get("Duplex").hasPrefix("Duplex"))
+  return [r.minX, r.minY, r.maxX, r.maxY]
+}
+func photoBox(_ s: Settings) -> (Double, Double) {
+  s.photo == 5
+    ? (min(600, max(10, s.photoW ?? 100)), min(600, max(10, s.photoH ?? 150)))
+    : [(0.0, 0.0), (90, 130), (100, 150), (130, 180), (150, 200)][s.photo]
+}
+/// Pixels per printed inch of an image source, for one page per sheet.
+func resolution(_ f: Source, _ s: Settings) -> Double? {
+  guard let im = f.image, s.nup == 1, let d = driver.sizes[s.get("PageSize")], d.count == 2,
+    let a = printable(s), a.count == 4
+  else { return nil }
+  let m = s.margin * 72 / 25.4
+  var w = min(a[2], d[0] - m) - max(a[0], m)
+  var h = min(a[3], d[1] - m) - max(a[1], m)
+  if s.landscape { swap(&w, &h) }
+  let pw = Double(im.width)
+  let ph = Double(im.height)
+  if s.auto && f.adjustments.turns == 0 && (pw > ph) != (w > h) { swap(&w, &h) }
+  if s.photo > 0 {
+    let box = photoBox(s)
+    w = min(w, (pw > ph ? box.1 : box.0) * 72 / 25.4)
+    h = min(h, (pw > ph ? box.0 : box.1) * 72 / 25.4)
+  }
+  let factor = (s.fit || s.photo > 0 ? min(w / pw, h / ph) : 1) * s.scale / 100
+  return factor > 0 ? 72 / factor : nil
+}
 func layout(_ files: [Source], _ s: Settings, _ range: String = "", _ parity: Int = 0) throws
   -> PDFDocument
 {
   let media = s.get("PageSize")
-  guard let dim = driver.sizes[media], dim.count == 2, let a = driver.areas[media], a.count == 4
+  guard let dim = driver.sizes[media], dim.count == 2, let a = printable(s), a.count == 4
   else { throw Failure("Check PPD") }
   let w = dim[0]
   let h = dim[1]
@@ -140,12 +172,12 @@ func layout(_ files: [Source], _ s: Settings, _ range: String = "", _ parity: In
       var tw = rotated ? ch : cw
       var th = rotated ? cw : ch
       if s.photo > 0 {
-        let size = [(0.0, 0.0), (90, 130), (100, 150), (130, 180), (150, 200)][s.photo]
+        let size = photoBox(s)
         tw = min(tw, (pw > ph ? size.1 : size.0) * mm)
         th = min(th, (pw > ph ? size.0 : size.1) * mm)
       }
       let factor = (s.fit || s.photo > 0 ? min(tw / pw, th / ph) : 1) * s.scale / 100
-      if f.fixed && !s.fit && s.nup == 1 && !s.landscape && media == "A4" {
+      if f.fixed && !s.fit && s.nup == 1 && !s.landscape && abs(pw - w) < 2 && abs(ph - h) < 2 {
         c.translateBy(x: w / 2 - rect.midX, y: h / 2 - rect.midY)
       }
       let target = CGRect(

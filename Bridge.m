@@ -6,7 +6,12 @@
 static NSString *str(const char *s) {
   return s ? [NSString stringWithUTF8String:s] ?: @"" : @"";
 }
+static int usbLink = 0, usbPort = -1;
+int linkState(void) { return usbLink; }
+int portStatus(void) { return usbPort; }
 NSString *probe(void) {
+  usbLink = 0;
+  usbPort = -1;
   libusb_context *ctx = NULL;
   if (libusb_init(&ctx))
     return @"USB init error";
@@ -19,7 +24,26 @@ NSString *probe(void) {
                                               length:n - 2
                                             encoding:NSISOLatin1StringEncoding]
                    : str(libusb_error_name(n));
+    usbLink = n > 2 ? 2 : 1;
+    unsigned char status = 0;
+    // USB Printer Class 1.1, 4.2.2: one byte, read only.
+    if (n > 2 && libusb_control_transfer(h, 0xa1, 1, 0, 0, &status, 1, 1800) == 1)
+      usbPort = status;
     libusb_close(h);
+  } else {
+    // Present but not openable is not the same as unplugged.
+    libusb_device **list = NULL;
+    ssize_t count = libusb_get_device_list(ctx, &list);
+    for (ssize_t i = 0; i < count; i++) {
+      struct libusb_device_descriptor d;
+      if (!libusb_get_device_descriptor(list[i], &d) && d.idVendor == 1008 &&
+          d.idProduct == 12292) {
+        usbLink = 1;
+        result = @"USB busy";
+      }
+    }
+    if (count >= 0)
+      libusb_free_device_list(list, 1);
   }
   libusb_exit(ctx);
   return result;

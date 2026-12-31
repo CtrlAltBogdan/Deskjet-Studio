@@ -1,0 +1,136 @@
+Deskjet Studio 0.11.0, 2026-12-31, macOS 27.3, Apple M1. bash test.sh. Nothing was sent to a printer.
+
+== geometry: PASS
+ok   A4 300 dpi gray=2 none 2 p
+ok   A4 300 dpi gray=0 none 2 p
+ok   A4 600 dpi gray=2 none 2 p
+ok   A4 600 dpi gray=0 none 2 p
+ok   A4 300 dpi gray=2 none 1 p
+ok   A4 300 dpi gray=2 none 3 p
+ok   A4 300 dpi gray=2 none 4 p
+ok   A4 300 dpi gray=2 none 5 p
+ok   A4 300 dpi gray=2 long 2 p
+ok   A4 300 dpi gray=0 long 2 p
+ok   A4 600 dpi gray=2 long 2 p
+ok   A4 600 dpi gray=0 long 2 p
+ok   A4 300 dpi gray=2 long 1 p
+ok   A4 300 dpi gray=2 long 3 p
+ok   A4 300 dpi gray=2 long 4 p
+ok   A4 300 dpi gray=2 long 5 p
+ok   A4 300 dpi gray=2 short 2 p
+ok   A4 300 dpi gray=0 short 2 p
+ok   A4 600 dpi gray=2 short 2 p
+ok   A4 600 dpi gray=0 short 2 p
+ok   A4 300 dpi gray=2 short 1 p
+ok   A4 300 dpi gray=2 short 3 p
+ok   A4 300 dpi gray=2 short 4 p
+ok   A4 300 dpi gray=2 short 5 p
+ok   Letter 300 dpi gray=2 none 2 p
+ok   Letter 300 dpi gray=0 none 2 p
+ok   Letter 600 dpi gray=2 none 2 p
+ok   Letter 600 dpi gray=0 none 2 p
+ok   Letter 300 dpi gray=2 none 1 p
+ok   Letter 300 dpi gray=2 none 3 p
+ok   Letter 300 dpi gray=2 none 4 p
+ok   Letter 300 dpi gray=2 none 5 p
+ok   Letter 300 dpi gray=2 long 2 p
+ok   Letter 300 dpi gray=0 long 2 p
+ok   Letter 600 dpi gray=2 long 2 p
+ok   Letter 600 dpi gray=0 long 2 p
+ok   Letter 300 dpi gray=2 long 1 p
+ok   Letter 300 dpi gray=2 long 3 p
+ok   Letter 300 dpi gray=2 long 4 p
+ok   Letter 300 dpi gray=2 long 5 p
+ok   Letter 300 dpi gray=2 short 2 p
+ok   Letter 300 dpi gray=0 short 2 p
+ok   Letter 600 dpi gray=2 short 2 p
+ok   Letter 600 dpi gray=0 short 2 p
+ok   Letter 300 dpi gray=2 short 1 p
+ok   Letter 300 dpi gray=2 short 3 p
+ok   Letter 300 dpi gray=2 short 4 p
+ok   Letter 300 dpi gray=2 short 5 p
+PASS
+== content: PASS
+ok   live 980C status: duplexer reported, 1009
+ok   pen levels
+ok   serial masked
+ok   duplexer absent
+ok   no data is not a result
+ok   1017 located to HP 45
+ok   1017 without location stays unknown
+ok   1017 unlocated is reported as unconfirmed
+ok   override limited to pen faults
+ok   no override, cover open
+ok   none: first printable row (37.00000000000001)
+ok   none: last printable row (3356.0)
+ok   none: blank rows stay blank
+ok   long: first printable row (150.0)
+ok   long: last printable row (3357.0)
+ok   long: blank rows stay blank
+ok   blank sheet
+ok   blank front, printed back
+ok   gray=0: red area, neutral=false
+ok   gray=1: red area, neutral=true
+ok   gray=2: red area, neutral=true
+ok   Mode 10 colour noise at 300 dpi
+ok   Mode 10 colour noise at 600 dpi
+ok   content outside the printable area is found
+ok   fit moves it inside
+ok   01/02 test sheet: 2 sides, 1 sheet
+ok   01/02 test sheet fits the printable area
+ok   truncated job rejected
+ok   150 damaged jobs: no crash, 138 rejected, 0.2 s
+ok   endless page rejected
+ok   garbage rejected
+ok   Gutenprint 1S is plain PCL3
+ok   Gutenprint 1S: ["Issue language", "Issue 1S", "Issue a2G"]
+ok   Gutenprint 2S is plain PCL3
+ok   Gutenprint 2S: ["Issue language", "Issue a2G"]
+PASS
+== app: PASS
+HP DeskJet 980C - CUPS+Gutenprint v5.3.5 52
+["StpDitherAlgorithm": "EvenTone", "StpiShrinkOutput": "Crop", "ColorModel": "RGB", "Duplex": "None", "MediaType": "Plain", "Resolution": "301x300dpi", "PageSize": "A4", "StpColorPrecision": "Best", "StpQuality": "High", "StpImageType": "TextGraphics"]
+C   191   σH 0.0   σV 0.0   Evenness 100.0%
+M   153   σH 0.0   σV 0.0   Evenness 100.0%
+Y   247   σH 0.0   σV 0.0   Evenness 100.0%
+K   230   σH 0.0   σV 0.0   Evenness 100.0%
+C   0   σH 0.0   σV 0.0   Weak or missing
+M   135   σH 48.9   σV 0.0   Evenness 63.9%, Horizontal bands
+Y   247   σH 0.0   σV 0.0   Evenness 100.0%
+K   230   σH 0.0   σV 0.0   Evenness 100.0%
+Check nozzles
+Try profile
+Round trip public.png
+Round trip public.jpeg
+Round trip public.tiff
+Round trip public.heic
+Round trip public.avif
+Round trip public.jpeg-2000
+Round trip com.microsoft.bmp
+Duplex raster Gray Standard 300 dpi
+Duplex raster Gray Standard 300 dpi
+Duplex raster RGB Standard 300 dpi
+Duplex raster RGB Standard 300 dpi
+Duplex raster Gray High 600 dpi
+Duplex raster Gray High 600 dpi
+Plane 0 [0, 603687, 0, 0]
+Plane 1 [0, 0, 476003, 0]
+Plane 2 [0, 0, 0, 542286]
+Plane 3 [1696270, 0, 0, 0]
+Letter 0 4 pages
+Letter 1 4 pages
+Letter 2 4 pages
+Envelope DL
+Envelope C6
+Envelope C5
+Envelope COM10
+Straightened photo:
+C   191   σH 0.0   σV 0.0   Evenness 100.0%
+M   153   σH 0.0   σV 0.0   Evenness 100.0%
+Y   247   σH 0.0   σV 0.0   Evenness 100.0%
+K   230   σH 0.0   σV 0.0   Evenness 100.0%
+PASS
+== catalog: PASS
+{'verified': 7, 'ready': 18, 'source': 6, 'nodata': 3, 'refused': 1, 'unsupported': 5}
+457 labels, 364 used directly
+Docs/COMMANDS.md matches capabilities.json

@@ -1,3 +1,4 @@
+import CoreImage
 import AppKit
 import ImageIO
 import PDFKit
@@ -161,6 +162,36 @@ import UniformTypeIdentifiers
     }
     p.preset(9)
     let bw = try Ink.filter(try single(letter.0, 0), p)
+    let shown = try Ink.decode(try Ink.pcl(try single(letter.0, 0), p), picture: true)
+    precondition(shown.dots == bw.dots && shown.thumb.reduce(0, +) == bw.dots.reduce(0, +))
+    precondition(shown.image() != nil)
+    // Duplex jobs carry a raster descriptor instead of *t and *r-4U.
+    // Gutenprint leaves duplex out of one-page jobs, so two pages are needed.
+    let pair = PDFDocument(data: try single(letter.0, 0))!
+    pair.insert(pair.page(at: 0)!.copy() as! PDFPage, at: 1)
+    precondition(pair.pageCount == 2)
+    for (color, quality) in [("Gray", "Standard"), ("RGB", "Standard"), ("Gray", "High")] {
+      var plain = p
+      plain.options["ColorModel"] = color
+      plain.options["StpQuality"] = quality
+      plain.options["Duplex"] = "None"
+      let one = try Ink.filter(try single(letter.0, 0), plain)
+      let simplex = try PCLJob(try Ink.pcl(pair.dataRepresentation()!, plain))
+      precondition(simplex.pages.count == 2 && simplex.duplexIssues == ["Duplex not requested"])
+      for (mode, command) in [("DuplexNoTumble", "\u{1b}&l1S"), ("DuplexTumble", "\u{1b}&l2S")] {
+        var both = plain
+        both.options["Duplex"] = mode
+        let raw = try Ink.pcl(pair.dataRepresentation()!, both)
+        precondition(raw.range(of: Data(command.utf8)) != nil)
+        let side = try Ink.decode(raw, picture: true)
+        precondition(side.dots == one.dots && side.dpi == one.dpi && side.image() != nil)
+        let job = try PCLJob(raw)
+        precondition(job.language == "PCL3" && job.bidiSide && job.ended && job.pages.count == 2)
+        precondition(job.pages.allSatisfy { $0.duplex == (mode == "DuplexTumble" ? 2 : 1) })
+        precondition(job.pages.allSatisfy { $0.dpi == side.dpi && $0.width > 2000 })
+        print("Duplex raster", color, quality, side.dpi, "dpi")
+      }
+    }
     precondition(bw.dots[0] > 0 && bw.dots[1...].allSatisfy { $0 == 0 })
     let tile = try poster(image.image!, cols: 2, rows: 3)
     precondition(tile.pageCount == 6)
@@ -178,6 +209,124 @@ import UniformTypeIdentifiers
       print("Plane", k, result.dots)
       precondition(result.dots[(k + 1) % 4] > 0 && result.dots.filter { $0 > 0 }.count == 1)
     }
+    // Letters: overflow moves on, the signature follows, nothing is lost.
+    for style in Paper.styles.indices {
+      var long = Paper(pages: [Paper.letter(style)])
+      let short = try long.pdf().1
+      precondition(short.isEmpty)
+      let body = long.pages[0].firstIndex { $0.role == 3 }!
+      let words = (1...1500).map { "w\($0)" }
+      long.pages[0][body].text = words.joined(separator: " ")
+      let over = try long.pdf().1
+      precondition(!over.isEmpty)
+      let blocks = long.pages[0].count
+      long.flow(0)
+      long.numbered = true
+      let after = try long.pdf().1
+      precondition(after.isEmpty)
+      let text = long.pages.compactMap { $0.first { $0.role == 3 }?.text }.joined(separator: " ")
+      precondition(text.split(whereSeparator: \.isWhitespace).map(String.init) == words)
+      precondition(long.pages.count > 1)
+      precondition(long.pages.flatMap { $0 }.count == blocks + long.pages.count - 1)
+      print("Letter", style, long.pages.count, "pages")
+    }
+    // Drafts and profiles of 0.10.0 have none of the new keys.
+    let old = #"{"pages":[[]],"marks":false}"#
+    precondition((try? JSONDecoder().decode(Paper.self, from: Data(old.utf8))) != nil)
+    var profile = try JSONSerialization.jsonObject(with: JSONEncoder().encode(Settings())) as! [String: Any]
+    for k in ["engine", "photoW", "photoH"] { profile[k] = nil }
+    let restoredProfile = try JSONDecoder().decode(
+      Settings.self, from: JSONSerialization.data(withJSONObject: profile))
+    precondition(!restoredProfile.native)
+    // The printable area follows the chosen driver.
+    p = Settings()
+    p.options["PageSize"] = "A4"
+    p.engine = 1
+    p.options["Duplex"] = "DuplexNoTumble"
+    precondition(printable(p)![1] == 36 && abs(printable(p)![3] - 806) < 1)
+    p.photo = 5
+    p.photoW = 254
+    p.photoH = 254
+    let dpi = resolution(image, p)!
+    precondition(dpi > 0)
+    // Envelopes: address inside the face, portrait sheet, true size.
+    for kind in Envelope.kinds {
+      var e = Envelope()
+      e.media = kind
+      e.recipient = "Name\nStreet 1\n00000 City"
+      e.sender = "Sender\nStreet 2"
+      for flip in [false, true] {
+        e.flip = flip
+        let page = try e.pdf().page(at: 0)!.bounds(for: .mediaBox).size
+        precondition(abs(page.width - driver.sizes[kind]![0]) < 1 && page.height > page.width)
+        var s = Settings()
+        s.options = ["PageSize": kind, "ColorModel": "Gray", "MediaType": "Plain"]
+        s.fit = false
+        s.auto = false
+        var source = Source(chart: try e.pdf())
+        source.fixed = true
+        let ink = try Ink.filter(try layout([source], s).dataRepresentation()!, s)
+        precondition(ink.dots[0] > 0)
+      }
+      let sheet = try e.outline().page(at: 0)!.bounds(for: .mediaBox).size
+      precondition(sheet.width == 595)
+      print("Envelope", kind)
+    }
+    // A photographed chart: tilted frame on a desk, light falling off to the right.
+    let flat = Sample(render(try chart(), 1040, 1340))
+    let tilted = tilt(flat.image)
+    let fixedPhoto = Sample(tilted).straightened()
+    precondition(fixedPhoto != nil)
+    let report = fixedPhoto!.analyze()
+    print("Straightened photo:\n" + report)
+    precondition(!report.contains("Weak or missing"))
+    precondition(flat.unevenness()! < 3)
+    precondition(Sample(shade(flat.image)).unevenness()! > 15)
     print("PASS")
   }
+}
+
+func canvas(_ w: Int, _ h: Int) -> CGContext {
+  CGContext(
+    data: nil, width: w, height: h, bitsPerComponent: 8, bytesPerRow: 0,
+    space: CGColorSpace(name: CGColorSpace.sRGB)!,
+    bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+}
+func render(_ doc: PDFDocument, _ w: Int, _ h: Int) -> CGImage {
+  let c = canvas(w, h)
+  c.setFillColor(gray: 1, alpha: 1)
+  c.fill(CGRect(x: 0, y: 0, width: w, height: h))
+  let page = doc.page(at: 0)!.pageRef!
+  // Crop to the 500 x 650 frame at (10, 10), as the scanner expects.
+  c.scaleBy(x: Double(w) / 500, y: Double(h) / 650)
+  c.translateBy(x: -10, y: -10)
+  c.drawPDFPage(page)
+  return c.makeImage()!
+}
+func tilt(_ im: CGImage) -> CGImage {
+  let w = CGFloat(im.width)
+  let h = CGFloat(im.height)
+  let desk = CIImage(color: CIColor(red: 0.45, green: 0.36, blue: 0.3)).cropped(
+    to: CGRect(x: 0, y: 0, width: w * 1.4, height: h * 1.4))
+  let warped = CIImage(cgImage: im).applyingFilter(
+    "CIPerspectiveTransform",
+    parameters: [
+      "inputTopLeft": CIVector(x: w * 0.25, y: h * 1.22),
+      "inputTopRight": CIVector(x: w * 1.16, y: h * 1.17),
+      "inputBottomLeft": CIVector(x: w * 0.14, y: h * 0.12),
+      "inputBottomRight": CIVector(x: w * 1.26, y: h * 0.17),
+    ])
+  let out = warped.composited(over: desk)
+  return CIContext().createCGImage(out, from: desk.extent)!
+}
+func shade(_ im: CGImage) -> CGImage {
+  let c = canvas(im.width, im.height)
+  let box = CGRect(x: 0, y: 0, width: im.width, height: im.height)
+  c.draw(im, in: box)
+  let g = CGGradient(
+    colorsSpace: CGColorSpaceCreateDeviceGray(),
+    colors: [CGColor(gray: 0, alpha: 0), CGColor(gray: 0, alpha: 0.4)] as CFArray, locations: [0, 1])!
+  c.drawLinearGradient(
+    g, start: .zero, end: CGPoint(x: im.width, y: 0), options: [])
+  return c.makeImage()!
 }

@@ -262,3 +262,197 @@ Restore files|Reopen files and settings at launch|Восстанавливать
 Arrange pages|Порядок страниц|Порядок сторінок|Seitenfolge
 Proof profile|Цветопроба ICC|Кольоропроба ICC|ICC-Proof
 Proof only|Preview only. Use a matching paper and printer profile.|Только просмотр. Нужен профиль принтера и бумаги.|Лише перегляд. Потрібен профіль принтера й паперу.|Nur Vorschau. Passendes Papier- und Druckerprofil wählen.
+Envelopes|Конверты|Конверти|Umschläge
+Engineering|Инженерный центр|Інженерний центр|Technik
+To|Кому|Кому|An
+From|От кого|Від кого|Von
+No recipient|Укажите получателя|Вкажіть одержувача|Empfänger fehlt
+Address book|Адресная книга|Адресна книга|Adressbuch
+Delete|Удалить|Видалити|Löschen
+Size|Размер|Розмір|Größe
+Take from letter|Взять адреса из письма|Взяти адреси з листа|Adressen aus Brief übernehmen
+Style|Оформление|Оформлення|Stil
+Serif|С засечками|Із зарубками|Serifen
+Field labels|Подписи полей|Підписи полів|Feldnamen
+Turn 180|Повернуть на 180°|Повернути на 180°|Um 180° drehen
+Envelope trial|The dashed box marks the stamp and is not printed. Try a plain sheet cut to size first; use Turn 180 if the address is upside down.|Пунктир показывает место марки и не печатается. Сначала проверьте на листе, вырезанном по размеру конверта. Если адрес перевёрнут, включите поворот на 180°.|Пунктир показує місце марки й не друкується. Спершу перевірте на аркуші, вирізаному за розміром конверта. Якщо адреса перевернута, увімкніть поворот на 180°.|Der gestrichelte Rahmen zeigt die Briefmarke und wird nicht gedruckt. Zuerst mit zugeschnittenem Papier testen; steht die Adresse kopf, um 180° drehen.
+Sign|Подпись|Підпис|Unterschrift
+Draw signature|Нарисуйте подпись|Намалюйте підпис|Unterschrift zeichnen
+Clear|Очистить|Очистити|Löschen
+Insert|Вставить|Вставити|Einfügen
+Line|Линия|Лінія|Linie
+Font|Шрифт|Шрифт|Schrift
+System font|Системный|Системний|System
+Classic|Классическое|Класичний|Klassisch
+Modern|Современное|Сучасний|Modern
+Window DIN 5008|Для конверта с окном (DIN 5008)|Для конверта з вікном (DIN 5008)|Fensterumschlag (DIN 5008)
+Sender name|Your name|Ваше имя|Ваше ім’я|Ihr Name
+Sender line|Name · Street 1 · 00000 City|Имя · Улица 1 · 00000 Город|Ім’я · Вулиця 1 · 00000 Місто|Name · Straße 1 · 00000 Ort
+Live hardware|Состояние оборудования|Стан обладнання|Hardwarestatus
+Not present|Not present|Нет|Немає|Nicht vorhanden
+Closed|Закрыта|Закрита|Geschlossen
+Installed|Установлен|Встановлено|Installiert
+Engaged|Используется|Використовується|Aktiv
+Undocumented|Не документировано|Не документовано|Nicht dokumentiert
+Status revision|Версия статуса|Версія статусу|Statusversion
+Top cover|Верхняя крышка|Верхня кришка|Obere Abdeckung
+Supply door|Дверца картриджей|Дверцята картриджів|Patronenklappe
+Duplexer|Дуплексер|Дуплексер|Duplexeinheit
+Photo tray|Фотолоток|Фотолоток|Fotofach
+Tray 1|Лоток 1|Лоток 1|Fach 1
+Tray 2|Лоток 2|Лоток 2|Fach 2
+Media path|Тракт бумаги|Тракт паперу|Papierweg
+Status code|Код состояния|Код стану|Statuscode
+Flags|Флаги|Прапорці|Flags
+HPLIP driver|Драйвер HPLIP (экспериментальный)|Драйвер HPLIP (експериментальний)|HPLIP-Treiber (experimentell)
+HPLIP note|Native ARM64 build of HP's own driver code. It speaks PCL3GUI, the language HP uses for the duplexer. Building a job never touches the printer.|Родной код драйвера HP, собранный для ARM64. Работает на PCL3GUI, языке, на котором HP управляет дуплексером. Сборка задания не обращается к принтеру.|Рідний код драйвера HP, зібраний для ARM64. Працює мовою PCL3GUI, якою HP керує дуплексером. Збирання завдання не звертається до принтера.|HPs eigener Treibercode für ARM64. Er spricht PCL3GUI, womit HP die Duplexeinheit steuert. Das Erzeugen berührt den Drucker nicht.
+Duplex|Двусторонняя печать|Двобічний друк|Beidseitig
+Long edge|Длинный край|Довгий край|Lange Kante
+Short edge|Короткий край|Короткий край|Kurze Kante
+Black pen only|Только чёрный HP 45|Лише чорний HP 45|Nur Schwarz HP 45
+Composite gray|Серый из цветных чернил|Сірий із кольорового чорнила|Grau aus Farbtinte
+Quality|Качество|Якість|Qualität
+Normal|Обычное|Звичайна|Normal
+Best|Высокое|Висока|Beste
+Build offline|Собрать и проверить без печати|Зібрати й перевірити без друку|Ohne Druck erzeugen und prüfen
+Open document first|Сначала откройте документ в разделе «Печать»|Спершу відкрийте документ у розділі «Друк»|Zuerst ein Dokument unter „Drucken“ öffnen
+Self-check OK|Задание декодировано, проверка пройдена|Завдання декодовано, перевірку пройдено|Auftrag dekodiert, Prüfung bestanden
+Decoded note|The preview is decoded back from the printer data. For the long edge the back side is upside down on purpose.|Предпросмотр декодирован из данных для принтера. При длинном крае оборот намеренно перевёрнут.|Попередній перегляд декодовано з даних для принтера. Для довгого краю зворот навмисно перевернуто.|Die Vorschau ist aus den Druckdaten dekodiert. Bei langer Kante steht die Rückseite absichtlich kopf.
+Front|Лицо|Лице|Vorderseite
+Back|Оборот|Зворот|Rückseite
+Language|Язык принтера|Мова принтера|Druckersprache
+Commands|Команды|Команди|Befehle
+PCL analyzer|Анализатор PCL|Аналізатор PCL|PCL-Analyse
+Error history|История состояний|Історія станів|Statusverlauf
+Cartridge control|Управление картриджами|Керування картриджами|Patronensteuerung
+Override pens|Отправлять, несмотря на ошибку картриджа|Надсилати попри помилку картриджа|Trotz Patronenfehler senden
+Resend warning|The job stopped after part of it was sent. Resuming prints it again from page 1.|Задание остановилось после частичной отправки. При продолжении оно напечатается заново с первой страницы.|Завдання зупинилося після часткового надсилання. Після продовження воно надрукується знову з першої сторінки.|Der Auftrag wurde teilweise gesendet. Beim Fortsetzen druckt er erneut ab Seite 1.
+Resend|Печатать заново|Друкувати знову|Erneut drucken
+Cancel jobs|Отменить задания|Скасувати завдання|Aufträge abbrechen
+Duplex not requested|Двусторонняя печать не запрошена|Двобічний друк не запитано|Duplex nicht angefordert
+Issue language|Plain PCL3 instead of PCL3GUI|Обычный PCL3 вместо PCL3GUI|Звичайний PCL3 замість PCL3GUI|Einfaches PCL3 statt PCL3GUI
+Issue 1S|HP drivers send only ESC&l2S to this family|Драйверы HP посылают этой серии только ESC&l2S|Драйвери HP надсилають цій серії лише ESC&l2S|HP-Treiber senden dieser Serie nur ESC&l2S
+Issue a2G|Side is selected with ESC&a2G, which HP drivers never send|Сторона выбирается командой ESC&a2G, которой нет в драйверах HP|Сторона обирається командою ESC&a2G, якої немає в драйверах HP|Seitenwahl mit ESC&a2G, das HP-Treiber nie senden
+Issue page S|Duplex is missing on some pages|Дуплекс указан не на всех страницах|Дуплекс указано не на всіх сторінках|Duplex fehlt auf manchen Seiten
+Issue odd|Odd number of sides|Нечётное число сторон|Непарна кількість сторін|Ungerade Seitenzahl
+Issue end|Job has no final reset|Нет завершающего сброса|Немає завершального скидання|Abschließender Reset fehlt
+Analyzer note|Files are opened for reading only. Nothing from an imported file is ever sent to the printer. Limit: 96 MB, 400 pages, 60 seconds.|Файлы открываются только для чтения. Данные из них никогда не отправляются на принтер. Предел: 96 МБ, 400 страниц, 60 секунд.|Файли відкриваються лише для читання. Дані з них ніколи не надсилаються на принтер. Межа: 96 МБ, 400 сторінок, 60 секунд.|Dateien werden nur gelesen und nie an den Drucker gesendet. Grenze: 96 MB, 400 Seiten, 60 Sekunden.
+Applies to|Confirmed for|Для чего подтверждено|Для чого підтверджено|Gilt für
+Arrow conflict|The arrow says OK but the status reports a cartridge error. The cause is unknown: do not replace a cartridge on this basis alone.|Стрелка показывает норму, а статус сообщает об ошибке картриджа. Причина неизвестна: не меняйте картридж только на этом основании.|Стрілка показує норму, а статус повідомляє про помилку картриджа. Причина невідома: не міняйте картридж лише на цій підставі.|Der Pfeil zeigt OK, der Status meldet einen Patronenfehler. Ursache unbekannt: nicht allein deshalb tauschen.
+Better|Лучше|Краще|Besser
+Unchanged|Без изменений|Без змін|Unverändert
+Worse|Хуже|Гірше|Schlechter
+Both pens|The 980cxi needs both cartridges installed (HP guide, pages 51 and 53). Leave an empty one in place. A mode with one cartridge does not exist on this model.|Для 980cxi нужны оба установленных картриджа (руководство HP, с. 51 и 53). Пустой оставляйте на месте. Режима с одним картриджем у этой модели нет.|Для 980cxi потрібні обидва встановлені картриджі (посібник HP, с. 51 і 53). Порожній залишайте на місці. Режиму з одним картриджем у цієї моделі немає.|Der 980cxi braucht beide Patronen (HP-Handbuch, S. 51 und 53). Leere Patrone eingesetzt lassen. Einen Betrieb mit einer Patrone gibt es bei diesem Modell nicht.
+Building job|Подготовка задания…|Підготовка завдання…|Auftrag wird erzeugt…
+Cancel test job|Отменить тестовое задание|Скасувати тестове завдання|Testauftrag abbrechen
+Clean judge|Print the same test sheet as before and compare. A stronger level opens only if nothing changed.|Напечатайте тот же тестовый лист, что и до очистки, и сравните. Следующий уровень откроется, только если изменений нет.|Надрукуйте той самий тестовий аркуш, що й до очищення, і порівняйте. Наступний рівень відкриється, лише якщо змін немає.|Dasselbe Testblatt wie zuvor drucken und vergleichen. Die nächste Stufe öffnet sich nur ohne Änderung.
+Clean result|Результат очистки|Результат очищення|Ergebnis der Reinigung
+Conditions|Условия|Умови|Bedingungen
+Continue on next page|Перенести на следующую страницу|Перенести на наступну сторінку|Auf nächster Seite fortsetzen
+Custom size|Свой размер|Власний розмір|Eigene Größe
+Draft mode|Черновик|Чернетка|Entwurf
+Driver|Драйвер|Драйвер|Treiber
+Duplex in driver|Supported by the driver|Поддержка в драйвере|Підтримка в драйвері|Im Treiber
+Duplex in status|Reported by the printer|Заявлен в статусе принтера|Заявлено в статусі принтера|Vom Drucker gemeldet
+Duplex mechanism|Mechanism works|Механизм работает|Механізм працює|Mechanik funktioniert
+Duplex three|These are three different things. The status digit only says that the module is reported. Only a sheet printed on both sides proves the mechanism.|Это три разные вещи. Цифра в статусе говорит лишь о том, что модуль заявлен. Исправность механизма доказывает только лист, напечатанный с двух сторон.|Це три різні речі. Цифра в статусі каже лише, що модуль заявлено. Справність механізму доводить тільки аркуш, надрукований з обох боків.|Drei verschiedene Dinge. Der Status sagt nur, dass das Modul gemeldet ist. Die Mechanik beweist erst ein beidseitig bedrucktes Blatt.
+Duplex plain|Automatic duplex is limited to plain paper here|Автодуплекс здесь разрешён только для обычной бумаги|Автодуплекс тут дозволено лише для звичайного паперу|Duplex ist hier nur für Normalpapier freigegeben
+Duplex weight|HP lists 60–90 g/m² paper for duplex|Для дуплекса HP указывает бумагу 60–90 г/м²|Для дуплекса HP вказує папір 60–90 г/м²|Für Duplex nennt HP 60–90 g/m²
+Duplex test|Тест дуплекса|Тест дуплекса|Duplextest
+HP paper|HP for the 980cxi: paper 60–90 g/m², envelopes 75–90 g/m², cards up to 200 g/m². Up to 150 sheets, 15 envelopes, 20 photo sheets.|HP для 980cxi: бумага 60–90 г/м², конверты 75–90 г/м², карточки до 200 г/м². До 150 листов, 15 конвертов, 20 листов фотобумаги.|HP для 980cxi: папір 60–90 г/м², конверти 75–90 г/м², картки до 200 г/м². До 150 аркушів, 15 конвертів, 20 аркушів фотопаперу.|HP zum 980cxi: Papier 60–90 g/m², Umschläge 75–90 g/m², Karten bis 200 g/m². Bis 150 Blatt, 15 Umschläge, 20 Fotoblätter.
+HPLIP short|HPLIP PCL3GUI · experimental|HPLIP PCL3GUI · экспериментальный|HPLIP PCL3GUI · експериментальний|HPLIP PCL3GUI · experimentell
+HPLIP uses|Uses paper size, type, quality, colour and duplex. Other Gutenprint settings do not apply here.|Использует формат, тип бумаги, качество, цвет и дуплекс. Остальные настройки Gutenprint здесь не действуют.|Використовує формат, тип паперу, якість, колір і дуплекс. Інші параметри Gutenprint тут не діють.|Nutzt Format, Papiertyp, Qualität, Farbe und Duplex. Andere Gutenprint-Optionen gelten hier nicht.
+Height cm|Height, cm|Высота, см|Висота, см|Höhe, cm
+Width cm|Width, cm|Ширина, см|Ширина, см|Breite, cm
+Helpers missing|HPLIP helpers are missing. Reinstall the app|В приложении нет помощников HPLIP. Установите его заново|У програмі немає помічників HPLIP. Установіть її знову|HPLIP-Helfer fehlen. App neu installieren
+How to stop|Как остановить|Як зупинити|Abbruch
+I see the sheet|The sheet is out, I can see it|Лист вышел, я его вижу|Аркуш вийшов, я його бачу|Blatt ist da, ich sehe es
+Issues note|These are differences from HP's drivers, not proof of a single cause.|Это отличия от драйверов HP, а не доказательство одной конкретной причины.|Це відмінності від драйверів HP, а не доказ однієї конкретної причини.|Das sind Unterschiede zu den HP-Treibern, kein Beweis einer einzelnen Ursache.
+Lamp test|Open the cover: the cartridge light…|Откройте крышку: лампа картриджей…|Відкрийте кришку: лампа картриджів…|Abdeckung öffnen: Patronenleuchte…
+Lamp stops|stops flashing|перестаёт мигать|перестає блимати|hört auf zu blinken
+Lamp flashes|keeps flashing|продолжает мигать|продовжує блимати|blinkt weiter
+Lamp low|HP: the reason is low ink, not a fault.|По данным HP, причина в низком уровне чернил, а не в поломке.|За даними HP, причина в низькому рівні чорнила, а не в поломці.|Laut HP: wenig Tinte, kein Defekt.
+Lamp fault|HP: a cartridge is missing, badly seated, wrong or defective. The arrow shows which.|По данным HP, картридж отсутствует, плохо установлен, не подходит или неисправен. Какой именно, показывает стрелка.|За даними HP, картридж відсутній, погано встановлений, не підходить або несправний. Який саме, показує стрілка.|Laut HP: Patrone fehlt, sitzt schlecht, ist falsch oder defekt. Der Pfeil zeigt welche.
+Last answer|Последний ответ|Остання відповідь|Letzte Antwort
+Leave|Оставить|Залишити|Belassen
+Lighting|Освещение|Освітлення|Beleuchtung
+Uneven light|uneven light, the numbers are unreliable|свет неровный, числам верить нельзя|світло нерівне, числам довіряти не можна|ungleichmäßig, Werte unzuverlässig
+Log privacy|The log holds status codes, job numbers and settings. Document text, file names, addresses and the serial number are not recorded.|В журнале только коды состояния, номера заданий и настройки. Текст документов, имена файлов, адреса и серийный номер не записываются.|У журналі лише коди стану, номери завдань і параметри. Текст документів, імена файлів, адреси й серійний номер не записуються.|Das Protokoll enthält Statuscodes, Auftragsnummern und Einstellungen, keine Inhalte, Dateinamen, Adressen oder Seriennummern.
+Logo|Логотип|Логотип|Logo
+Low resolution|low resolution, will look soft|низкое разрешение, будет нечётко|низька роздільність, буде нечітко|geringe Auflösung, wird unscharf
+Module check|Check the module|Проверьте модуль|Перевірте модуль|Modul prüfen
+Module steps|Look at the back of the printer. The two-sided module C6463A must sit there instead of the plain rear door. Turn the printer off, press both side buttons, take the module out, check for paper, put it back until both sides click.|Посмотрите на заднюю часть принтера. Там должен стоять модуль C6463A, а не обычная задняя крышка. Выключите принтер, нажмите обе боковые кнопки, снимите модуль, проверьте, нет ли бумаги, и вставьте до щелчка с обеих сторон.|Погляньте на задню частину принтера. Там має стояти модуль C6463A, а не звичайна задня кришка. Вимкніть принтер, натисніть обидві бічні кнопки, зніміть модуль, перевірте, чи немає паперу, і вставте до клацання з обох боків.|Rückseite ansehen: Dort muss das Modul C6463A sitzen, nicht die einfache Klappe. Drucker ausschalten, beide Seitentasten drücken, Modul abnehmen, auf Papier prüfen, einsetzen, bis beide Seiten einrasten.
+No frame|The chart frame was not found. Crop it by hand.|Рамка тестового листа не найдена. Обрежьте снимок вручную.|Рамку тестового аркуша не знайдено. Обріжте знімок вручну.|Rahmen des Testblatts nicht gefunden. Von Hand zuschneiden.
+Straighten|Выпрямить|Вирівняти|Entzerren
+Old job|Deal with this job first:|Сначала разберитесь с заданием|Спершу розберіться із завданням|Zuerst diesen Auftrag klären:
+Only A4 Letter|The HPLIP driver prints only A4 and Letter here|HPLIP-драйвер печатает здесь только A4 и Letter|Драйвер HPLIP друкує тут лише A4 і Letter|Der HPLIP-Treiber druckt hier nur A4 und Letter
+Only plain glossy|Only plain or glossy paper|Только обычная или глянцевая бумага|Лише звичайний або глянцевий папір|Nur Normal- oder Glanzpapier
+Outside printable|Content outside the printable area will be cut. Turn on fitting. Pages:|Часть содержимого за областью печати будет обрезана. Включите вписывание. Страницы:|Частину вмісту поза зоною друку буде обрізано. Увімкніть вписування. Сторінки:|Inhalt außerhalb des Druckbereichs wird abgeschnitten. Anpassen einschalten. Seiten:
+Page numbers|Номера страниц|Номери сторінок|Seitenzahlen
+Port status|USB port status|Состояние порта USB|Стан порту USB|USB-Portstatus
+Port empty|paper empty|нет бумаги|немає паперу|kein Papier
+Port selected|selected|выбран|вибрано|ausgewählt
+Port not selected|not selected|не выбран|не вибрано|nicht ausgewählt
+Port ok|no error|без ошибки|без помилки|kein Fehler
+Port error|error|ошибка|помилка|Fehler
+Print one sheet|Напечатать один лист|Надрукувати один аркуш|Ein Blatt drucken
+Queue stopped|The queue is stopped|Очередь остановлена|Чергу зупинено|Warteschlange angehalten
+Record|Записать|Записати|Eintragen
+Undo|Отменить|Скасувати дію|Rückgängig
+Redo|Повторить|Повторити дію|Wiederholen
+Reply|Ответ|Відповідь|Antwort
+Search|Поиск|Пошук|Suchen
+Second sheet|The printer asks for a second sheet|Принтер просит второй лист|Принтер просить другий аркуш|Drucker verlangt ein zweites Blatt
+Second sheet note|Duplex did not start: the back side is waiting for a new sheet. Do not load paper. Only the test job will be cancelled.|Дуплекс не сработал: оборот ждёт новый лист. Бумагу не добавляйте. Будет отменено только тестовое задание.|Дуплекс не спрацював: зворот чекає новий аркуш. Папір не додавайте. Буде скасовано лише тестове завдання.|Duplex hat nicht begonnen: Die Rückseite wartet auf ein neues Blatt. Kein Papier nachlegen. Nur der Testauftrag wird abgebrochen.
+Sheets|Листов|Аркушів|Blätter
+Signature file|Signature from file|Подпись из файла|Підпис із файлу|Unterschrift aus Datei
+Test data|Данные теста|Дані тесту|Testdaten
+Timeline|Print progress|Ход печати|Перебіг друку|Druckverlauf
+Timeline note|“CUPS completed” means the data left the Mac. Only you can confirm that the sheet came out.|«CUPS завершил» значит, что данные ушли с Mac. Выход листа можете подтвердить только вы.|«CUPS завершив» означає, що дані залишили Mac. Вихід аркуша можете підтвердити лише ви.|„CUPS abgeschlossen“ heißt, die Daten haben den Mac verlassen. Den Blattaustritt bestätigen nur Sie.
+PDF ready|PDF готов|PDF готовий|PDF fertig
+Job checked|Job checked|Задание проверено|Завдання перевірено|Auftrag geprüft
+CUPS accepted|CUPS принял|CUPS прийняв|Von CUPS angenommen
+Sheet out|Sheet is out (you confirm)|Лист вышел (подтверждаете вы)|Аркуш вийшов (підтверджуєте ви)|Blatt ausgegeben (von Ihnen bestätigt)
+Transport|Канал|Канал|Übertragung
+Trial paper|Take all paper out and load exactly one sheet of plain A4, 60–90 g/m². Then a request for a second sheet is easy to see.|Уберите всю бумагу и положите ровно один лист обычной A4, 60–90 г/м². Так запрос второго листа сразу будет заметен.|Приберіть увесь папір і покладіть рівно один аркуш звичайного A4, 60–90 г/м². Так запит другого аркуша одразу буде помітний.|Alles Papier entnehmen und genau ein Blatt A4, 60–90 g/m², einlegen. So fällt eine Anforderung des zweiten Blatts sofort auf.
+Trial loaded|Exactly one sheet is in the tray|В лотке ровно один лист|У лотку рівно один аркуш|Genau ein Blatt liegt im Fach
+Trial confirm|1 sheet, 2 sides, black ink. Success: the same sheet goes back in by itself and comes out with 01 and 02, arrows pointing to the same edge.|1 лист, 2 стороны, чёрные чернила. Успех: тот же лист сам втягивается обратно и выходит с 01 и 02, стрелки указывают на один край.|1 аркуш, 2 сторони, чорне чорнило. Успіх: той самий аркуш сам втягується назад і виходить із 01 та 02, стрілки вказують на один край.|1 Blatt, 2 Seiten, schwarze Tinte. Erfolg: Dasselbe Blatt wird eingezogen und kommt mit 01 und 02 heraus, Pfeile zur selben Kante.
+What came out|What came out on paper|Что вышло на бумаге|Що вийшло на папері|Was kam heraus
+Trial good|One sheet, 01 and 02, arrows to the same edge|Один лист, 01 и 02, стрелки к одному краю|Один аркуш, 01 і 02, стрілки до одного краю|Ein Blatt, 01 und 02, Pfeile zur selben Kante
+Trial upside|One sheet, but 02 is upside down|Один лист, но 02 вверх ногами|Один аркуш, але 02 догори дриґом|Ein Blatt, aber 02 steht kopf
+Trial two sheets|The sheet came out, the printer wants another|Лист вышел, принтер просит ещё один|Аркуш вийшов, принтер просить ще один|Blatt kam heraus, Drucker will ein weiteres
+Trial one side|One sheet, only one side printed|Один лист, напечатана одна сторона|Один аркуш, надруковано один бік|Ein Blatt, nur eine Seite bedruckt
+Trial jam|Jam or another error|Замятие или другая ошибка|Зминання або інша помилка|Stau oder anderer Fehler
+Trial good next|The module and this driver work. Two-sided printing can be used through HPLIP.|Модуль и драйвер работают. Двустороннюю печать можно использовать через HPLIP.|Модуль і драйвер працюють. Двобічний друк можна використовувати через HPLIP.|Modul und Treiber funktionieren. Beidseitiger Druck über HPLIP ist nutzbar.
+Trial upside next|The module works. Choose the other edge when printing.|Модуль работает. При печати выбирайте другой край переворота.|Модуль працює. Під час друку вибирайте інший край перевороту.|Das Modul funktioniert. Beim Drucken die andere Kante wählen.
+Trial two sheets next|The printer did not start the duplex cycle even with HP's own commands. The module, its contacts or the reported status are the next suspects. Data alone cannot tell them apart.|Принтер не начал дуплекс даже с командами самого HP. Дальше под подозрением модуль, его контакты и определение. По одним данным их не различить.|Принтер не почав дуплекс навіть із командами самого HP. Далі під підозрою модуль, його контакти та визначення. За самими даними їх не розрізнити.|Selbst mit HPs Befehlen begann kein Duplex. Modul, Kontakte oder Erkennung sind verdächtig. Aus Daten allein nicht zu trennen.
+Trial one side next|HP advises: take the module off and put it back, use plain 60–90 g/m² paper, then try once more.|HP советует снять модуль и поставить обратно, взять обычную бумагу 60–90 г/м² и повторить один раз.|HP радить зняти модуль і поставити назад, узяти звичайний папір 60–90 г/м² і повторити один раз.|HP rät: Modul abnehmen und neu einsetzen, Papier 60–90 g/m² verwenden, einmal wiederholen.
+Trial jam next|Turn the printer off, press the button on top of the module, open its door and remove the paper. Then check the status here.|Выключите принтер, нажмите кнопку сверху модуля, откройте дверцу и уберите бумагу. Затем проверьте статус здесь.|Вимкніть принтер, натисніть кнопку зверху модуля, відкрийте дверцята й приберіть папір. Потім перевірте статус тут.|Drucker ausschalten, Taste oben am Modul drücken, Klappe öffnen, Papier entfernen. Danach hier den Status prüfen.
+Trial proved|Yes, proved by a sheet|Да, подтверждено листом|Так, підтверджено аркушем|Ja, durch ein Blatt bestätigt
+Undetermined|Не определено|Не визначено|Unbestimmt
+Use in Print|Использовать в печати|Використати в друці|Im Druck verwenden
+Uses up|Consumes|Расход|Витрата|Verbrauch
+Verification|Проверка|Перевірка|Prüfstand
+Yes|Да|Так|Ja
+No|Нет|Ні|Nein
+Everyday|Повседневные|Повсякденні|Alltag
+Expert|Experimental and reference|Экспериментальные и справочные|Експериментальні та довідкові|Experimentell und Referenz
+Overview|Обзор|Огляд|Übersicht
+Compare drivers|Drivers|Драйверы|Драйвери|Treiber
+Catalog|Возможности|Можливості|Funktionen
+Journal tab|Journal|Журнал|Журнал|Protokoll
+cap verified|verified on this printer|проверено на этом принтере|перевірено на цьому принтері|an diesem Gerät geprüft
+cap ready|ready to test|готово к проверке|готово до перевірки|bereit zur Prüfung
+cap source|found in source code|есть в исходниках|є у вихідному коді|nur im Quellcode
+cap refused|failed|получен отказ|отримано відмову|fehlgeschlagen
+cap nodata|no data|нет данных|немає даних|keine Daten
+cap unsupported|not supported|не поддерживается|не підтримується|nicht unterstützt
+USB silent|The printer is connected but does not answer|Принтер подключён, но не отвечает|Принтер підключено, але він не відповідає|Drucker verbunden, antwortet aber nicht
+USB connected|Connected and answering|Подключён и отвечает|Підключено й відповідає|Verbunden und antwortet
+C5 note|HP does not list C5 for the 980cxi (it lists No. 10, A2, DL and C6). It fits the driver, but try plain paper first.|HP не указывает C5 для 980cxi (есть No. 10, A2, DL и C6). Драйвер его принимает, но сначала проверьте на бумаге.|HP не вказує C5 для 980cxi (є No. 10, A2, DL і C6). Драйвер його приймає, але спершу перевірте на папері.|HP nennt C5 für den 980cxi nicht (nur No. 10, A2, DL, C6). Der Treiber nimmt es an, zuerst mit Papier testen.
+Outline on A4|Пробный контур на A4|Пробний контур на A4|Umriss auf A4
+Print via HPLIP|Печать через HPLIP|Друк через HPLIP|Über HPLIP drucken
+HPLIP confirm|Uses paper and ink. This driver is experimental: until the one-sheet test succeeds, stay near the printer.|Будут израсходованы бумага и чернила. Драйвер экспериментальный: пока тест на одном листе не пройден, оставайтесь у принтера.|Буде витрачено папір і чорнило. Драйвер експериментальний: доки тест на одному аркуші не пройдено, залишайтеся біля принтера.|Verbraucht Papier und Tinte. Der Treiber ist experimentell: Bis zum Erfolg des Ein-Blatt-Tests am Drucker bleiben.
+Duplex needs HPLIP|Gutenprint does not start duplex on this printer. Choose the HPLIP driver at the top of the settings, or manual two-sided feed.|Gutenprint не запускает дуплекс на этом принтере. Выберите вверху настроек драйвер HPLIP или ручной переворот.|Gutenprint не запускає дуплекс на цьому принтері. Виберіть угорі налаштувань драйвер HPLIP або ручний переворот.|Gutenprint startet auf diesem Drucker keinen Duplexdruck. Oben den HPLIP-Treiber oder manuelles Wenden wählen.
+Envelope load|HP guide for the 980cxi, page 18: OUT tray down, one envelope into the single envelope slot, flap on the left and facing up, push until it stops. No windows, clasps or glossy envelopes.|Руководство HP для 980cxi, с. 18: выходной лоток опущен, один конверт в щель для одиночных конвертов, клапан слева и вверх, до упора. Без окон, застёжек и глянца.|Посібник HP для 980cxi, с. 18: вихідний лоток опущено, один конверт у щілину для одиночних конвертів, клапан ліворуч і догори, до упору. Без вікон, застібок і глянцю.|HP-Handbuch 980cxi, S. 18: Ausgabefach unten, einen Umschlag in den Einzelschlitz, Klappe links und nach oben, bis zum Anschlag. Keine Fenster, Klammern oder Glanz.
+Override note|Lifts only this app's own block for cartridge and ink warnings. If the printer refuses a cartridge, its firmware will hold the job anyway. Do not use a leaking or hot cartridge.|Снимает только запрет самого приложения при ошибках картриджа и чернил. Если принтер не принимает картридж, прошивка всё равно задержит задание. Не используйте протекающий или горячий картридж.|Знімає лише заборону самої програми при помилках картриджа й чорнила. Якщо принтер не приймає картридж, прошивка однаково затримає завдання. Не використовуйте картридж, що протікає або гарячий.|Hebt nur die Sperre dieser App auf. Nimmt der Drucker eine Patrone nicht an, hält die Firmware den Auftrag trotzdem an. Keine auslaufende oder heiße Patrone verwenden.

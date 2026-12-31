@@ -130,6 +130,10 @@ let presets = [
 struct Settings: Codable, Equatable {
   var options = [String: String](), landscape = false, auto = true, fit = true, reverse = false,
     scale = 100.0, margin = 0.0, photo = 0, nup = 1, weight = 80, feed = 0, icc = ""
+  // Optional so that profiles saved by earlier versions still load.
+  /// 1 = HPLIP PCL3GUI, otherwise Gutenprint.
+  var engine: Int?, photoW: Double?, photoH: Double?
+  var native: Bool { engine == 1 }
   func get(_ k: String) -> String { options[k] ?? driver.defaults[k] ?? "" }
   mutating func preset(_ i: Int) {
     let page = get("PageSize")
@@ -148,6 +152,7 @@ struct Settings: Codable, Equatable {
     }
     options = driver.valid(p)
     icc = ""
+    engine = nil
   }
 }
 
