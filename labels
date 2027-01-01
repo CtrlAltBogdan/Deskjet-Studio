@@ -52,7 +52,7 @@ Media Size|Формат|Формат|Format
 Media Type|Тип бумаги|Тип паперу|Papiertyp
 Print Quality|Качество|Якість|Qualität
 Resolution|Разрешение|Роздільність|Auflösung
-Color Model|Цвет|Колір|Farbmodell
+Color Model|Colour|Цвет|Колір|Farbe
 Image Type|Содержимое|Вміст|Bildtyp
 Density|Плотность чернил|Щільність чорнила|Tintendichte
 Color Correction|Цветокоррекция|Корекція кольору|Farbkorrektur
@@ -138,7 +138,7 @@ Margins too large|Слишком большие поля|Завеликі пол
 RGB ICC error|Ошибка профиля RGB ICC|Помилка профілю RGB ICC|Fehler im RGB-ICC-Profil
 Weight note|Weight is a loading note only. Check the paper pack.|Плотность сохранится как памятка. Сверьте с упаковкой.|Щільність збережеться як підказка. Звірте з пакованням.|Grammatur nur als Ladehinweis. Packung prüfen.
 Limits|No borderless, direction or pass controls. Gray cannot guarantee K alone. Duplex requires the rear module.|Нет печати без полей, управления направлением и проходами. Gray не гарантирует только K. Для дуплекса нужен задний модуль.|Немає друку без полів, керування напрямком і проходами. Gray не гарантує лише K. Для дуплексу потрібен задній модуль.|Kein Randlosdruck, keine Richtungs- oder Durchgangswahl. Gray garantiert kein reines K. Duplex benötigt das Modul.
-Wait info|Wait for CUPS and USB idle. This cannot fix pickup wear.|Ожидание CUPS и готовности USB не устраняет износ механизма.|Очікування CUPS і готовності USB не усуває знос механізму.|Wartet auf CUPS und USB. Verschleiß bleibt bestehen.
+Wait info|The next sheet leaves when the printer has finished the previous one.|Следующий лист уйдёт, когда принтер закончит предыдущий.|Наступний аркуш піде, коли принтер закінчить попередній.|Das nächste Blatt folgt, wenn der Drucker mit dem vorigen fertig ist.
 Load one sheet|Load one sheet face down.|Загрузите один лист стороной для печати вниз.|Вкладіть один аркуш боком для друку вниз.|Ein Blatt mit Druckseite nach unten einlegen.
 Reload back|Wait for ejection and drying. Turn over along the long edge. Blank side down, same top edge first.|Дождитесь выхода и высыхания листа. Переверните по длинной стороне. Чистая сторона вниз, верхний край снова вперёд.|Дочекайтеся виходу й висихання. Переверніть уздовж довгого краю. Чистий бік униз, верхній край знову вперед.|Ausgabe und Trocknen abwarten. An langer Kante wenden. Leere Seite unten, Oberkante zuerst.
 Require idle|Check USB serial, paper and queue. Wait for idle and check existing jobs before retrying.|Проверьте USB, бумагу и очередь. Дождитесь готовности и проверьте задания перед повтором.|Перевірте USB, папір і чергу. Дочекайтеся готовності й перевірте завдання перед повтором.|USB, Papier und Aufträge prüfen. Vor Wiederholung Bereitschaft abwarten.
@@ -207,7 +207,7 @@ Undo edits|Отменить правки|Скасувати зміни|Änderung
 Image export failed|Не удалось сохранить снимок в этом формате|Не вдалося зберегти фото в цьому форматі|Bildexport fehlgeschlagen
 Outside range|Выбранное фото вне диапазона печати|Вибране фото поза діапазоном друку|Foto außerhalb des Druckbereichs
 Approximate preview|Цвет на листе может отличаться|Колір на аркуші може відрізнятися|Druckfarben können abweichen
-Composition|Письма и макеты|Листи й макети|Briefe und Layout
+Composition|Free layout|Свободный макет|Вільний макет|Freies Layout
 Letter|Письмо|Лист|Brief
 Sender|Отправитель|Відправник|Absender
 Recipient|Получатель|Одержувач|Empfänger
@@ -456,3 +456,251 @@ HPLIP confirm|Uses paper and ink. This driver is experimental: until the one-she
 Duplex needs HPLIP|Gutenprint does not start duplex on this printer. Choose the HPLIP driver at the top of the settings, or manual two-sided feed.|Gutenprint не запускает дуплекс на этом принтере. Выберите вверху настроек драйвер HPLIP или ручной переворот.|Gutenprint не запускає дуплекс на цьому принтері. Виберіть угорі налаштувань драйвер HPLIP або ручний переворот.|Gutenprint startet auf diesem Drucker keinen Duplexdruck. Oben den HPLIP-Treiber oder manuelles Wenden wählen.
 Envelope load|HP guide for the 980cxi, page 18: OUT tray down, one envelope into the single envelope slot, flap on the left and facing up, push until it stops. No windows, clasps or glossy envelopes.|Руководство HP для 980cxi, с. 18: выходной лоток опущен, один конверт в щель для одиночных конвертов, клапан слева и вверх, до упора. Без окон, застёжек и глянца.|Посібник HP для 980cxi, с. 18: вихідний лоток опущено, один конверт у щілину для одиночних конвертів, клапан ліворуч і догори, до упору. Без вікон, застібок і глянцю.|HP-Handbuch 980cxi, S. 18: Ausgabefach unten, einen Umschlag in den Einzelschlitz, Klappe links und nach oben, bis zum Anschlag. Keine Fenster, Klammern oder Glanz.
 Override note|Lifts only this app's own block for cartridge and ink warnings. If the printer refuses a cartridge, its firmware will hold the job anyway. Do not use a leaking or hot cartridge.|Снимает только запрет самого приложения при ошибках картриджа и чернил. Если принтер не принимает картридж, прошивка всё равно задержит задание. Не используйте протекающий или горячий картридж.|Знімає лише заборону самої програми при помилках картриджа й чорнила. Якщо принтер не приймає картридж, прошивка однаково затримає завдання. Не використовуйте картридж, що протікає або гарячий.|Hebt nur die Sperre dieser App auf. Nimmt der Drucker eine Patrone nicht an, hält die Firmware den Auftrag trotzdem an. Keine auslaufende oder heiße Patrone verwenden.
+Letters|Письма|Листи|Briefe
+Write|Написать|Написати|Schreiben
+Printer|Принтер|Принтер|Drucker
+Help|Подсказка|Підказка|Hilfe
+What to choose|Что выбрать?|Що вибрати?|Was wählen?
+Nothing found|Ничего не найдено|Нічого не знайдено|Nichts gefunden
+Preview|Предпросмотр|Перегляд|Vorschau
+As sheets|Листы с двух сторон|Аркуші з двох боків|Blätter, beidseitig
+As pages|Отдельные страницы|Окремі сторінки|Einzelne Seiten
+Sides|Стороны листа|Боки аркуша|Seiten des Blatts
+One side|С одной стороны|З одного боку|Einseitig
+Auto sides|С двух сторон, автоматически|З двох боків, автоматично|Beidseitig, automatisch
+Hand sides|С двух сторон, вручную|З двох боків, вручну|Beidseitig, von Hand
+One side note|Every page gets its own sheet.|Каждая страница на своём листе.|Кожна сторінка на своєму аркуші.|Jede Seite auf einem eigenen Blatt.
+Auto sides note|The printer turns the sheet itself. It comes out halfway and goes back in: do not pull it out.|Принтер сам перевернёт лист. Он выйдет наполовину и втянется обратно: не вынимайте его.|Принтер сам переверне аркуш. Він вийде наполовину й затягнеться назад: не виймайте його.|Der Drucker wendet selbst. Das Blatt kommt halb heraus und geht zurück: nicht herausziehen.
+Hand sides note|The app prints the front, then waits until you put the sheet back with the blank side down.|Приложение напечатает лицевую сторону и подождёт, пока вы вернёте лист чистой стороной вниз.|Застосунок надрукує лицьовий бік і зачекає, доки ви повернете аркуш чистим боком униз.|Die App druckt die Vorderseite und wartet, bis Sie das Blatt mit der leeren Seite nach unten zurücklegen.
+Like book|Как книга|Як книга|Wie ein Buch
+Like calendar|Как календарь|Як календар|Wie ein Kalender
+Make it fit duplex|Use A4, plain, 80 g/m²|Выбрать A4, обычную, 80 г/м²|Вибрати A4, звичайний, 80 г/м²|A4, Normalpapier, 80 g/m² wählen
+Blank back|Blank|Пустой оборот|Порожній зворот|Leere Rückseite
+Turn over|Перевернуть|Перевернути|Wenden
+Sheet|Лист|Аркуш|Blatt
+Front side|лицевая сторона|лицьовий бік|Vorderseite
+Back side|оборот|зворот|Rückseite
+Paper|Бумага|Папір|Papier
+Paper size|Размер|Розмір|Format
+Weight|Плотность|Щільність|Gewicht
+Scale|Масштаб|Масштаб|Größe
+Which pages|Какие страницы|Які сторінки|Welche Seiten
+Fine tuning|Тонкая настройка|Тонке налаштування|Feineinstellung
+New letter|Новое письмо|Новий лист|Neuer Brief
+Search letters|Найти письмо|Знайти лист|Brief suchen
+Form by hand|Бланк для ручки|Бланк для ручки|Vordruck für den Stift
+Letter language|Язык письма|Мова листа|Briefsprache
+Has deadline|Deadline or formal rule|Есть срок или особое правило|Є строк або особливе правило|Frist oder Formvorschrift
+Start here|Начать|Почати|Anfangen
+Continue letter|Продолжить письмо|Продовжити лист|Brief fortsetzen
+Empty letter|Пустое письмо|Порожній лист|Leerer Brief
+Lined form|Бланк с линейками|Бланк із лініями|Linierter Vordruck
+My letters|Мои письма|Мої листи|Meine Briefe
+No legal advice|The samples are not legal advice. Check deadlines in the letter you received.|Образцы не заменяют консультацию юриста. Срок сверяйте с письмом, которое вы получили.|Зразки не замінюють консультацію юриста. Строк звіряйте з листом, який ви отримали.|Die Muster ersetzen keine Rechtsberatung. Fristen immer im erhaltenen Schreiben prüfen.
+All samples|Все образцы|Усі зразки|Alle Muster
+More|Ещё|Ще|Mehr
+Save to my letters|Сохранить в мои письма|Зберегти до моїх листів|In meinen Briefen speichern
+Save letter note|The letter with all fields stays on this Mac.|Письмо со всеми полями останется на этом Mac.|Лист з усіма полями залишиться на цьому Mac.|Der Brief mit allen Feldern bleibt auf diesem Mac.
+Name replaces|A letter with this name exists and will be replaced.|Письмо с таким названием уже есть и будет заменено.|Лист із такою назвою вже є й буде замінений.|Ein Brief mit diesem Namen wird ersetzt.
+Open as layout|Открыть как макет|Відкрити як макет|Als Layout öffnen
+Replace layout|The current layout is replaced. Undo brings it back.|Текущий макет будет заменён. Его вернёт «Отменить».|Поточний макет буде замінено. Його поверне «Скасувати».|Das aktuelle Layout wird ersetzt. „Widerrufen“ holt es zurück.
+Replace text|You changed the text. The sample in the other language replaces it.|Вы меняли текст. Образец на другом языке его заменит.|Ви змінювали текст. Зразок іншою мовою його замінить.|Der Text wurde geändert. Das Muster in der anderen Sprache ersetzt ihn.
+Ready phrases|Готовые фразы|Готові фрази|Fertige Formulierungen
+Fields left|Fields to fill in|Осталось заполнить|Залишилося заповнити|Noch auszufüllen
+Sign envelope|Конверт|Конверт|Umschlag
+What it says|Что здесь написано|Що тут написано|Was hier steht
+Translation note|This is the sample in your language, without your changes.|Это образец на вашем языке, без ваших правок.|Це зразок вашою мовою, без ваших змін.|Das Muster in Ihrer Sprache, ohne Ihre Änderungen.
+Personal|Личное|Особисте|Persönlich
+Fold marks|Метки сгиба|Позначки згину|Faltmarken
+Line for pen|line for the pen|линия для ручки|лінія для ручки|Linie für den Stift
+Fill in|Заполните|Заповніть|Ausfüllen
+Fill in note|The answers replace the square brackets in the letter.|Ответы встанут на место квадратных скобок в письме.|Відповіді стануть на місце квадратних дужок у листі.|Die Antworten ersetzen die eckigen Klammern im Brief.
+Date|Дата|Дата|Datum
+Place|Город отправки|Місто відправлення|Ort
+Greeting|Обращение|Звертання|Anrede
+Closing|Прощание|Прощання|Grußformel
+Enclosures|Приложения|Додатки|Anlagen
+Sign note|Leave it empty to sign with a pen. Many formal letters need a handwritten signature.|Оставьте пустым, чтобы подписать ручкой. Для многих официальных писем нужна живая подпись.|Залиште порожнім, щоб підписати ручкою. Для багатьох офіційних листів потрібен живий підпис.|Leer lassen und mit dem Stift unterschreiben. Viele förmliche Schreiben brauchen eine eigenhändige Unterschrift.
+Abroad note|Mail abroad: the country goes on the last line.|Письмо за границу: страна стоит последней строкой.|Лист за кордон: країна стоїть останнім рядком.|Auslandspost: Das Land steht in der letzten Zeile.
+Add recipient|Добавить получателя|Додати одержувача|Empfänger hinzufügen
+Book empty|The address book is empty|Адресная книга пуста|Адресна книга порожня|Das Adressbuch ist leer
+Paste address|Paste address from clipboard|Вставить адрес из буфера|Вставити адресу з буфера|Anschrift aus Zwischenablage
+Save as mine|Save as my address|Сохранить как мой адрес|Зберегти як мою адресу|Als meine Anschrift speichern
+Save to book|Save to the address book|Сохранить в книгу|Зберегти до книги|Ins Adressbuch speichern
+Full name|Имя или организация|Ім’я або організація|Name oder Firma
+Company line|Department, c/o|Отдел, для кого|Відділ, для кого|Abteilung, z. Hd.
+Street|Street and number|Улица и дом|Вулиця й будинок|Straße und Nummer
+Zip|Postcode|Индекс|Індекс|PLZ
+City|Город|Місто|Ort
+Region|Region, district|Область, район|Область, район|Region, Bezirk
+Country|Страна, если за границу|Країна, якщо за кордон|Land, falls Ausland
+Contact line|Phone or email|Телефон или почта|Телефон або пошта|Telefon oder E-Mail
+Zip five|A German postcode has 5 digits|В Германии индекс из 5 цифр|У Німеччині індекс із 5 цифр|Eine deutsche PLZ hat 5 Ziffern
+Zip six|A Russian postcode has 6 digits|В России индекс из 6 цифр|У Росії індекс із 6 цифр|Eine russische PLZ hat 6 Ziffern
+Postal rules|Правила почты|Правила пошти|Postregeln
+post de|Germany|Германия|Німеччина|Deutschland
+post ru|Russia|Россия|Росія|Russland
+post free|Simple|Просто|Просто|Einfach
+post de note|Deutsche Post: stamp area 74 × 40 mm, address at the bottom right.|Deutsche Post: место марки 74 × 40 мм, адрес справа внизу.|Deutsche Post: місце марки 74 × 40 мм, адреса праворуч унизу.|Deutsche Post: Markenfeld 74 × 40 mm, Anschrift unten rechts.
+post ru note|GOST R 51506-99: captions, postcode boxes and code stamp.|ГОСТ Р 51506-99: подписи, клетки индекса и кодовый штамп.|ГОСТ Р 51506-99: підписи, клітинки індексу й кодовий штамп.|GOST R 51506-99: Beschriftung, Felder und Code für die Postleitzahl.
+post free note|Only the addresses. Good for cards and gifts.|Только адреса. Для открыток и подарков.|Лише адреси. Для листівок і подарунків.|Nur die Anschriften. Für Karten und Geschenke.
+Postal marks|Captions and code stamp|Подписи и кодовый штамп|Підписи й кодовий штамп|Beschriftung und Code
+Sender line above|Sender on one line above the address|Отправитель строкой над адресом|Відправник рядком над адресою|Absender als Zeile über der Anschrift
+Series|Ещё получатели|Ще одержувачі|Weitere Empfänger
+Picture|Рисунок|Малюнок|Bild
+No picture|Без рисунка|Без малюнка|Ohne Bild
+Own picture|Свой рисунок|Свій малюнок|Eigenes Bild
+Placement|Расположение|Розташування|Lage
+As picture|Картинка|Картинка|Bild
+As background|Фон|Тло|Hintergrund
+Strength|Насыщенность фона|Насиченість тла|Stärke
+Fill the area|Заполнить место целиком|Заповнити місце повністю|Bereich füllen
+Black ink only|Без цвета|Без кольору|Ohne Farbe
+Reset position|Вернуть на место|Повернути на місце|Lage zurücksetzen
+Drag picture|Drag the picture to move it.|Рисунок можно двигать мышью.|Малюнок можна рухати мишею.|Das Bild lässt sich mit der Maus verschieben.
+Colour pen note|A coloured picture uses the HP 78 cartridge.|Цветной рисунок печатает картридж HP 78.|Кольоровий малюнок друкує картридж HP 78.|Ein farbiges Bild braucht die Patrone HP 78.
+Paper colour|Paper colour in the preview|Цвет бумаги в просмотре|Колір паперу в перегляді|Papierfarbe in der Vorschau
+White|Белый|Білий|Weiß
+Cream|Кремовый|Кремовий|Creme
+Kraft|Крафт|Крафт|Kraftpapier
+Load into|Куда вставить|Куди вставити|Einlegen in
+Envelope slot|Щель, по одному|Щілина, по одному|Schlitz, einzeln
+In tray|Лоток, стопкой|Лоток, стосом|Fach, Stapel
+Show loading|Show how to load it|Показать, как вставить|Показати, як вставити|Einlegen zeigen
+Show loading note|Animation: which side up and where the flap goes|Анимация: какой стороной и где клапан|Анімація: яким боком і де клапан|Animation: welche Seite und wohin die Klappe
+Stamp|Марка|Марка|Briefmarke
+Code strip|Sorting strip|Полоса для сортировки|Смуга для сортування|Codierzone
+Flap word|FLAP|КЛАПАН|КЛАПАН|KLAPPE
+Load empty|The envelope is empty and flat|Конверт пустой и ровный|Конверт порожній і рівний|Der Umschlag ist leer und glatt
+Load bad|No windows, clasps or gloss|Без окна, застёжек и глянца|Без вікна, застібок і глянцю|Ohne Fenster, Klammern, Glanz
+Loaded print|Inserted, print|Вставлен, печатать|Вставлено, друкувати|Eingelegt, drucken
+Load one envelope|Insert one envelope: flap left and up.|Вставьте один конверт: клапан слева и сверху.|Вставте один конверт: клапан ліворуч і зверху.|Einen Umschlag einlegen: Klappe links und oben.
+Previous step|Предыдущий шаг|Попередній крок|Voriger Schritt
+Next step|Следующий шаг|Наступний крок|Nächster Schritt
+Play|Воспроизвести|Відтворити|Abspielen
+Start over|Сначала|Спочатку|Von vorn
+Load 1|Адрес|Адреса|Anschrift
+Load 1 text|This is the side with the address. It is printed from below.|Это сторона с адресом. Принтер печатает на ней снизу.|Це бік з адресою. Принтер друкує на ньому знизу.|Das ist die Anschriftseite. Der Drucker bedruckt sie von unten.
+Load 2|Клапан вверх|Клапан угору|Klappe oben
+Load 2 text|Turn the envelope over: the flap faces you, the address looks down.|Переверните конверт: клапан смотрит на вас, адрес смотрит вниз.|Переверніть конверт: клапан дивиться на вас, адреса дивиться вниз.|Umschlag umdrehen: Die Klappe zeigt zu Ihnen, die Anschrift nach unten.
+Load 3|Клапан слева|Клапан ліворуч|Klappe links
+Load 3 text|Turn it so that the flap is on the left and a short side goes first.|Поверните его так, чтобы клапан был слева, а узкая сторона шла вперёд.|Поверніть його так, щоб клапан був ліворуч, а вузький бік ішов уперед.|So drehen, dass die Klappe links liegt und eine schmale Seite vorn ist.
+Load 4|В щель|У щілину|In den Schlitz
+Load 4 text|Lower the OUT tray. Push the envelope into the narrow slot on the right until it stops.|Опустите выходной лоток. Вставьте конверт в узкую щель справа и протолкните до упора.|Опустіть вихідний лоток. Вставте конверт у вузьку щілину праворуч і проштовхніть до упору.|OUT-Fach absenken. Umschlag rechts in den schmalen Schlitz schieben, bis er anstößt.
+Load 5|Готово|Готово|Fertig
+Load 5 text|After “Print” the envelope comes out with the address up.|После печати конверт выйдет адресом вверх.|Після друку конверт вийде адресою вгору.|Nach dem Druck kommt der Umschlag mit der Anschrift nach oben heraus.
+Tray 4|В лоток|У лоток|Ins Fach
+Tray 4 text|Pull the IN tray out and take the paper out. Put up to 15 envelopes on the right, pushed in until they stop.|Выдвиньте нижний лоток и уберите бумагу. Положите до 15 конвертов справа и задвиньте до упора.|Висуньте нижній лоток і приберіть папір. Покладіть до 15 конвертів праворуч і засуньте до упору.|IN-Fach herausziehen, Papier entnehmen. Bis zu 15 Umschläge rechts bis zum Anschlag einlegen.
+Tray 5|Направляющие|Напрямні|Führungen
+Tray 5 text|Move the guides close to the envelopes and push the tray in.|Придвиньте направляющие к конвертам и задвиньте лоток.|Присуньте напрямні до конвертів і засуньте лоток.|Führungen an die Umschläge schieben und das Fach schließen.
+group jobcenter|Jobcenter|Jobcenter|Jobcenter|Jobcenter
+group contracts|Contracts and shopping|Договоры и покупки|Договори й покупки|Verträge und Käufe
+group office|Authorities|Ведомства|Установи|Ämter und Behörden
+group home|Home|Жильё|Житло|Wohnen
+group work|Work|Работа|Робота|Arbeit
+group family|Family and friends|Семья и друзья|Родина й друзі|Familie und Freunde
+art flowers|Poppies|Маки|Маки|Mohn
+art lavender|Lavender|Лаванда|Лаванда|Lavendel
+art autumn|Autumn leaves|Осенние листья|Осіннє листя|Herbstblätter
+art winter|Winter|Зима|Зима|Winter
+art hearts|Hearts|Сердца|Серця|Herzen
+art birthday|Birthday|День рождения|День народження|Geburtstag
+art cat|Cat|Кот|Кіт|Katze
+art seal|Wax seal|Сургучная печать|Сургучна печатка|Wachssiegel
+art mountains|Mountains|Горы|Гори|Berge
+art sea|Sea|Море|Море|Meer
+art night|Night sky|Ночное небо|Нічне небо|Nachthimmel
+art berlin|Berlin|Берлин|Берлін|Berlin
+art domes|Domes|Купола|Бані|Kuppeln
+art bauhaus|Bauhaus|Баухаус|Баугауз|Bauhaus
+art airmail|Airmail border|Рамка авиапочты|Рамка авіапошти|Luftpostrand
+art sprigs|Sprigs in the corners|Веточки по углам|Гілочки по кутах|Zweige in den Ecken
+art double|Double line|Двойная линия|Подвійна лінія|Doppellinie
+art snow|Snow border|Снежная рамка|Снігова рамка|Schneerand
+opt MediaTypePlain|Plain|Обычная|Звичайний|Normalpapier
+opt MediaTypeBond|Bond|Плотная писчая (Bond)|Щільний писальний (Bond)|Briefpapier (Bond)
+opt MediaTypePremium|Premium inkjet|Улучшенная (Premium)|Поліпшений (Premium)|Premium
+opt MediaTypeGlossy|Glossy photo|Глянцевая фотобумага|Глянцевий фотопапір|Glänzendes Fotopapier
+opt MediaTypeTransparency|Transparency|Прозрачная плёнка|Прозора плівка|Folie
+opt StpQualityNone|Set by resolution|Задано разрешением|Задано роздільністю|Durch Auflösung bestimmt
+opt StpQualityDraft|Draft|Черновик|Чернетка|Entwurf
+opt StpQualityStandard|Standard|Обычное|Звичайна|Normal
+opt StpQualityHigh|High|Высокое|Висока|Hoch
+opt Resolution301x300dpi|Automatic|Автоматически|Автоматично|Automatisch
+opt Resolution150dpi|150 dpi|150 dpi|150 dpi|150 dpi
+opt Resolution300dpi|300 dpi|300 dpi|300 dpi|300 dpi
+opt Resolution600dpi|600 dpi|600 dpi|600 dpi|600 dpi
+opt ColorModelGray|Black and white|Чёрно-белая|Чорно-білий|Schwarzweiß
+opt ColorModelBlack|Black and white, inverted|Чёрно-белая, инверсия|Чорно-білий, інверсія|Schwarzweiß, invertiert
+opt ColorModelRGB|Colour (RGB)|Цветная (RGB)|Кольоровий (RGB)|Farbe (RGB)
+opt StpImageTypeNone|Set by hand|Задать вручную|Задати вручну|Von Hand
+opt StpImageTypeText|Text|Текст|Текст|Text
+opt StpImageTypeGraphics|Graphics|Графика|Графіка|Grafik
+opt StpImageTypeTextGraphics|Text and graphics|Текст и графика|Текст і графіка|Text und Grafik
+opt StpImageTypePhoto|Photograph|Фотография|Фотографія|Foto
+opt StpImageTypeLineArt|Line art|Чертёж|Креслення|Zeichnung
+opt StpDensityNone|Default|По умолчанию|Типово|Standard
+opt StpBrightnessNone|100%|100%|100%|100%
+opt StpContrastNone|100%|100%|100%|100%
+opt StpSaturationNone|100%|100%|100%|100%
+opt StpColorCorrectionNone|Default|По умолчанию|Типово|Standard
+opt StpColorCorrectionAccurate|High accuracy|Точная|Точна|Hohe Genauigkeit
+opt StpColorCorrectionBright|Bright colours|Яркие цвета|Яскраві кольори|Kräftige Farben
+opt StpColorCorrectionHue|Correct hue only|Только оттенок|Лише відтінок|Nur Farbton
+opt StpColorCorrectionUncorrected|Uncorrected|Без коррекции|Без корекції|Unkorrigiert
+opt StpColorCorrectionDesaturated|Desaturated|Приглушённые цвета|Приглушені кольори|Entsättigt
+opt StpColorCorrectionThreshold|Threshold|Порог|Поріг|Schwellwert
+opt StpColorCorrectionDensity|Density|Плотность|Щільність|Dichte
+opt StpColorCorrectionRaw|Raw|Без обработки|Без обробки|Roh
+opt StpColorCorrectionPredithered|Pre-dithered|Готовый растр|Готовий растр|Vorgerastert
+opt PageSizeA4|A4, 210 × 297 mm|A4, 210 × 297 мм|A4, 210 × 297 мм|A4, 210 × 297 mm
+opt PageSizeA5|A5, 148 × 210 mm|A5, 148 × 210 мм|A5, 148 × 210 мм|A5, 148 × 210 mm
+opt PageSizeA6|A6, postcard|A6, открытка|A6, листівка|A6, Postkarte
+opt PageSizew288h432|Photo 10 × 15 cm|Фото 10 × 15 см|Фото 10 × 15 см|Foto 10 × 15 cm
+opt PageSizew360h504|Photo 13 × 18 cm|Фото 13 × 18 см|Фото 13 × 18 см|Foto 13 × 18 cm
+opt PageSizeLetter|Letter, USA|Letter, США|Letter, США|Letter, USA
+opt PageSizeLegal|Legal, USA|Legal, США|Legal, США|Legal, USA
+opt PageSizeDL|Envelope DL|Конверт DL|Конверт DL|Umschlag DL
+opt PageSizeC6|Envelope C6|Конверт C6|Конверт C6|Umschlag C6
+opt PageSizeC5|Envelope C5|Конверт C5|Конверт C5|Umschlag C5
+opt PageSizeCOM10|Envelope No. 10|Конверт No. 10|Конверт No. 10|Umschlag No. 10
+Color Precision|Точность цвета|Точність кольору|Farbgenauigkeit
+Shrink Page If Necessary to Fit Borders|Scaling to the borders|Подгонка под края|Підгонка під краї|Anpassung an Ränder
+Dither Algorithm|Растрирование|Растрування|Rasterung
+Linear Contrast Adjustment|Linear contrast|Линейный контраст|Лінійний контраст|Linearer Kontrast
+Brightness Fine Adjustment|Brightness, fine|Яркость, точно|Яскравість, точно|Helligkeit, fein
+Contrast Fine Adjustment|Contrast, fine|Контраст, точно|Контраст, точно|Kontrast, fein
+Saturation Fine Adjustment|Saturation, fine|Насыщенность, точно|Насиченість, точно|Sättigung, fein
+Density Fine Adjustment|Density, fine|Плотность чернил, точно|Щільність чорнила, точно|Tintendichte, fein
+Cyan Density|Cyan density|Плотность, голубой|Щільність, блакитний|Dichte, Cyan
+Cyan Density Fine Adjustment|Cyan density, fine|Плотность, голубой, точно|Щільність, блакитний, точно|Dichte, Cyan, fein
+Cyan|Cyan gamma|Гамма, голубой|Гама, блакитний|Gamma, Cyan
+Cyan Fine Adjustment|Cyan gamma, fine|Гамма, голубой, точно|Гама, блакитний, точно|Gamma, Cyan, fein
+Cyan Balance|Cyan balance|Баланс, голубой|Баланс, блакитний|Balance, Cyan
+Cyan Balance Fine Adjustment|Cyan balance, fine|Баланс, голубой, точно|Баланс, блакитний, точно|Balance, Cyan, fein
+Magenta Density|Magenta density|Плотность, пурпурный|Щільність, пурпуровий|Dichte, Magenta
+Magenta Density Fine Adjustment|Magenta density, fine|Плотность, пурпурный, точно|Щільність, пурпуровий, точно|Dichte, Magenta, fein
+Magenta|Magenta gamma|Гамма, пурпурный|Гама, пурпуровий|Gamma, Magenta
+Magenta Fine Adjustment|Magenta gamma, fine|Гамма, пурпурный, точно|Гама, пурпуровий, точно|Gamma, Magenta, fein
+Magenta Balance|Magenta balance|Баланс, пурпурный|Баланс, пурпуровий|Balance, Magenta
+Magenta Balance Fine Adjustment|Magenta balance, fine|Баланс, пурпурный, точно|Баланс, пурпуровий, точно|Balance, Magenta, fein
+Yellow Density|Yellow density|Плотность, жёлтый|Щільність, жовтий|Dichte, Gelb
+Yellow Density Fine Adjustment|Yellow density, fine|Плотность, жёлтый, точно|Щільність, жовтий, точно|Dichte, Gelb, fein
+Yellow|Yellow gamma|Гамма, жёлтый|Гама, жовтий|Gamma, Gelb
+Yellow Fine Adjustment|Yellow gamma, fine|Гамма, жёлтый, точно|Гама, жовтий, точно|Gamma, Gelb, fein
+Yellow Balance|Yellow balance|Баланс, жёлтый|Баланс, жовтий|Balance, Gelb
+Yellow Balance Fine Adjustment|Yellow balance, fine|Баланс, жёлтый, точно|Баланс, жовтий, точно|Balance, Gelb, fein
+Black Density|Black density|Плотность, чёрный|Щільність, чорний|Dichte, Schwarz
+Black Density Fine Adjustment|Black density, fine|Плотность, чёрный, точно|Щільність, чорний, точно|Dichte, Schwarz, fein
+Black|Black gamma|Гамма, чёрный|Гама, чорний|Gamma, Schwarz
+Black Fine Adjustment|Black gamma, fine|Гамма, чёрный, точно|Гама, чорний, точно|Gamma, Schwarz, fein
+Composite Gamma|Overall gamma|Общая гамма|Загальна гама|Gesamtgamma
+Composite Gamma Fine Adjustment|Overall gamma, fine|Общая гамма, точно|Загальна гама, точно|Gesamtgamma, fein
+Ink Limit|Ink limit|Предел чернил|Межа чорнила|Tintenlimit
+Ink Limit Fine Adjustment|Ink limit, fine|Предел чернил, точно|Межа чорнила, точно|Tintenlimit, fein
+GCR Transition|GCR transition|GCR, переход|GCR, перехід|GCR-Übergang
+GCR Transition Fine Adjustment|GCR transition, fine|GCR, переход, точно|GCR, перехід, точно|GCR-Übergang, fein
+GCR Lower Bound|GCR lower bound|GCR, нижняя граница|GCR, нижня межа|GCR-Untergrenze
+GCR Lower Bound Fine Adjustment|GCR lower bound, fine|GCR, нижняя граница, точно|GCR, нижня межа, точно|GCR-Untergrenze, fein
+GCR Upper Bound|GCR upper bound|GCR, верхняя граница|GCR, верхня межа|GCR-Obergrenze
+GCR Upper Bound Fine Adjustment|GCR upper bound, fine|GCR, верхняя граница, точно|GCR, верхня межа, точно|GCR-Obergrenze, fein

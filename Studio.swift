@@ -4,12 +4,14 @@ import UserNotifications
 
 let sections = [
   "Print", "Queue", "Cartridges", "Print defects", "Paper feed", "Diagnostics", "Composition",
-  "Envelopes", "Engineering",
+  "Envelopes", "Engineering", "Letters",
 ]
 let symbols = [
   "printer", "list.bullet.rectangle", "drop", "chart.bar.xaxis", "doc.on.doc", "waveform.path.ecg",
-  "doc.badge.plus", "envelope", "wrench.and.screwdriver",
+  "doc.badge.plus", "envelope", "wrench.and.screwdriver", "doc.text",
 ]
+/// Order on screen. The numbers stay fixed because other screens refer to them.
+let areas = [("Documents", [0, 1]), ("Write", [9, 7, 6]), ("Printer", [2, 3, 4, 5, 8])]
 @main struct Studio: App {
   @StateObject var m = Center()
   @Environment(\.openWindow) var window
@@ -18,19 +20,34 @@ let symbols = [
       Root(m: m).frame(minWidth: 940, minHeight: 645).onOpenURL { m.add([$0]) }
     }.defaultSize(width: 1120, height: 755).commands {
       CommandGroup(replacing: .newItem) {
+        Button(t("New letter")) {
+          window(id: "main")
+          m.desk.writing = false
+          m.section = 9
+        }.keyboardShortcut("n")
+        Button(t("Envelopes")) {
+          window(id: "main")
+          m.section = 7
+        }.keyboardShortcut("e")
         Button(t("Composition")) {
           window(id: "main")
           m.section = 6
-        }.keyboardShortcut("n")
+        }.keyboardShortcut("l")
         Button(t("Open")) {
           window(id: "main")
           m.open()
         }.keyboardShortcut("o")
-        Button(t("Print")) { m.printNow() }.keyboardShortcut("p").disabled(
+        Button(t("Print")) { m.requestPrint() }.keyboardShortcut("p").disabled(
           !m.canPrint || m.section != 0)
         Button(t("Save PDF")) { m.export() }.keyboardShortcut("s").disabled(
           m.output == nil || m.section != 0)
         Button(t("Refresh")) { m.refresh() }.keyboardShortcut("r")
+      }
+      CommandGroup(replacing: .help) {
+        Button(t("What to choose")) {
+          window(id: "main")
+          m.answers = true
+        }.keyboardShortcut("?")
       }
     }
     MenuBarExtra("Deskjet 980C", systemImage: "printer") {
@@ -40,7 +57,7 @@ let symbols = [
         Text("HP " + (i == 1 ? "45" : "78") + "   " + level(m.device, i))
       }
       Divider()
-      ForEach(0..<sections.count, id: \.self) { i in
+      ForEach(areas.flatMap(\.1), id: \.self) { i in
         Button(t(sections[i])) {
           m.section = i
           window(id: "main")
@@ -74,11 +91,49 @@ struct Root: View {
   @ObservedObject var m: Center
   @AppStorage("notify") var notifications = false
   var body: some View {
+    window
+    .dropDestination(for: URL.self) { urls, _ in
+      // The envelope screen takes a dropped picture itself.
+      m.add(urls)
+      return true
+    }
+    .onChange(of: m.files.map(\.id)) { m.render() }.onChange(of: m.prefs) { m.render() }.onChange(
+      of: m.range
+    ) { m.render() }.onChange(of: m.parity) { m.render() }
+    .sheet(isPresented: $m.guide) {
+      LoadGuide(m: m, envelope: (m.printing ? m.envelope : nil) ?? m.desk.envelope)
+    }
+    .sheet(isPresented: $m.answers) { HelpList() }
+    .alert(
+      m.error, isPresented: Binding(get: { !m.error.isEmpty }, set: { if !$0 { m.error = "" } })
+    ) { Button("OK") { m.error = "" } }
+    .alert(
+      t("Print via HPLIP"),
+      isPresented: Binding(get: { m.built != nil }, set: { if !$0 { m.built = nil } }),
+      presenting: m.built
+    ) { b in
+      Button(t("Print")) { m.send(b) }
+      Button(t("Cancel"), role: .cancel) {}
+    } message: { b in
+      Text(t("Sheets") + ": \(b.sheets). " + t("HPLIP confirm"))
+    }
+    .alert(t("Second sheet"), isPresented: $m.secondSheet) {
+      Button(t("Cancel test job"), role: .destructive) { if let id = m.trial { m.control(id, 4) } }
+      Button(t("Leave"), role: .cancel) {}
+    } message: {
+      Text(t("Second sheet note"))
+    }
+    .alert(t("Print again?"), isPresented: $m.duplicate) {
+      Button(t("Print")) { m.printNow(true) }
+      Button(t("Cancel"), role: .cancel) {}
+    }
+  }
+  var window: some View {
     NavigationSplitView {
       List(selection: $m.section) {
-        Section("HP Deskjet 980cxi") {
-          ForEach(0..<sections.count, id: \.self) { i in
-            Label(t(sections[i]), systemImage: symbols[i]).tag(i)
+        ForEach(areas, id: \.0) { area in
+          Section(t(area.0)) {
+            ForEach(area.1, id: \.self) { i in Label(t(sections[i]), systemImage: symbols[i]).tag(i) }
           }
         }
       }.navigationSplitViewColumnWidth(min: 170, ideal: 195, max: 245)
@@ -141,8 +196,9 @@ struct Root: View {
           case 4: Feed(m: m)
           case 5: Diagnostics(m: m, notifications: $notifications)
           case 6: Board(d: m.draft, m: m)
-          case 7: EnvelopeView(m: m)
+          case 7: EnvelopeView(m: m, desk: m.desk)
           case 8: Engineer(m: m)
+          case 9: LetterView(m: m, desk: m.desk)
           default: PrintView(m: m)
           }
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -185,42 +241,12 @@ struct Root: View {
           }
           ToolbarItem(id: "print", placement: .primaryAction) {
             Button {
-              m.printNow()
+              m.requestPrint()
             } label: {
               Label(t("Print"), systemImage: "printer.fill")
             }.disabled(!m.canPrint || m.section != 0)
           }
         }
-    }
-    .dropDestination(for: URL.self) { urls, _ in
-      m.add(urls)
-      return true
-    }
-    .onChange(of: m.files.map(\.id)) { m.render() }.onChange(of: m.prefs) { m.render() }.onChange(
-      of: m.range
-    ) { m.render() }.onChange(of: m.parity) { m.render() }
-    .alert(
-      m.error, isPresented: Binding(get: { !m.error.isEmpty }, set: { if !$0 { m.error = "" } })
-    ) { Button("OK") { m.error = "" } }
-    .alert(
-      t("Print via HPLIP"),
-      isPresented: Binding(get: { m.built != nil }, set: { if !$0 { m.built = nil } }),
-      presenting: m.built
-    ) { b in
-      Button(t("Print")) { m.send(b) }
-      Button(t("Cancel"), role: .cancel) {}
-    } message: { b in
-      Text(t("Sheets") + ": \(b.sheets). " + t("HPLIP confirm"))
-    }
-    .alert(t("Second sheet"), isPresented: $m.secondSheet) {
-      Button(t("Cancel test job"), role: .destructive) { if let id = m.trial { m.control(id, 4) } }
-      Button(t("Leave"), role: .cancel) {}
-    } message: {
-      Text(t("Second sheet note"))
-    }
-    .alert(t("Print again?"), isPresented: $m.duplicate) {
-      Button(t("Print")) { m.printNow(true) }
-      Button(t("Cancel"), role: .cancel) {}
     }
   }
 }
@@ -228,6 +254,8 @@ struct PrintView: View {
   @ObservedObject var m: Center
   @LocalState var name = ""
   @LocalState var editing: UUID?
+  /// Two-sided preview: single pages instead of sheets.
+  @LocalState var flat = false
   var body: some View {
     HSplitView {
       VStack(spacing: 10) {
@@ -289,6 +317,15 @@ struct PrintView: View {
           }
           if let pdf = m.output ?? m.lastPreview {
             if !m.problem.isEmpty { Text(m.problem).foregroundStyle(.orange) }
+            if m.prefs.sides != .one {
+              Picker(t("Preview"), selection: $flat) {
+                Text(t("As sheets")).tag(false)
+                Text(t("As pages")).tag(true)
+              }.pickerStyle(.segmented).labelsHidden().frame(maxWidth: 320).padding(.top, 8)
+            }
+            if m.prefs.sides != .one && !flat {
+              SheetsPreview(m: m, doc: pdf)
+            } else {
             SheetProof(doc: pdf, index: m.page, prefs: m.prefs)
               .overlay(alignment: .topTrailing) {
                 if m.output == nil { ProgressView().controlSize(.small).padding() }
@@ -306,6 +343,7 @@ struct PrintView: View {
                 Image(systemName: "chevron.right")
               }.disabled(m.page >= pdf.pageCount - 1)
             }.deskGlass().padding(.bottom, 6)
+            }
           } else {
             Spacer()
             if m.problem.isEmpty { ProgressView() }
@@ -317,9 +355,10 @@ struct PrintView: View {
           Image(systemName: "doc.on.doc").font(.system(size: 44, weight: .light)).foregroundStyle(
             .secondary)
           HStack {
-            Button(t("Letter")) { m.section = 6 }
-            Button(t("Envelopes")) { m.section = 7 }
-          }
+            Button { m.section = 9 } label: { Label(t("Letters"), systemImage: "doc.text") }
+            Button { m.section = 7 } label: { Label(t("Envelopes"), systemImage: "envelope") }
+            Button { m.answers = true } label: { Label(t("What to choose"), systemImage: "questionmark.circle") }
+          }.controlSize(.large)
           Text(t("Drop documents")).font(.title2.weight(.medium))
           Text("JPEG  ·  HEIC  ·  PNG  ·  TIFF  ·  WebP  ·  AVIF  ·  RAW  ·  PSD  ·  PDF").help(
             Formats.extensions
@@ -334,27 +373,9 @@ struct PrintView: View {
           if let file = m.files.first(where: { $0.id == editing }) {
             PhotoEditor(m: m, file: file) { editing = nil }.id(file.id)
           }
-          Section(t("Driver")) {
-            Picker(
-              t("Driver"),
-              selection: Binding(
-                get: { m.prefs.native ? 1 : 0 },
-                set: { m.prefs.engine = $0 == 1 ? 1 : nil })
-            ) {
-              Text("Gutenprint").tag(0)
-              Text(t("HPLIP short")).tag(1).disabled(!Hplip.available)
-            }.labelsHidden()
-            if m.prefs.native {
-              Text(t("HPLIP uses")).font(.caption).foregroundStyle(.secondary)
-              if let issue = m.nativeIssue { Text(issue).font(.caption).foregroundStyle(.orange) }
-            }
-          }
-          Section(t("Profile")) {
-            if let models = driver.values["ColorModel"], models.contains("RGB"),
-              models.contains("Gray")
-            {
+          Section {
+            if let models = driver.values["ColorModel"], models.contains("RGB"), models.contains("Gray") {
               Picker(
-                t("Print colour"),
                 selection: Binding(
                   get: { m.prefs.get("ColorModel") },
                   set: { value in
@@ -365,15 +386,24 @@ struct PrintView: View {
                 Text(t("Full colour")).tag("RGB")
                 Text(t("Monochrome")).tag("Gray")
                 if !["Gray", "RGB"].contains(m.prefs.get("ColorModel")) {
-                  Text(m.prefs.get("ColorModel")).tag(m.prefs.get("ColorModel"))
+                  Text(optionName("ColorModel", m.prefs.get("ColorModel"))).tag(m.prefs.get("ColorModel"))
                 }
-              }.pickerStyle(.segmented).labelsHidden()
+              } label: {
+                Asked(t("Color Model"), "colour")
+              }.pickerStyle(.segmented)
             }
-            Picker(t("Profile"), selection: $m.profile) {
+            Picker(selection: $m.profile) {
               ForEach(presets.indices, id: \.self) { i in Text(t(presets[i])).tag(i) }
+            } label: {
+              Asked(t("Profile"), "profile")
+            }.onChange(of: m.profile) {
+              guard m.profile != 8 else { return }
+              // A profile must not silently switch two-sided printing off.
+              let (sides, edge, engine) = (m.prefs.sides, m.prefs.get("Duplex"), m.prefs.engine)
+              m.prefs.preset(m.profile)
+              m.prefs.engine = engine
+              if sides == .auto { m.prefs.options["Duplex"] = edge }
             }
-            .onChange(of: m.profile) { if m.profile != 8 { m.prefs.preset(m.profile) } }
-            if m.profile == 7 { Text(t("Try profile")).font(.caption) }
             DisclosureGroup(t("My profiles")) {
               HStack {
                 TextField(t("Name"), text: $name)
@@ -396,31 +426,33 @@ struct PrintView: View {
                 }
               }
             }
-          }
-          if let file = m.files.first(where: { $0.id == editing }) { PhotoPrint(m: m, file: file) }
-          Estimate(m: m)
-          Section(t("Pages")) {
-            TextField(t("Range"), text: $m.range, prompt: Text("1-3, 5"))
-            Picker(t("Pages"), selection: $m.parity) {
+            if m.profile == 7 { Text(t("Try profile")).font(.caption) }
+            Stepper(t("Copies") + "   \(m.copies)", value: $m.copies, in: 1...99)
+            TextField(text: $m.range, prompt: Text("1-3, 5")) { Asked(t("Pages"), "pages") }
+            Picker(t("Which pages"), selection: $m.parity) {
               Text(t("All")).tag(0)
               Text(t("Odd")).tag(1)
               Text(t("Even")).tag(2)
             }.pickerStyle(.segmented)
-            Stepper(t("Copies") + "   \(m.copies)", value: $m.copies, in: 1...99)
             Toggle(t("Reverse"), isOn: $m.prefs.reverse)
-            Picker(t("Feed"), selection: $m.prefs.feed) {
-              ForEach(0..<4, id: \.self) { i in
-                Text(t(["Batch", "One by one", "Manual feed", "Manual duplex"][i])).tag(i)
-              }
+          } header: {
+            HStack {
+              Text(t("Print"))
+              Spacer()
+              Button { m.answers = true } label: { Label(t("What to choose"), systemImage: "questionmark.circle") }
+                .controlSize(.small)
             }
-            if m.prefs.feed == 0 { option("Duplex") } else { Text(t("Wait info")).font(.caption) }
           }
+          SidesPicker(m: m)
+          paperControls
           layoutControls
+          if let file = m.files.first(where: { $0.id == editing }) { PhotoPrint(m: m, file: file) }
+          Estimate(m: m)
           settings
         }.formStyle(.grouped)
         Divider()
         Button {
-          m.printNow()
+          m.requestPrint()
         } label: {
           Label(m.canPrint || m.output == nil ? t("Print") : m.phase, systemImage: "printer.fill")
             .frame(maxWidth: .infinity)
@@ -430,25 +462,49 @@ struct PrintView: View {
       }.frame(minWidth: 345, idealWidth: 380, maxWidth: 475)
     }
   }
+  var paperControls: some View {
+    Section(t("Paper")) {
+      Picker(
+        selection: Binding(
+          get: { m.prefs.get("PageSize") },
+          set: {
+            m.profile = 8
+            m.prefs.options["PageSize"] = $0
+          })
+      ) {
+        let sizes = driver.values["PageSize"] ?? []
+        ForEach(everyday.filter(sizes.contains), id: \.self) { Text(optionName("PageSize", $0)).tag($0) }
+        Divider()
+        ForEach(sizes.filter { !everyday.contains($0) }, id: \.self) { Text(optionName("PageSize", $0)).tag($0) }
+      } label: {
+        Asked(t("Paper size"), "size")
+      }
+      option("MediaType", "media")
+      Stepper(value: $m.prefs.weight, in: 50...350, step: 5) {
+        Asked(t("Weight") + "   \(m.prefs.weight) g/m²", "weight")
+      }
+      option("StpQuality", "quality")
+    }
+  }
   var layoutControls: some View {
-    Section(t("Layout")) {
-      option("PageSize")
-      option("MediaType")
-      Stepper("\(m.prefs.weight) g/m²", value: $m.prefs.weight, in: 50...350, step: 5)
-      Text(t("Weight note")).font(.caption).foregroundStyle(.secondary)
+    Section {
       Toggle(t("Landscape"), isOn: $m.prefs.landscape)
       Toggle(t("Auto rotate"), isOn: $m.prefs.auto)
       Toggle(t("Fit"), isOn: $m.prefs.fit)
-      Picker(t("Per sheet"), selection: $m.prefs.nup) {
+      Picker(selection: $m.prefs.nup) {
         ForEach([1, 2, 4, 6, 9], id: \.self) { Text("\($0)").tag($0) }
+      } label: {
+        Asked(t("Per sheet"), "nup")
       }
-      Picker(t("Photo box"), selection: $m.prefs.photo) {
+      Picker(selection: $m.prefs.photo) {
         Text(t("Off")).tag(0)
         Text("9 × 13 cm").tag(1)
         Text("10 × 15 cm").tag(2)
         Text("13 × 18 cm").tag(3)
         Text("15 × 20 cm").tag(4)
         Text(t("Custom size")).tag(5)
+      } label: {
+        Asked(t("Photo box"), "photo")
       }
       if m.prefs.photo == 5 {
         HStack {
@@ -460,8 +516,15 @@ struct PrintView: View {
         Text("\(Int(dpi)) dpi" + (dpi < 150 ? " · " + t("Low resolution") : "")).font(.caption)
           .foregroundStyle(dpi < 150 ? Color.orange : Color.secondary)
       }
-      Stepper(t("Margins") + "   \(Int(m.prefs.margin)) mm", value: $m.prefs.margin, in: 0...60)
-      Slider(value: $m.prefs.scale, in: 10...200, step: 1) { Text("\(Int(m.prefs.scale))%") }
+      Stepper(value: $m.prefs.margin, in: 0...60) {
+        Asked(t("Margins") + "   \(Int(m.prefs.margin)) mm", "margins")
+      }
+      Slider(value: $m.prefs.scale, in: 10...200, step: 1) { Text(t("Scale") + "   \(Int(m.prefs.scale))%") }
+    } header: {
+      HStack {
+        Text(t("Layout"))
+        HelpMark("place")
+      }
     }
   }
   func centimetres(_ key: WritableKeyPath<Settings, Double?>, _ standard: Double) -> Binding<Double> {
@@ -469,39 +532,56 @@ struct PrintView: View {
       get: { (m.prefs[keyPath: key] ?? standard) / 10 },
       set: { m.prefs[keyPath: key] = min(600, max(10, $0 * 10)) })
   }
-  var settings: some View {
-    Section("Gutenprint") {
-      ForEach(
-        [
-          "StpQuality", "Resolution", "ColorModel", "StpImageType", "StpDensity",
-          "StpColorCorrection", "StpBrightness", "StpContrast", "StpSaturation",
-        ], id: \.self
-      ) { option($0) }
-      DisclosureGroup(t("Advanced")) {
-        ForEach(
-          driver.keys.filter {
-            ![
-              "PageSize", "Duplex", "MediaType", "Resolution", "StpQuality", "ColorModel",
-              "StpImageType", "StpDensity", "StpColorCorrection", "StpBrightness", "StpContrast",
-              "StpSaturation",
-            ].contains($0)
-          }, id: \.self
-        ) { option($0) }
-        Button(t("RGB ICC for images")) {
-          let p = NSOpenPanel()
-          if p.runModal() == .OK, let url = p.url { m.prefs.icc = url.path }
+  static let common = [
+    ("StpImageType", "content"), ("StpDensity", "tone"), ("StpBrightness", "tone"), ("StpContrast", "tone"),
+    ("StpSaturation", "tone"), ("StpColorCorrection", "correction"), ("Resolution", "resolution"), ("ColorModel", "colour"),
+  ]
+  @ViewBuilder var settings: some View {
+    Section {
+      Picker(
+        selection: Binding(
+          get: { m.prefs.native ? 1 : 0 },
+          set: {
+            m.prefs.engine = $0 == 1 ? 1 : nil
+            // Gutenprint cannot drive the duplexer of this printer.
+            if $0 == 0 && m.prefs.sides == .auto { m.prefs.options["Duplex"] = "None" }
+          })
+      ) {
+        Text("Gutenprint").tag(0)
+        Text(t("HPLIP short")).tag(1).disabled(!Hplip.available)
+      } label: {
+        Asked(t("Driver"), "driver")
+      }
+      if m.prefs.native {
+        Text(t("HPLIP uses")).font(.caption).foregroundStyle(.secondary)
+        if let issue = m.nativeIssue { Text(issue).font(.caption).foregroundStyle(.orange) }
+      } else {
+        DisclosureGroup(t("Fine tuning")) {
+          ForEach(Self.common, id: \.0) { option($0.0, $0.1) }
         }
-        if !m.prefs.icc.isEmpty {
-          Button("×  " + URL(fileURLWithPath: m.prefs.icc).lastPathComponent) { m.prefs.icc = "" }
+        DisclosureGroup(t("Advanced")) {
+          ForEach(
+            driver.keys.filter { k in
+              !["PageSize", "Duplex", "MediaType", "StpQuality"].contains(k) && !Self.common.contains { $0.0 == k }
+            }, id: \.self
+          ) { option($0) }
+          Button(t("RGB ICC for images")) {
+            let p = NSOpenPanel()
+            if p.runModal() == .OK, let url = p.url { m.prefs.icc = url.path }
+          }
+          if !m.prefs.icc.isEmpty {
+            Button("×  " + URL(fileURLWithPath: m.prefs.icc).lastPathComponent) { m.prefs.icc = "" }
+          }
         }
       }
       Text(t("Limits")).font(.caption).foregroundStyle(.secondary)
+    } header: {
+      Text(t("Driver"))
     }
   }
-  @ViewBuilder func option(_ k: String) -> some View {
+  @ViewBuilder func option(_ k: String, _ topic: String? = nil) -> some View {
     if let choices = driver.values[k] {
       Picker(
-        t(driver.names[k] ?? k),
         selection: Binding(
           get: { m.prefs.get(k) },
           set: { v in
@@ -510,7 +590,11 @@ struct PrintView: View {
             if k == "Resolution" && v != "301x300dpi" { m.prefs.options["StpQuality"] = "None" }
             if k == "StpQuality" { m.prefs.options["Resolution"] = "301x300dpi" }
           })
-      ) { ForEach(choices, id: \.self) { v in Text(driver.labels[k + v] ?? v).tag(v) } }
+      ) {
+        ForEach(choices, id: \.self) { v in Text(optionName(k, v)).tag(v) }
+      } label: {
+        if let topic { Asked(t(driver.names[k] ?? k), topic) } else { Text(t(driver.names[k] ?? k)) }
+      }
     }
   }
 }
@@ -575,7 +659,7 @@ struct SheetProof: View {
         }
       }
       HStack {
-        Text(prefs.get("PageSize") + " · " + prefs.get("MediaType")).font(.caption)
+        Text(optionName("PageSize", prefs.get("PageSize")) + " · " + optionName("MediaType", prefs.get("MediaType"))).font(.caption)
         Spacer()
         Button {
           zoom = 1

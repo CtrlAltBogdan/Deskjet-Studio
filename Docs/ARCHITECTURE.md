@@ -36,8 +36,14 @@ PDF, фото, письмо, конверт
 | `Raster.swift` | Декодер PCL3 от Gutenprint, расчёт покрытия |
 | `Bridge.m` | libusb и libcups: Device ID, состояние порта, сервисные пакеты |
 | `Device.swift` | Состояние принтера и настройки печати |
-| `Board.swift`, `Paper.swift`, `Letters.swift` | Редактор писем |
-| `Envelope.swift`, `EnvelopeView.swift` | Конверты и подпись |
+| `Letters.swift`, `LetterView.swift`, `letters.txt` | Письма: вёрстка, экран, образцы. `letters.py` собирает `letters.json` |
+| `Board.swift`, `Paper.swift` | Свободный макет |
+| `Envelope.swift`, `EnvelopeView.swift` | Конверты: зоны почты, экран, подпись |
+| `Art.swift` | Рисунки и рамки, нарисованы кодом |
+| `Loading.swift`, `Desk.swift` | Анимация загрузки, адреса и сохранённые письма |
+| `Sides.swift` | Выбор сторон и просмотр листов |
+| `Help.swift`, `help.txt` | Подсказки «?» |
+| `Address.swift` | Адрес, адресная книга, хранение |
 | `Editor.swift`, `Photo.swift`, `Formats.swift` | Фото и форматы |
 | `Straighten.swift`, `Chart.swift` | Тестовые листы и анализ снимка |
 | `Native/` | Изменённый hpcups, `render.m`, PPD HP |
@@ -56,7 +62,8 @@ PDF, фото, письмо, конверт
 | Что | Где |
 |---|---|
 | Журнал, примерно до 2 МБ | `~/Library/Logs/DeskjetStudio.log` |
-| Черновик письма | `~/Library/Application Support/Deskjet Studio/Draft.json` |
+| Письма, адреса, конверт, рисунки | `Letter.json`, `Letters.json`, `Contacts.json`, `Envelope.json`, `Pictures/` в `~/Library/Application Support/Deskjet Studio/` |
+| Черновик макета | `~/Library/Application Support/Deskjet Studio/Draft.json` |
 | Сеанс печати, если включён | `Session.json` в той же папке |
 | Настройки и история | Настройки программы в macOS |
 

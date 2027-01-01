@@ -49,3 +49,8 @@ added to CommonDefinitions.h. hp-deskjet_980c.ppd is HPLIP's unmodified file.
 (c) Copyright HP Development Company, L.P. License: HPLIP-COPYING.txt.
 The files keep their original notices. Native/render.m is part of Deskjet Studio.
 hpcups links only the macOS system libraries.
+
+Letter samples (letters.txt), help texts (help.txt) and all pictures in Art.swift
+were written for Deskjet Studio and share its license. Layout rules follow
+DIN 5008, Deutsche Post "Automationsfähige Briefsendungen" and GOST R 51506-99;
+none of these documents is included. The samples are not legal advice.

@@ -17,8 +17,7 @@ final class Draft: ObservableObject {
   let writes = DispatchQueue(label: "local.deskjet.draft")
   var saveTask: DispatchWorkItem?
   static var path: URL {
-    FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(
-      "Library/Application Support/Deskjet Studio/Draft.json")
+    Store.folder.appendingPathComponent("Draft.json")
   }
   init() {
     if FileManager.default.fileExists(atPath: Self.path.path) {

@@ -6,10 +6,10 @@ stage=$(mktemp -d)
 trap 'rm -rf "$stage" "$stage-work"' EXIT
 sourceDir="$stage-work"
 mkdir -p "$sourceDir/Tests" "$sourceDir/Upstream" "$sourceDir/Native" "$sourceDir/Docs"
-cp *.swift Bridge.[hm] *.sh Info.plist Studio.icns resources.py labels capabilities.json COPYING Clean.pdf NOTICE.txt "$sourceDir/"
+cp *.swift Bridge.[hm] *.sh Info.plist Studio.icns resources.py labels letters.py letters.txt letters.json help.txt capabilities.json COPYING Clean.pdf NOTICE.txt "$sourceDir/"
 cp -R Native/hpcups Native/render.m Native/build.sh Native/hp-deskjet_980c.ppd "$sourceDir/Native/"
 cp Docs/*.md "$sourceDir/Docs/"
-cp Tests/*.swift Tests/*.py Tests/*.sh Tests/results Tests/results-010.txt Tests/results-011.txt Tests/inventory.tsv "$sourceDir/Tests/"
+cp Tests/*.swift Tests/*.py Tests/*.sh Tests/results Tests/results-010.txt Tests/results-011.txt Tests/results-012.txt Tests/inventory.tsv "$sourceDir/Tests/"
 cp Upstream/usb.tar.bz2 "$sourceDir/Upstream/"
 cp README.md "$sourceDir/"
 (cd "$sourceDir" && /usr/bin/zip -qr "$stage/Source.zip" .)

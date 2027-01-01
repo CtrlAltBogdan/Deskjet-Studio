@@ -31,6 +31,13 @@ let io = DispatchQueue(label: "local.deskjet.usb-cups", qos: .utility)
 class Center: ObservableObject {
   let scans = Comparison()
   let draft = Draft()
+  let desk = Desk()
+  /// Loading guide: visible, and whether its button prints.
+  @Published var guide = false
+  /// All answers of the "?" marks in one window.
+  @Published var answers = false
+  @Published var printing = false
+  @Published var staged: Envelope?
   var timer: Timer?
   @Published var section: Int? = 0
   @Published var info = Row()
@@ -395,7 +402,8 @@ class Center: ObservableObject {
       if let url = file.url, let bytes = try? Data(contentsOf: url, options: .mappedIfSafe) {
         hash.update(data: SHA256.hash(data: bytes).withUnsafeBytes { Data($0) })
       } else {
-        hash.update(data: Data(file.name.utf8))
+        // Letters and envelopes have no file: two different ones are not a repeat.
+        hash.update(data: Data((file.name + (file.pdf.string ?? "")).utf8))
       }
     }
     hash.update(data: Data((range + "|" + String(parity) + "|" + String(doc.pageCount)).utf8))
@@ -431,7 +439,8 @@ class Center: ObservableObject {
           for (i, d) in pages.enumerated() {
             let prompt =
               prefs.feed == 1
-              ? "" : t(prefs.feed == 3 && i % 2 == 1 ? "Reload back" : "Load one sheet")
+              ? ""
+              : t(prefs.feed == 3 && i % 2 == 1 ? "Reload back" : envelope != nil ? "Load one envelope" : "Load one sheet")
             passes.append(
               Pass(data: d, title: "\(title) · \(copy) / \(i+1)", options: opts, prompt: prompt))
           }

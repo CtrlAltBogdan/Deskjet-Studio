@@ -1,0 +1,1890 @@
+{
+ "groups": [
+  "jobcenter",
+  "contracts",
+  "office",
+  "home",
+  "work",
+  "family"
+ ],
+ "greetings": {
+  "de": [
+   "Sehr geehrte Damen und Herren,",
+   "Sehr geehrte Frau [Nachname],",
+   "Sehr geehrter Herr [Nachname],",
+   "Guten Tag [Vorname Nachname],",
+   "Liebe [Name],",
+   "Lieber [Name],",
+   "Hallo [Name],"
+  ],
+  "ru": [
+   "Здравствуйте!",
+   "Уважаемые дамы и господа!",
+   "Уважаемая [имя и отчество]!",
+   "Уважаемый [имя и отчество]!",
+   "Дорогая [имя]!",
+   "Дорогой [имя]!",
+   "Привет, [имя]!"
+  ],
+  "en": [
+   "Dear Sir or Madam,",
+   "Dear Ms [surname],",
+   "Dear Mr [surname],",
+   "Dear [name],",
+   "Hello [name],"
+  ],
+  "uk": [
+   "Доброго дня!",
+   "Шановні пані та панове!",
+   "Шановна пані [прізвище]!",
+   "Шановний пане [прізвище]!",
+   "Люба [ім’я]!",
+   "Любий [ім’я]!",
+   "Привіт, [ім’я]!"
+  ]
+ },
+ "closings": {
+  "de": [
+   "Mit freundlichen Grüßen",
+   "Freundliche Grüße",
+   "Beste Grüße",
+   "Herzliche Grüße",
+   "Liebe Grüße",
+   "In stillem Gedenken"
+  ],
+  "ru": [
+   "С уважением,",
+   "С наилучшими пожеланиями,",
+   "С теплом,",
+   "Обнимаю,",
+   "С глубоким сочувствием,"
+  ],
+  "en": [
+   "Yours faithfully,",
+   "Yours sincerely,",
+   "Kind regards,",
+   "With best wishes,",
+   "Love,",
+   "With deepest sympathy,"
+  ],
+  "uk": [
+   "З повагою,",
+   "З найкращими побажаннями,",
+   "З теплом,",
+   "Обіймаю,",
+   "З глибоким співчуттям,"
+  ]
+ },
+ "kinds": [
+  {
+   "id": "jc-apply",
+   "icon": "doc.badge.plus",
+   "group": "jobcenter",
+   "title": {
+    "de": "Leistungen beantragen (formlos)",
+    "ru": "Подать на пособие (свободная форма)",
+    "en": "Apply for benefits (informal)",
+    "uk": "Подати на допомогу (довільна форма)"
+   },
+   "text": {
+    "de": {
+     "s": "Antrag auf Leistungen nach dem SGB II",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit beantrage ich ab sofort Leistungen zur Sicherung des Lebensunterhalts (Grundsicherungsgeld) nach dem SGB II für mich und die folgenden Personen in meinem Haushalt: [weitere Personen].\n\nIch bin am [Geburtsdatum] geboren. Meine Lage in Kürze: [kurze Begründung]\n\nBitte senden Sie mir die nötigen Formulare zu und bestätigen Sie mir den Eingang dieses Antrags mit Datum.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Заявление на пособие по SGB II",
+     "g": "Здравствуйте!",
+     "b": "Прошу с сегодняшнего дня назначить пособие на жизнь (Grundsicherungsgeld) по SGB II мне и следующим членам моей семьи: [другие лица].\n\nМоя дата рождения: [дата рождения]. Коротко о моей ситуации: [краткое обоснование]\n\nПрошу прислать нужные анкеты и подтвердить получение этого заявления с указанием даты.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Application for benefits under SGB II",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby apply with immediate effect for benefits to secure my livelihood (Grundsicherungsgeld) under SGB II for myself and the following people in my household: [other people].\n\nI was born on [date of birth]. My situation in brief: [short explanation]\n\nPlease send me the necessary forms and confirm receipt of this application with the date.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Заява на допомогу за SGB II",
+     "g": "Доброго дня!",
+     "b": "Прошу від сьогодні призначити допомогу на прожиття (Grundsicherungsgeld) за SGB II мені та таким членам моєї родини: [інші особи].\n\nМоя дата народження: [дата народження]. Коротко про мою ситуацію: [коротке обґрунтування]\n\nПрошу надіслати потрібні анкети й підтвердити отримання цієї заяви із зазначенням дати.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Der Antrag wirkt auf den Ersten des Monats zurück (§ 37 SGB II). Formulare schickt das Jobcenter danach zu.",
+    "ru": "Заявление действует с первого числа месяца подачи (§ 37 SGB II). Анкеты Jobcenter пришлёт потом.",
+    "en": "The application counts from the first day of the month (§ 37 SGB II). The Jobcenter sends its forms afterwards.",
+    "uk": "Заява діє з першого числа місяця подання (§ 37 SGB II). Анкети Jobcenter надішле потім."
+   }
+  },
+  {
+   "id": "jc-documents",
+   "icon": "paperclip",
+   "group": "jobcenter",
+   "title": {
+    "de": "Unterlagen einreichen",
+    "ru": "Отправить документы",
+    "en": "Submit documents",
+    "uk": "Надіслати документи"
+   },
+   "text": {
+    "de": {
+     "s": "Unterlagen zur BG-Nummer [BG-Nummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "mit Schreiben vom [Datum des Schreibens] haben Sie Unterlagen von mir angefordert. Ich reiche hiermit in Kopie ein:\n\n[Liste der Unterlagen]\n\nBitte bestätigen Sie mir den Eingang. Falls etwas fehlt, teilen Sie mir das bitte schriftlich mit.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Документы к номеру BG [номер BG]",
+     "g": "Здравствуйте!",
+     "b": "Письмом от [дата письма] вы запросили у меня документы. Прилагаю копии:\n\n[список документов]\n\nПрошу подтвердить получение. Если чего-то не хватает, сообщите мне, пожалуйста, письменно.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Documents for BG number [BG number]",
+     "g": "Dear Sir or Madam,",
+     "b": "In your letter of [date of letter] you asked me for documents. I enclose copies of the following:\n\n[list of documents]\n\nPlease confirm receipt. If anything is missing, please tell me in writing.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Документи до номера BG [номер BG]",
+     "g": "Доброго дня!",
+     "b": "Листом від [дата листа] ви запитали в мене документи. Додаю копії:\n\n[перелік документів]\n\nПрошу підтвердити отримання. Якщо чогось бракує, повідомте мене, будь ласка, письмово.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "jc-change",
+   "icon": "arrow.triangle.2.circlepath",
+   "group": "jobcenter",
+   "title": {
+    "de": "Änderung mitteilen (Arbeit, Einkommen, Haushalt)",
+    "ru": "Сообщить об изменениях (работа, доход, семья)",
+    "en": "Report a change (job, income, household)",
+    "uk": "Повідомити про зміни (робота, дохід, родина)"
+   },
+   "text": {
+    "de": {
+     "s": "Veränderungsmitteilung zur BG-Nummer [BG-Nummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit teile ich Ihnen folgende Änderung mit: [Änderung].\n\nDie Änderung gilt ab dem [Datum der Änderung].\n\nNachweise liegen in Kopie bei. Bitte berücksichtigen Sie die Änderung und senden Sie mir einen neuen Bescheid.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Сообщение об изменениях, номер BG [номер BG]",
+     "g": "Здравствуйте!",
+     "b": "Сообщаю вам о следующем изменении: [изменение].\n\nИзменение действует с [дата изменения].\n\nКопии подтверждений приложены. Прошу учесть изменение и прислать новое решение.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Notice of change for BG number [BG number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I would like to report the following change: [change].\n\nThe change applies from [date of change].\n\nCopies of the evidence are enclosed. Please take the change into account and send me a new decision.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Повідомлення про зміни, номер BG [номер BG]",
+     "g": "Доброго дня!",
+     "b": "Повідомляю вас про таку зміну: [зміна].\n\nЗміна діє з [дата зміни].\n\nКопії підтверджень додано. Прошу врахувати зміну й надіслати нове рішення.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Änderungen sind unverzüglich mitzuteilen (§ 60 SGB I).",
+    "ru": "Об изменениях нужно сообщать без промедления (§ 60 SGB I).",
+    "en": "Changes must be reported without delay (§ 60 SGB I).",
+    "uk": "Про зміни треба повідомляти негайно (§ 60 SGB I)."
+   }
+  },
+  {
+   "id": "jc-appointment",
+   "icon": "calendar.badge.exclamationmark",
+   "group": "jobcenter",
+   "title": {
+    "de": "Termin absagen oder verschieben",
+    "ru": "Отменить или перенести встречу",
+    "en": "Cancel or move an appointment",
+    "uk": "Скасувати або перенести зустріч"
+   },
+   "text": {
+    "de": {
+     "s": "Meldetermin am [Datum des Termins], Kundennummer [Kundennummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "zu dem Termin am [Datum des Termins] um [Uhrzeit] kann ich leider nicht kommen. Grund: [Grund].\n\nEinen Nachweis füge ich bei. Bitte nennen Sie mir einen neuen Termin. Ich bin erreichbar unter [Telefon].",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Встреча [дата встречи], номер клиента [номер клиента]",
+     "g": "Здравствуйте!",
+     "b": "К сожалению, я не смогу прийти на встречу [дата встречи] в [время]. Причина: [причина].\n\nПодтверждение прилагаю. Прошу назначить новую встречу. Мой телефон: [телефон].",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Appointment on [date of appointment], customer number [customer number]",
+     "g": "Dear Sir or Madam,",
+     "b": "Unfortunately I cannot attend the appointment on [date of appointment] at [time]. Reason: [reason].\n\nI enclose evidence. Please offer me a new appointment. You can reach me on [phone].",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Зустріч [дата зустрічі], номер клієнта [номер клієнта]",
+     "g": "Доброго дня!",
+     "b": "На жаль, я не зможу прийти на зустріч [дата зустрічі] о [час]. Причина: [причина].\n\nПідтвердження додаю. Прошу призначити нову зустріч. Мій телефон: [телефон].",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Vor dem Termin absagen und den Grund nachweisen, sonst droht eine Kürzung.",
+    "ru": "Сообщите до встречи и приложите подтверждение причины, иначе пособие могут урезать.",
+    "en": "Cancel before the appointment and prove the reason, otherwise the benefit may be cut.",
+    "uk": "Повідомте до зустрічі й додайте підтвердження причини, інакше допомогу можуть зменшити."
+   }
+  },
+  {
+   "id": "jc-sick",
+   "icon": "cross.case",
+   "group": "jobcenter",
+   "title": {
+    "de": "Krankmeldung schicken",
+    "ru": "Сообщить о болезни",
+    "en": "Report sickness",
+    "uk": "Повідомити про хворобу"
+   },
+   "text": {
+    "de": {
+     "s": "Arbeitsunfähigkeit, Kundennummer [Kundennummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit teile ich Ihnen mit, dass ich vom [erster Tag] bis voraussichtlich [letzter Tag] arbeitsunfähig erkrankt bin.\n\nDie ärztliche Bescheinigung liegt bei. Sobald ich wieder gesund bin, melde ich mich bei Ihnen.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Нетрудоспособность, номер клиента [номер клиента]",
+     "g": "Здравствуйте!",
+     "b": "Сообщаю, что я болею и нетрудоспособен(-на) с [первый день] предположительно по [последний день].\n\nСправка от врача приложена. Как только выздоровлю, свяжусь с вами.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Unfit for work, customer number [customer number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I would like to inform you that I am ill and unfit for work from [first day] until probably [last day].\n\nThe medical certificate is enclosed. I will contact you as soon as I am well again.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Непрацездатність, номер клієнта [номер клієнта]",
+     "g": "Доброго дня!",
+     "b": "Повідомляю, що я хворію і є непрацездатним(-ою) з [перший день] орієнтовно до [останній день].\n\nДовідку від лікаря додано. Щойно одужаю, зв’яжуся з вами.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "jc-absence",
+   "icon": "airplane",
+   "group": "jobcenter",
+   "title": {
+    "de": "Ortsabwesenheit (Urlaub) beantragen",
+    "ru": "Попросить разрешение на отъезд",
+    "en": "Ask for permission to travel",
+    "uk": "Попросити дозвіл на від’їзд"
+   },
+   "text": {
+    "de": {
+     "s": "Zustimmung zur Ortsabwesenheit, Kundennummer [Kundennummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "ich bitte um Ihre Zustimmung zur Ortsabwesenheit nach § 7b SGB II vom [erster Tag] bis [letzter Tag].\n\nReiseziel und Grund: [Reiseziel und Grund]\n\nIn dieser Zeit bin ich unter [Telefon] erreichbar. Bitte antworten Sie mir schriftlich vor Beginn der Reise.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Согласие на отъезд, номер клиента [номер клиента]",
+     "g": "Здравствуйте!",
+     "b": "Прошу согласовать мой отъезд по § 7b SGB II с [первый день] по [последний день].\n\nКуда и зачем: [куда и зачем]\n\nВ это время я на связи по телефону [телефон]. Прошу ответить письменно до начала поездки.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Approval of absence, customer number [customer number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I ask for your approval of my absence under § 7b SGB II from [first day] to [last day].\n\nDestination and reason: [destination and reason]\n\nDuring this time you can reach me on [phone]. Please reply in writing before the trip starts.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Згода на від’їзд, номер клієнта [номер клієнта]",
+     "g": "Доброго дня!",
+     "b": "Прошу погодити мій від’їзд за § 7b SGB II з [перший день] до [останній день].\n\nКуди й навіщо: [куди й навіщо]\n\nУ цей час я на зв’язку за телефоном [телефон]. Прошу відповісти письмово до початку поїздки.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Erst fahren, wenn die Zustimmung da ist. In der Regel höchstens drei Wochen im Jahr (§ 7b SGB II).",
+    "ru": "Уезжайте только после получения согласия. Обычно не больше трёх недель в год (§ 7b SGB II).",
+    "en": "Leave only after you have received approval. Usually three weeks a year at most (§ 7b SGB II).",
+    "uk": "Їдьте лише після отримання згоди. Зазвичай не більше трьох тижнів на рік (§ 7b SGB II)."
+   }
+  },
+  {
+   "id": "jc-move",
+   "icon": "shippingbox",
+   "group": "jobcenter",
+   "title": {
+    "de": "Umzug: Zusicherung der Mietkosten",
+    "ru": "Переезд: согласие на оплату аренды",
+    "en": "Moving: assurance of rent costs",
+    "uk": "Переїзд: згода на оплату оренди"
+   },
+   "text": {
+    "de": {
+     "s": "Zusicherung nach § 22 Abs. 4 SGB II, BG-Nummer [BG-Nummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "ich möchte in die Wohnung [Adresse der neuen Wohnung] umziehen und bitte um die Zusicherung, dass die Kosten übernommen werden.\n\nGröße und Personen: [Größe und Personenzahl]\n\nGrundmiete, Nebenkosten, Heizkosten: [Mietkosten]\n\nGrund für den Umzug: [Grund]\n\nDas Mietangebot liegt bei. Der Vermieter wartet bis zum [Frist], deshalb bitte ich um eine schnelle Entscheidung. Bitte entscheiden Sie auch über Umzugskosten und Kaution.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Согласие по § 22 Abs. 4 SGB II, номер BG [номер BG]",
+     "g": "Здравствуйте!",
+     "b": "Я хочу переехать в квартиру [адрес новой квартиры] и прошу подтвердить, что расходы на неё будут учтены.\n\nПлощадь и число жильцов: [площадь и число жильцов]\n\nАренда, коммунальные платежи, отопление: [стоимость]\n\nПричина переезда: [причина]\n\nПредложение об аренде приложено. Арендодатель ждёт до [срок], поэтому прошу решить вопрос быстро. Прошу решить также вопрос о расходах на переезд и залоге.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Assurance under § 22 (4) SGB II, BG number [BG number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I would like to move to the flat at [address of the new flat] and ask for your assurance that the costs will be covered.\n\nSize and number of people: [size and people]\n\nBasic rent, service charges, heating: [rent costs]\n\nReason for moving: [reason]\n\nThe rental offer is enclosed. The landlord will wait until [deadline], so I ask for a quick decision. Please also decide on moving costs and the deposit.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Згода за § 22 Abs. 4 SGB II, номер BG [номер BG]",
+     "g": "Доброго дня!",
+     "b": "Я хочу переїхати до квартири [адреса нової квартири] і прошу підтвердити, що витрати на неї буде враховано.\n\nПлоща та кількість мешканців: [площа та кількість мешканців]\n\nОренда, комунальні платежі, опалення: [вартість]\n\nПричина переїзду: [причина]\n\nПропозицію оренди додано. Орендодавець чекає до [строк], тому прошу вирішити питання швидко. Прошу вирішити також питання про витрати на переїзд і заставу.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Den Mietvertrag erst nach der Zusicherung unterschreiben (§ 22 Abs. 4 SGB II).",
+    "ru": "Подписывайте договор аренды только после согласия (§ 22 Abs. 4 SGB II).",
+    "en": "Sign the tenancy agreement only after you have the assurance (§ 22 (4) SGB II).",
+    "uk": "Підписуйте договір оренди лише після згоди (§ 22 Abs. 4 SGB II)."
+   }
+  },
+  {
+   "id": "jc-equipment",
+   "icon": "sofa",
+   "group": "jobcenter",
+   "title": {
+    "de": "Erstausstattung beantragen",
+    "ru": "Попросить первую обстановку",
+    "en": "Apply for initial equipment",
+    "uk": "Попросити перше облаштування"
+   },
+   "text": {
+    "de": {
+     "s": "Antrag auf Erstausstattung, BG-Nummer [BG-Nummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit beantrage ich eine Erstausstattung nach § 24 Abs. 3 SGB II.\n\nGrund: [Grund]\n\nIch benötige folgende Gegenstände:\n\n[Liste der Gegenstände]\n\nDiese Gegenstände habe ich bisher nicht. Bitte entscheiden Sie schriftlich.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Заявление на первую обстановку, номер BG [номер BG]",
+     "g": "Здравствуйте!",
+     "b": "Прошу предоставить первую обстановку (Erstausstattung) по § 24 Abs. 3 SGB II.\n\nПричина: [причина]\n\nМне нужны следующие вещи:\n\n[список вещей]\n\nСейчас этих вещей у меня нет. Прошу принять письменное решение.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Application for initial equipment, BG number [BG number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby apply for initial equipment under § 24 (3) SGB II.\n\nReason: [reason]\n\nI need the following items:\n\n[list of items]\n\nI do not have these items yet. Please decide in writing.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Заява на перше облаштування, номер BG [номер BG]",
+     "g": "Доброго дня!",
+     "b": "Прошу надати перше облаштування (Erstausstattung) за § 24 Abs. 3 SGB II.\n\nПричина: [причина]\n\nМені потрібні такі речі:\n\n[перелік речей]\n\nНаразі цих речей у мене немає. Прошу прийняти письмове рішення.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Vor dem Kauf beantragen. Erstausstattung wird gesondert beantragt (§ 24 Abs. 3, § 37 SGB II).",
+    "ru": "Подайте заявление до покупки. Первая обстановка запрашивается отдельно (§ 24 Abs. 3, § 37 SGB II).",
+    "en": "Apply before you buy. Initial equipment needs a separate application (§ 24 (3), § 37 SGB II).",
+    "uk": "Подайте заяву до купівлі. Перше облаштування запитують окремо (§ 24 Abs. 3, § 37 SGB II)."
+   }
+  },
+  {
+   "id": "jc-extra",
+   "icon": "plus.circle",
+   "group": "jobcenter",
+   "title": {
+    "de": "Mehrbedarf beantragen",
+    "ru": "Попросить надбавку (Mehrbedarf)",
+    "en": "Apply for additional needs",
+    "uk": "Попросити надбавку (Mehrbedarf)"
+   },
+   "text": {
+    "de": {
+     "s": "Antrag auf Mehrbedarf, BG-Nummer [BG-Nummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit beantrage ich einen Mehrbedarf nach § 21 SGB II ab dem [Beginn].\n\nGrund: [Grund, z. B. alleinerziehend, schwanger]\n\nNachweise liegen bei. Bitte erlassen Sie einen Änderungsbescheid.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Заявление на надбавку, номер BG [номер BG]",
+     "g": "Здравствуйте!",
+     "b": "Прошу назначить надбавку (Mehrbedarf) по § 21 SGB II с [начало].\n\nПричина: [причина, например беременность, питание]\n\nПодтверждения приложены. Прошу выдать изменённое решение.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Application for additional needs, BG number [BG number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby apply for an additional needs allowance (Mehrbedarf) under § 21 SGB II from [start].\n\nReason: [reason, e.g. single parent, pregnant]\n\nEvidence is enclosed. Please issue an amended decision.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Заява на надбавку, номер BG [номер BG]",
+     "g": "Доброго дня!",
+     "b": "Прошу призначити надбавку (Mehrbedarf) за § 21 SGB II з [початок].\n\nПричина: [причина, наприклад вагітність, харчування]\n\nПідтвердження додано. Прошу видати змінене рішення.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "jc-objection",
+   "icon": "hand.raised",
+   "group": "jobcenter",
+   "title": {
+    "de": "Widerspruch gegen einen Bescheid",
+    "ru": "Возражение на решение (Widerspruch)",
+    "en": "Object to a decision (Widerspruch)",
+    "uk": "Заперечення на рішення (Widerspruch)"
+   },
+   "text": {
+    "de": {
+     "s": "Widerspruch gegen den Bescheid vom [Datum des Bescheids], BG-Nummer [BG-Nummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "gegen Ihren Bescheid vom [Datum des Bescheids], mir zugegangen am [Eingangsdatum], lege ich Widerspruch ein.\n\nBegründung: [Begründung]\n\nBitte überprüfen Sie den Bescheid und zahlen Sie zu wenig geleistete Beträge nach. Eine weitere Begründung behalte ich mir vor.\n\nBitte bestätigen Sie mir den Eingang schriftlich.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Возражение на решение от [дата решения], номер BG [номер BG]",
+     "g": "Здравствуйте!",
+     "b": "Подаю возражение на ваше решение от [дата решения], полученное мной [дата получения].\n\nОбоснование: [обоснование]\n\nПрошу проверить решение и доплатить недополученные суммы. Оставляю за собой право дополнить обоснование.\n\nПрошу письменно подтвердить получение.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Objection to the decision of [date of decision], BG number [BG number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I object to your decision of [date of decision], which I received on [date received].\n\nReasons: [reasons]\n\nPlease review the decision and pay any amounts that are still due. I reserve the right to give further reasons.\n\nPlease confirm receipt in writing.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Заперечення на рішення від [дата рішення], номер BG [номер BG]",
+     "g": "Доброго дня!",
+     "b": "Подаю заперечення на ваше рішення від [дата рішення], отримане мною [дата отримання].\n\nОбґрунтування: [обґрунтування]\n\nПрошу перевірити рішення й доплатити недоотримані суми. Залишаю за собою право доповнити обґрунтування.\n\nПрошу письмово підтвердити отримання.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Frist: ein Monat ab Bekanntgabe (§ 84 SGG). Eigenhändig unterschreiben; eine einfache E-Mail reicht nicht. Nachweis über die Abgabe aufheben.",
+    "ru": "Срок: один месяц с момента получения (§ 84 SGG). Подпишите от руки, обычного письма по e-mail недостаточно. Сохраните подтверждение отправки.",
+    "en": "Deadline: one month from notification (§ 84 SGG). Sign by hand; a plain e-mail is not enough. Keep proof of delivery.",
+    "uk": "Строк: один місяць із моменту отримання (§ 84 SGG). Підпишіть від руки, звичайного листа e-mail недостатньо. Збережіть підтвердження надсилання."
+   }
+  },
+  {
+   "id": "jc-review",
+   "icon": "magnifyingglass",
+   "group": "jobcenter",
+   "title": {
+    "de": "Alten Bescheid überprüfen lassen",
+    "ru": "Попросить пересмотреть старое решение",
+    "en": "Have an old decision reviewed",
+    "uk": "Попросити переглянути старе рішення"
+   },
+   "text": {
+    "de": {
+     "s": "Überprüfungsantrag nach § 44 SGB X, BG-Nummer [BG-Nummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit beantrage ich, den Bescheid vom [Datum des Bescheids] nach § 44 SGB X zu überprüfen.\n\nDer Bescheid ist aus meiner Sicht falsch, weil [Begründung].\n\nBitte nehmen Sie ihn insoweit zurück, zahlen Sie die Differenz nach und teilen Sie mir das Ergebnis schriftlich mit.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Заявление о пересмотре по § 44 SGB X, номер BG [номер BG]",
+     "g": "Здравствуйте!",
+     "b": "Прошу пересмотреть решение от [дата решения] по § 44 SGB X.\n\nЯ считаю решение неверным, потому что [обоснование].\n\nПрошу отменить его в этой части, доплатить разницу и письменно сообщить результат.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Request for review under § 44 SGB X, BG number [BG number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby request a review of the decision of [date of decision] under § 44 SGB X.\n\nI believe the decision is wrong because [reasons].\n\nPlease withdraw it to that extent, pay the difference and tell me the result in writing.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Заява про перегляд за § 44 SGB X, номер BG [номер BG]",
+     "g": "Доброго дня!",
+     "b": "Прошу переглянути рішення від [дата рішення] за § 44 SGB X.\n\nЯ вважаю рішення неправильним, тому що [обґрунтування].\n\nПрошу скасувати його в цій частині, доплатити різницю та письмово повідомити результат.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Wenn die Widerspruchsfrist vorbei ist. Nachzahlungen gibt es im SGB II meist nur für etwa ein Jahr rückwirkend.",
+    "ru": "Если срок для возражения уже прошёл. По SGB II доплачивают обычно не больше чем примерно за один прошедший год.",
+    "en": "Use this when the objection deadline has passed. Under SGB II back payments usually reach back about one year only.",
+    "uk": "Якщо строк для заперечення вже минув. За SGB II доплачують зазвичай не більше ніж приблизно за один минулий рік."
+   }
+  },
+  {
+   "id": "jc-status",
+   "icon": "clock.arrow.circlepath",
+   "group": "jobcenter",
+   "title": {
+    "de": "Nach dem Stand fragen und Vorschuss beantragen",
+    "ru": "Узнать, как идёт дело, и попросить аванс",
+    "en": "Ask for progress and an advance",
+    "uk": "Дізнатися про стан справи й попросити аванс"
+   },
+   "text": {
+    "de": {
+     "s": "Sachstand und Vorschuss, BG-Nummer [BG-Nummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "am [Datum des Antrags] habe ich Leistungen beantragt. Bis heute habe ich keinen Bescheid erhalten. Bitte teilen Sie mir den Stand der Bearbeitung mit.\n\nDa ich meinen Lebensunterhalt zurzeit nicht decken kann, beantrage ich einen Vorschuss nach § 42 SGB I.\n\nMeine Lage: [kurze Beschreibung]\n\nBitte antworten Sie mir bis zum [Frist].",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Состояние дела и аванс, номер BG [номер BG]",
+     "g": "Здравствуйте!",
+     "b": "[дата заявления] я подал(а) заявление на пособие. До сегодняшнего дня решения нет. Прошу сообщить, на каком этапе рассмотрение.\n\nСейчас мне не хватает средств на жизнь, поэтому прошу выплатить аванс по § 42 SGB I.\n\nМоя ситуация: [краткое описание]\n\nПрошу ответить до [срок].",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Progress and advance payment, BG number [BG number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I applied for benefits on [date of application]. I have not yet received a decision. Please tell me how far the case has progressed.\n\nAs I cannot cover my living costs at present, I apply for an advance under § 42 SGB I.\n\nMy situation: [short description]\n\nPlease reply by [deadline].",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Стан справи та аванс, номер BG [номер BG]",
+     "g": "Доброго дня!",
+     "b": "[дата заяви] я подав(-ла) заяву на допомогу. Досі рішення немає. Прошу повідомити, на якому етапі розгляд.\n\nЗараз мені бракує коштів на прожиття, тому прошу виплатити аванс за § 42 SGB I.\n\nМоя ситуація: [короткий опис]\n\nПрошу відповісти до [строк].",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Auf Antrag muss ein Vorschuss gezahlt werden, spätestens nach einem Kalendermonat, wenn der Anspruch dem Grunde nach besteht (§ 42 SGB I).",
+    "ru": "Если право на пособие есть, а сумму ещё считают, по заявлению обязаны выплатить аванс не позже чем через календарный месяц (§ 42 SGB I).",
+    "en": "If you are entitled but the amount is still being worked out, an advance must be paid on request after one calendar month at the latest (§ 42 SGB I).",
+    "uk": "Якщо право на допомогу є, а суму ще рахують, за заявою мають виплатити аванс не пізніше ніж за календарний місяць (§ 42 SGB I)."
+   }
+  },
+  {
+   "id": "jc-efforts",
+   "icon": "list.bullet.clipboard",
+   "group": "jobcenter",
+   "title": {
+    "de": "Bewerbungen nachweisen",
+    "ru": "Подтвердить поиск работы",
+    "en": "Prove job applications",
+    "uk": "Підтвердити пошук роботи"
+   },
+   "text": {
+    "de": {
+     "s": "Nachweis meiner Eigenbemühungen, Kundennummer [Kundennummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit weise ich meine Bewerbungen im Zeitraum [Zeitraum] nach:\n\n[Datum, Firma, Stelle, Ergebnis]\n\nKopien der Bewerbungen und Antworten liegen bei. Bitte bestätigen Sie mir den Eingang.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Подтверждение поиска работы, номер клиента [номер клиента]",
+     "g": "Здравствуйте!",
+     "b": "Подтверждаю, что искал(а) работу в период [период]:\n\n[дата, фирма, должность, результат]\n\nКопии откликов и ответов приложены. Прошу подтвердить получение.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Evidence of my job search, customer number [customer number]",
+     "g": "Dear Sir or Madam,",
+     "b": "Here is the evidence of my applications in the period [period]:\n\n[date, company, position, result]\n\nCopies of the applications and replies are enclosed. Please confirm receipt.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Підтвердження пошуку роботи, номер клієнта [номер клієнта]",
+     "g": "Доброго дня!",
+     "b": "Підтверджую, що шукав(-ла) роботу в період [період]:\n\n[дата, фірма, посада, результат]\n\nКопії відгуків і відповідей додано. Прошу підтвердити отримання.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "cancel",
+   "icon": "xmark.circle",
+   "group": "contracts",
+   "title": {
+    "de": "Kündigung eines Vertrags",
+    "ru": "Расторжение договора",
+    "en": "Cancel a contract",
+    "uk": "Розірвання договору"
+   },
+   "text": {
+    "de": {
+     "s": "Kündigung meines Vertrags [Vertragsnummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit kündige ich meinen Vertrag [Vertragsart] mit der Nummer [Vertragsnummer] fristgerecht zum nächstmöglichen Zeitpunkt.\n\nBitte bestätigen Sie mir den Eingang dieser Kündigung und das Datum, zu dem der Vertrag endet, schriftlich.\n\nEine erteilte Einzugsermächtigung widerrufe ich zum Vertragsende. Von Anrufen zur Rückgewinnung bitte ich abzusehen.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Расторжение договора [номер договора]",
+     "g": "Здравствуйте!",
+     "b": "Настоящим расторгаю договор [вид договора] № [номер договора] с соблюдением срока, на ближайшую возможную дату.\n\nПрошу письменно подтвердить получение этого письма и дату окончания договора.\n\nРазрешение на списание средств отзываю с момента окончания договора. Прошу не звонить мне с предложениями его сохранить.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Cancellation of contract [contract number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby cancel my [type of contract] contract, number [contract number], with effect from the earliest possible date.\n\nPlease confirm in writing that you have received this letter and tell me the date on which the contract ends.\n\nAny direct debit authorisation ends with the contract. Please do not call me with offers to stay.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Розірвання договору [номер договору]",
+     "g": "Доброго дня!",
+     "b": "Цим листом розриваю договір [вид договору] № [номер договору] з дотриманням строку, на найближчу можливу дату.\n\nПрошу письмово підтвердити отримання цього листа та дату завершення договору.\n\nДозвіл на списання коштів відкликаю з моменту завершення договору. Прошу не телефонувати мені з пропозиціями його зберегти.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "withdraw",
+   "icon": "arrow.uturn.backward.circle",
+   "group": "contracts",
+   "title": {
+    "de": "Widerruf eines Online-Kaufs",
+    "ru": "Отказ от покупки в интернете",
+    "en": "Withdraw from an online purchase",
+    "uk": "Відмова від покупки в інтернеті"
+   },
+   "text": {
+    "de": {
+     "s": "Widerruf meiner Bestellung [Bestellnummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit widerrufe ich den Vertrag über den Kauf von [Ware]. Bestellt habe ich am [Bestelldatum], erhalten habe ich die Ware am [Lieferdatum].\n\nBitte bestätigen Sie den Widerruf und erstatten Sie den Betrag von [Betrag] auf das ursprüngliche Zahlungsmittel. Teilen Sie mir bitte auch mit, wie ich die Ware zurücksenden soll.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Отказ от заказа [номер заказа]",
+     "g": "Здравствуйте!",
+     "b": "Настоящим отказываюсь от договора покупки товара: [товар]. Заказ сделан [дата заказа], товар получен [дата получения].\n\nПрошу подтвердить отказ и вернуть сумму [сумма] тем же способом, которым я платил(а). Сообщите также, как вернуть товар.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Withdrawal from order [order number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby withdraw from the contract for the purchase of [goods]. I placed the order on [order date] and received the goods on [delivery date].\n\nPlease confirm the withdrawal and refund [amount] to the original means of payment. Please also tell me how to return the goods.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Відмова від замовлення [номер замовлення]",
+     "g": "Доброго дня!",
+     "b": "Цим листом відмовляюся від договору купівлі товару: [товар]. Замовлення зроблено [дата замовлення], товар отримано [дата отримання].\n\nПрошу підтвердити відмову й повернути суму [сума] тим самим способом, яким було сплачено. Повідомте також, як повернути товар.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Die Widerrufsfrist beträgt meist 14 Tage ab Erhalt der Ware. Einige Waren sind ausgenommen.",
+    "ru": "Срок отказа обычно 14 дней с получения товара. Для некоторых товаров есть исключения.",
+    "en": "You usually have 14 days from receiving the goods. Some goods are excluded.",
+    "uk": "Строк відмови зазвичай 14 днів від отримання товару. Для деяких товарів є винятки."
+   }
+  },
+  {
+   "id": "complaint",
+   "icon": "exclamationmark.bubble",
+   "group": "contracts",
+   "title": {
+    "de": "Reklamation",
+    "ru": "Претензия по качеству",
+    "en": "Complaint about goods",
+    "uk": "Претензія щодо якості"
+   },
+   "text": {
+    "de": {
+     "s": "Reklamation: [Ware], Bestellung [Bestellnummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "am [Kaufdatum] habe ich bei Ihnen [Ware] gekauft. Leider hat die Ware folgenden Mangel: [Beschreibung des Mangels].\n\nIch bitte Sie, den Mangel bis zum [Frist] zu beheben oder mir einwandfreien Ersatz zu liefern. Eine Kopie der Rechnung liegt bei.\n\nBitte teilen Sie mir kurz mit, wie wir weiter vorgehen.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Претензия: [товар], заказ [номер заказа]",
+     "g": "Здравствуйте!",
+     "b": "[дата покупки] я приобрёл(а) у вас [товар]. К сожалению, у товара есть недостаток: [описание недостатка].\n\nПрошу устранить его до [срок] или заменить товар исправным. Копия чека приложена.\n\nСообщите, пожалуйста, как мы поступим дальше.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Complaint: [goods], order [order number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I bought [goods] from you on [purchase date]. Unfortunately the goods have the following defect: [description of the defect].\n\nPlease repair the defect or send a replacement by [deadline]. A copy of the invoice is enclosed.\n\nPlease let me know how we should proceed.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Претензія: [товар], замовлення [номер замовлення]",
+     "g": "Доброго дня!",
+     "b": "[дата купівлі] я придбав(-ла) у вас [товар]. На жаль, товар має недолік: [опис недоліку].\n\nПрошу усунути його до [строк] або замінити товар справним. Копію чека додано.\n\nПовідомте, будь ласка, як ми діятимемо далі.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "instalments",
+   "icon": "eurosign.circle",
+   "group": "contracts",
+   "title": {
+    "de": "Bitte um Ratenzahlung",
+    "ru": "Просьба о рассрочке",
+    "en": "Ask to pay in instalments",
+    "uk": "Прохання про розстрочку"
+   },
+   "text": {
+    "de": {
+     "s": "Ratenzahlung zur Rechnung [Rechnungsnummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "Ihre Rechnung [Rechnungsnummer] über [Betrag] habe ich erhalten. Zurzeit kann ich den Betrag leider nicht auf einmal bezahlen.\n\nIch schlage Ihnen monatliche Raten von [Rate] vor, beginnend am [erste Zahlung]. Bitte bestätigen Sie mir diese Vereinbarung schriftlich.\n\nVielen Dank für Ihr Entgegenkommen.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Рассрочка по счёту [номер счёта]",
+     "g": "Здравствуйте!",
+     "b": "Я получил(а) ваш счёт [номер счёта] на сумму [сумма]. К сожалению, сейчас я не могу оплатить его сразу.\n\nПредлагаю ежемесячные платежи по [платёж], начиная с [первый платёж]. Прошу письменно подтвердить эту договорённость.\n\nСпасибо за понимание.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Instalments for invoice [invoice number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I have received your invoice [invoice number] for [amount]. Unfortunately I cannot pay the full amount at once.\n\nI propose monthly instalments of [instalment], starting on [first payment]. Please confirm this arrangement in writing.\n\nThank you for your understanding.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Розстрочка за рахунком [номер рахунку]",
+     "g": "Доброго дня!",
+     "b": "Я отримав(-ла) ваш рахунок [номер рахунку] на суму [сума]. На жаль, зараз я не можу сплатити його одразу.\n\nПропоную щомісячні платежі по [платіж], починаючи з [перший платіж]. Прошу письмово підтвердити цю домовленість.\n\nДякую за розуміння.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "residence",
+   "icon": "globe.europe.africa",
+   "group": "office",
+   "title": {
+    "de": "Aufenthaltstitel verlängern (Ausländerbehörde)",
+    "ru": "Продлить ВНЖ (Ausländerbehörde)",
+    "en": "Extend a residence permit (Ausländerbehörde)",
+    "uk": "Продовжити посвідку на проживання (Ausländerbehörde)"
+   },
+   "text": {
+    "de": {
+     "s": "Verlängerung meines Aufenthaltstitels, Aktenzeichen [Aktenzeichen]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit beantrage ich die Verlängerung meines Aufenthaltstitels. Er ist gültig bis zum [Ablaufdatum].\n\nMeine Angaben: geboren am [Geburtsdatum], Staatsangehörigkeit [Staatsangehörigkeit], Zweck des Aufenthalts: [Zweck].\n\nBitte nennen Sie mir einen Termin und die benötigten Unterlagen. Falls die Entscheidung länger dauert, bitte ich um eine Fiktionsbescheinigung nach § 81 Abs. 5 AufenthG.\n\nBitte bestätigen Sie mir den Eingang mit Datum.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Продление вида на жительство, дело № [номер дела]",
+     "g": "Здравствуйте!",
+     "b": "Прошу продлить мой вид на жительство. Он действителен до [дата окончания].\n\nМои данные: дата рождения [дата рождения], гражданство [гражданство], цель пребывания: [цель].\n\nПрошу назначить встречу и сообщить, какие документы нужны. Если решение займёт больше времени, прошу выдать справку Fiktionsbescheinigung по § 81 Abs. 5 AufenthG.\n\nПрошу подтвердить получение с указанием даты.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Extension of my residence permit, reference [reference]",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby apply for an extension of my residence permit. It is valid until [expiry date].\n\nMy details: born on [date of birth], nationality [nationality], purpose of stay: [purpose].\n\nPlease give me an appointment and tell me which documents you need. If the decision takes longer, please issue a Fiktionsbescheinigung under § 81 (5) AufenthG.\n\nPlease confirm receipt with the date.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Продовження посвідки на проживання, справа № [номер справи]",
+     "g": "Доброго дня!",
+     "b": "Прошу продовжити мою посвідку на проживання. Вона дійсна до [дата закінчення].\n\nМої дані: дата народження [дата народження], громадянство [громадянство], мета перебування: [мета].\n\nПрошу призначити зустріч і повідомити, які документи потрібні. Якщо рішення потребуватиме більше часу, прошу видати довідку Fiktionsbescheinigung за § 81 Abs. 5 AufenthG.\n\nПрошу підтвердити отримання із зазначенням дати.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Vor Ablauf des Titels beantragen: Dann gilt er bis zur Entscheidung weiter (§ 81 Abs. 4 AufenthG).",
+    "ru": "Подайте до окончания срока: тогда прежний ВНЖ действует до решения (§ 81 Abs. 4 AufenthG).",
+    "en": "Apply before the permit expires: it then stays valid until the decision (§ 81 (4) AufenthG).",
+    "uk": "Подайте до закінчення строку: тоді попередня посвідка діє до рішення (§ 81 Abs. 4 AufenthG)."
+   }
+  },
+  {
+   "id": "appointment",
+   "icon": "calendar.badge.plus",
+   "group": "office",
+   "title": {
+    "de": "Termin beim Amt anfragen",
+    "ru": "Попросить о приёме в ведомстве",
+    "en": "Request an appointment at an office",
+    "uk": "Попросити про прийом в установі"
+   },
+   "text": {
+    "de": {
+     "s": "Bitte um einen Termin: [Anliegen]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "ich benötige einen Termin in folgender Angelegenheit: [Anliegen].\n\nAm besten passt es mir: [mögliche Tage und Zeiten]. Online habe ich keinen freien Termin gefunden.\n\nBitte teilen Sie mir auch mit, welche Unterlagen ich mitbringen soll. Sie erreichen mich unter [Telefon].",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Просьба о приёме: [вопрос]",
+     "g": "Здравствуйте!",
+     "b": "Прошу назначить мне приём по вопросу: [вопрос].\n\nУдобнее всего: [удобные дни и время]. В интернете свободного времени не нашлось.\n\nСообщите, пожалуйста, какие документы взять с собой. Мой телефон: [телефон].",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Request for an appointment: [matter]",
+     "g": "Dear Sir or Madam,",
+     "b": "I need an appointment in the following matter: [matter].\n\nThe best times for me are: [possible days and times]. I could not find a free appointment online.\n\nPlease also tell me which documents to bring. You can reach me on [phone].",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Прохання про прийом: [питання]",
+     "g": "Доброго дня!",
+     "b": "Прошу призначити мені прийом щодо питання: [питання].\n\nНайзручніше: [зручні дні та час]. В інтернеті вільного часу не знайшлося.\n\nПовідомте, будь ласка, які документи взяти із собою. Мій телефон: [телефон].",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "certificate",
+   "icon": "checkmark.seal",
+   "group": "office",
+   "title": {
+    "de": "Bescheinigung anfordern",
+    "ru": "Запросить справку",
+    "en": "Request a certificate",
+    "uk": "Запросити довідку"
+   },
+   "text": {
+    "de": {
+     "s": "Bitte um eine Bescheinigung: [Art der Bescheinigung]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "bitte stellen Sie mir folgende Bescheinigung aus: [Art der Bescheinigung], zum Beispiel eine Meldebescheinigung.\n\nMeine Angaben: geboren am [Geburtsdatum] in [Geburtsort]. Ich brauche die Bescheinigung für [Zweck].\n\nBitte senden Sie sie an meine oben genannte Anschrift und teilen Sie mir mit, ob eine Gebühr anfällt.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Просьба выдать справку: [вид справки]",
+     "g": "Здравствуйте!",
+     "b": "Прошу выдать мне справку: [вид справки], например справку о регистрации (Meldebescheinigung).\n\nМои данные: дата рождения [дата рождения], место рождения [место рождения]. Справка нужна для [цель].\n\nПрошу прислать её на мой адрес, указанный выше, и сообщить, нужно ли платить сбор.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Request for a certificate: [type of certificate]",
+     "g": "Dear Sir or Madam,",
+     "b": "Please issue the following certificate: [type of certificate], for example a confirmation of registration (Meldebescheinigung).\n\nMy details: born on [date of birth] in [place of birth]. I need the certificate for [purpose].\n\nPlease send it to my address above and tell me whether there is a fee.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Прохання видати довідку: [вид довідки]",
+     "g": "Доброго дня!",
+     "b": "Прошу видати мені довідку: [вид довідки], наприклад довідку про реєстрацію (Meldebescheinigung).\n\nМої дані: дата народження [дата народження], місце народження [місце народження]. Довідка потрібна для [мета].\n\nПрошу надіслати її на мою адресу, зазначену вище, і повідомити, чи потрібно сплатити збір.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "tax",
+   "icon": "percent",
+   "group": "office",
+   "title": {
+    "de": "Einspruch gegen den Steuerbescheid (Finanzamt)",
+    "ru": "Возражение на налоговое решение (Finanzamt)",
+    "en": "Object to a tax assessment (Finanzamt)",
+    "uk": "Заперечення на податкове рішення (Finanzamt)"
+   },
+   "text": {
+    "de": {
+     "s": "Einspruch gegen den Steuerbescheid [Jahr], Steuernummer [Steuernummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "gegen den Bescheid über [Steuerart] für das Jahr [Jahr] vom [Datum des Bescheids] lege ich Einspruch ein.\n\nBegründung: [Begründung]\n\nBitte ändern Sie den Bescheid entsprechend. Zugleich beantrage ich, die Vollziehung in Höhe des strittigen Betrags von [Betrag] auszusetzen.\n\nBitte bestätigen Sie mir den Eingang.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Возражение на налоговое решение за [год], налоговый номер [налоговый номер]",
+     "g": "Здравствуйте!",
+     "b": "Подаю возражение на решение по налогу [вид налога] за [год] от [дата решения].\n\nОбоснование: [обоснование]\n\nПрошу изменить решение. Одновременно прошу приостановить взыскание спорной суммы [сумма].\n\nПрошу подтвердить получение.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Objection to the tax assessment for [year], tax number [tax number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I object to the assessment of [type of tax] for [year], dated [date of assessment].\n\nReasons: [reasons]\n\nPlease amend the assessment accordingly. I also request suspension of enforcement for the disputed amount of [amount].\n\nPlease confirm receipt.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Заперечення на податкове рішення за [рік], податковий номер [податковий номер]",
+     "g": "Доброго дня!",
+     "b": "Подаю заперечення на рішення щодо податку [вид податку] за [рік] від [дата рішення].\n\nОбґрунтування: [обґрунтування]\n\nПрошу змінити рішення. Водночас прошу призупинити стягнення спірної суми [сума].\n\nПрошу підтвердити отримання.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Frist: ein Monat ab Bekanntgabe (§ 355 AO). Der Einspruch schiebt die Zahlung nicht auf.",
+    "ru": "Срок: один месяц с момента получения (§ 355 AO). Возражение не откладывает оплату.",
+    "en": "Deadline: one month from notification (§ 355 AO). The objection does not postpone payment.",
+    "uk": "Строк: один місяць із моменту отримання (§ 355 AO). Заперечення не відкладає сплату."
+   }
+  },
+  {
+   "id": "fine",
+   "icon": "car",
+   "group": "office",
+   "title": {
+    "de": "Einspruch gegen einen Bußgeldbescheid",
+    "ru": "Возражение на штраф",
+    "en": "Object to a fine",
+    "uk": "Заперечення на штраф"
+   },
+   "text": {
+    "de": {
+     "s": "Einspruch gegen den Bußgeldbescheid vom [Datum des Bescheids], Aktenzeichen [Aktenzeichen]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "gegen den Bußgeldbescheid vom [Datum des Bescheids], mir zugestellt am [Zustelldatum], lege ich Einspruch ein.\n\nBegründung: [Begründung]\n\nIch beantrage Akteneinsicht. Bitte bestätigen Sie mir den Eingang schriftlich.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Возражение на штраф от [дата решения], дело № [номер дела]",
+     "g": "Здравствуйте!",
+     "b": "Подаю возражение на решение о штрафе от [дата решения], вручённое мне [дата вручения].\n\nОбоснование: [обоснование]\n\nПрошу ознакомить меня с материалами дела и письменно подтвердить получение.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Objection to the fine of [date of notice], reference [reference]",
+     "g": "Dear Sir or Madam,",
+     "b": "I object to the penalty notice of [date of notice], delivered to me on [delivery date].\n\nReasons: [reasons]\n\nI request access to the file. Please confirm receipt in writing.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Заперечення на штраф від [дата рішення], справа № [номер справи]",
+     "g": "Доброго дня!",
+     "b": "Подаю заперечення на рішення про штраф від [дата рішення], вручене мені [дата вручення].\n\nОбґрунтування: [обґрунтування]\n\nПрошу ознайомити мене з матеріалами справи й письмово підтвердити отримання.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Frist: nur zwei Wochen ab Zustellung (§ 67 OWiG).",
+    "ru": "Срок: всего две недели с момента вручения (§ 67 OWiG).",
+    "en": "Deadline: only two weeks from delivery (§ 67 OWiG).",
+    "uk": "Строк: лише два тижні з моменту вручення (§ 67 OWiG)."
+   }
+  },
+  {
+   "id": "child",
+   "icon": "figure.and.child.holdinghands",
+   "group": "office",
+   "title": {
+    "de": "Mitteilung an die Familienkasse",
+    "ru": "Сообщить в Familienkasse",
+    "en": "Letter to the Familienkasse",
+    "uk": "Повідомити до Familienkasse"
+   },
+   "text": {
+    "de": {
+     "s": "Kindergeldnummer [Kindergeldnummer]: Änderung",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "zu meinem Kind [Name des Kindes], geboren am [Geburtsdatum], teile ich Ihnen Folgendes mit:\n\n[Mitteilung]\n\nDie Änderung gilt ab dem [Datum]. Nachweise liegen bei. Bitte bestätigen Sie mir, dass Sie die Änderung übernommen haben.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Номер Kindergeld [номер Kindergeld]: изменение",
+     "g": "Здравствуйте!",
+     "b": "О моём ребёнке [имя ребёнка], дата рождения [дата рождения], сообщаю следующее:\n\n[сообщение]\n\nИзменение действует с [дата]. Подтверждения приложены. Прошу подтвердить, что вы его учли.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Kindergeld number [Kindergeld number]: change",
+     "g": "Dear Sir or Madam,",
+     "b": "I would like to tell you the following about my child [name of the child], born on [date of birth]:\n\n[message]\n\nThe change applies from [date]. Evidence is enclosed. Please confirm that you have recorded the change.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Номер Kindergeld [номер Kindergeld]: зміна",
+     "g": "Доброго дня!",
+     "b": "Про мою дитину [ім’я дитини], дата народження [дата народження], повідомляю таке:\n\n[повідомлення]\n\nЗміна діє з [дата]. Підтвердження додано. Прошу підтвердити, що ви її врахували.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Änderungen beim Kindergeld sind unverzüglich mitzuteilen (§ 68 EStG).",
+    "ru": "Об изменениях, важных для Kindergeld, нужно сообщать без промедления (§ 68 EStG).",
+    "en": "Changes that affect Kindergeld must be reported without delay (§ 68 EStG).",
+    "uk": "Про зміни, важливі для Kindergeld, треба повідомляти негайно (§ 68 EStG)."
+   }
+  },
+  {
+   "id": "health",
+   "icon": "cross",
+   "group": "office",
+   "title": {
+    "de": "Antrag an die Krankenkasse",
+    "ru": "Заявление в больничную кассу",
+    "en": "Application to a health insurer",
+    "uk": "Заява до лікарняної каси"
+   },
+   "text": {
+    "de": {
+     "s": "Antrag auf Kostenübernahme, Versichertennummer [Versichertennummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit beantrage ich die Übernahme der Kosten für [Behandlung oder Hilfsmittel].\n\nMedizinische Begründung: [Begründung]\n\nDie ärztliche Verordnung und ein Kostenvoranschlag liegen bei. Bitte entscheiden Sie schriftlich.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Заявление на оплату лечения, номер страховки [номер страховки]",
+     "g": "Здравствуйте!",
+     "b": "Прошу оплатить [лечение или вспомогательное средство].\n\nМедицинское обоснование: [обоснование]\n\nНазначение врача и смета приложены. Прошу принять письменное решение.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Application for cost coverage, insurance number [insurance number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby apply for coverage of the costs of [treatment or aid].\n\nMedical reasons: [reasons]\n\nThe doctor's prescription and a cost estimate are enclosed. Please decide in writing.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Заява на оплату лікування, номер страхування [номер страхування]",
+     "g": "Доброго дня!",
+     "b": "Прошу оплатити [лікування або допоміжний засіб].\n\nМедичне обґрунтування: [обґрунтування]\n\nПризначення лікаря та кошторис додано. Прошу прийняти письмове рішення.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Die Kasse muss zügig entscheiden, in der Regel binnen drei Wochen, mit Gutachten binnen fünf (§ 13 Abs. 3a SGB V).",
+    "ru": "Касса должна решить быстро: обычно за три недели, с заключением врача за пять (§ 13 Abs. 3a SGB V).",
+    "en": "The insurer must decide quickly, usually within three weeks, or five if an expert opinion is needed (§ 13 (3a) SGB V).",
+    "uk": "Каса має вирішити швидко: зазвичай за три тижні, з висновком лікаря за п’ять (§ 13 Abs. 3a SGB V)."
+   }
+  },
+  {
+   "id": "records",
+   "icon": "folder",
+   "group": "office",
+   "title": {
+    "de": "Akteneinsicht beantragen",
+    "ru": "Попросить ознакомиться с делом",
+    "en": "Request access to your file",
+    "uk": "Попросити ознайомитися зі справою"
+   },
+   "text": {
+    "de": {
+     "s": "Akteneinsicht, Aktenzeichen [Aktenzeichen]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "in dem Verfahren mit dem Aktenzeichen [Aktenzeichen] beantrage ich Einsicht in meine Akte.\n\nBitte senden Sie mir Kopien folgender Teile zu: [gewünschte Unterlagen]. Falls das nicht möglich ist, nennen Sie mir bitte einen Termin zur Einsicht.\n\nBitte antworten Sie mir bis zum [Frist].",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Ознакомление с делом № [номер дела]",
+     "g": "Здравствуйте!",
+     "b": "Прошу дать мне ознакомиться с материалами дела № [номер дела].\n\nПрошу прислать копии: [нужные документы]. Если это невозможно, назначьте, пожалуйста, время для ознакомления.\n\nПрошу ответить до [срок].",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Access to file, reference [reference]",
+     "g": "Dear Sir or Madam,",
+     "b": "I request access to my file in the case with the reference [reference].\n\nPlease send me copies of the following parts: [requested documents]. If this is not possible, please give me an appointment to see the file.\n\nPlease reply by [deadline].",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Ознайомлення зі справою № [номер справи]",
+     "g": "Доброго дня!",
+     "b": "Прошу дати мені ознайомитися з матеріалами справи № [номер справи].\n\nПрошу надіслати копії: [потрібні документи]. Якщо це неможливо, призначте, будь ласка, час для ознайомлення.\n\nПрошу відповісти до [строк].",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "objection",
+   "icon": "hand.raised",
+   "group": "office",
+   "title": {
+    "de": "Widerspruch gegen einen Bescheid",
+    "ru": "Возражение на решение ведомства",
+    "en": "Object to an official decision",
+    "uk": "Заперечення на рішення установи"
+   },
+   "text": {
+    "de": {
+     "s": "Widerspruch gegen Ihren Bescheid vom [Datum des Bescheids], Aktenzeichen [Aktenzeichen]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "gegen Ihren Bescheid vom [Datum des Bescheids], mir zugegangen am [Eingangsdatum], lege ich hiermit Widerspruch ein.\n\nBegründung: [Begründung]\n\nIch bitte Sie, den Bescheid zu überprüfen und zu ändern. Bitte bestätigen Sie mir den Eingang dieses Widerspruchs schriftlich.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Возражение на решение от [дата решения], дело № [номер дела]",
+     "g": "Здравствуйте!",
+     "b": "Настоящим подаю возражение на ваше решение от [дата решения], полученное мной [дата получения].\n\nОбоснование: [обоснование]\n\nПрошу проверить и изменить решение. Прошу письменно подтвердить получение этого возражения.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Objection to your decision of [date of decision], reference [reference]",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby object to your decision of [date of decision], which I received on [date received].\n\nReasons: [reasons]\n\nPlease review and change the decision. Please confirm in writing that you have received this objection.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Заперечення на рішення від [дата рішення], справа № [номер справи]",
+     "g": "Доброго дня!",
+     "b": "Цим листом подаю заперечення на ваше рішення від [дата рішення], отримане мною [дата отримання].\n\nОбґрунтування: [обґрунтування]\n\nПрошу перевірити та змінити рішення. Прошу письмово підтвердити отримання цього заперечення.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Die Frist steht am Ende des Bescheids, meist ein Monat. Eigenhändig unterschreiben.",
+    "ru": "Срок указан в конце решения, обычно один месяц. Подпишите от руки.",
+    "en": "The deadline is stated at the end of the decision, usually one month. Sign by hand.",
+    "uk": "Строк указано наприкінці рішення, зазвичай один місяць. Підпишіть від руки."
+   }
+  },
+  {
+   "id": "request",
+   "icon": "doc.text",
+   "group": "office",
+   "title": {
+    "de": "Formloser Antrag",
+    "ru": "Заявление в свободной форме",
+    "en": "General application",
+    "uk": "Заява у довільній формі"
+   },
+   "text": {
+    "de": {
+     "s": "Antrag auf [Gegenstand]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit beantrage ich [Gegenstand].\n\nBegründung: [Begründung]\n\nDie nötigen Unterlagen liegen bei. Falls etwas fehlt, geben Sie mir bitte kurz Bescheid.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Заявление: [о чём]",
+     "g": "Здравствуйте!",
+     "b": "Прошу [о чём].\n\nОбоснование: [обоснование]\n\nНеобходимые документы приложены. Если чего-то не хватает, сообщите мне, пожалуйста.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Application for [subject]",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby apply for [subject].\n\nReasons: [reasons]\n\nThe required documents are enclosed. Please let me know if anything is missing.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Заява: [про що]",
+     "g": "Доброго дня!",
+     "b": "Прошу [про що].\n\nОбґрунтування: [обґрунтування]\n\nПотрібні документи додано. Якщо чогось бракує, повідомте мене, будь ласка.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "documents",
+   "icon": "paperclip",
+   "group": "office",
+   "title": {
+    "de": "Unterlagen nachreichen",
+    "ru": "Отправка документов",
+    "en": "Send missing documents",
+    "uk": "Надсилання документів"
+   },
+   "text": {
+    "de": {
+     "s": "Unterlagen zum Aktenzeichen [Aktenzeichen]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "wie gewünscht sende ich Ihnen die fehlenden Unterlagen zu meinem Vorgang [Aktenzeichen]:\n\n[Liste der Unterlagen]\n\nBitte bestätigen Sie mir kurz den Eingang.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Документы по делу № [номер дела]",
+     "g": "Здравствуйте!",
+     "b": "По вашей просьбе направляю недостающие документы по моему делу № [номер дела]:\n\n[список документов]\n\nПрошу коротко подтвердить получение.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Documents for reference [reference]",
+     "g": "Dear Sir or Madam,",
+     "b": "As requested, I am sending the missing documents for my case [reference]:\n\n[list of documents]\n\nPlease confirm that you have received them.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Документи у справі № [номер справи]",
+     "g": "Доброго дня!",
+     "b": "На ваше прохання надсилаю відсутні документи у моїй справі № [номер справи]:\n\n[перелік документів]\n\nПрошу коротко підтвердити отримання.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "extension",
+   "icon": "calendar.badge.clock",
+   "group": "office",
+   "title": {
+    "de": "Bitte um Fristverlängerung",
+    "ru": "Просьба продлить срок",
+    "en": "Ask for more time",
+    "uk": "Прохання продовжити строк"
+   },
+   "text": {
+    "de": {
+     "s": "Fristverlängerung, Aktenzeichen [Aktenzeichen]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "mit Schreiben vom [Datum des Schreibens] haben Sie mir eine Frist bis zum [bisherige Frist] gesetzt. Leider kann ich sie nicht einhalten, weil [Grund].\n\nIch bitte Sie, die Frist bis zum [neue Frist] zu verlängern. Über eine kurze Bestätigung freue ich mich.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Продление срока, дело № [номер дела]",
+     "g": "Здравствуйте!",
+     "b": "Письмом от [дата письма] вы установили мне срок до [прежний срок]. К сожалению, я не успеваю, потому что [причина].\n\nПрошу продлить срок до [новый срок]. Буду благодарен(-на) за краткое подтверждение.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Extension of deadline, reference [reference]",
+     "g": "Dear Sir or Madam,",
+     "b": "In your letter of [date of letter] you set a deadline of [current deadline]. Unfortunately I cannot meet it because [reason].\n\nPlease extend the deadline to [new deadline]. A short confirmation would be appreciated.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Продовження строку, справа № [номер справи]",
+     "g": "Доброго дня!",
+     "b": "Листом від [дата листа] ви встановили мені строк до [попередній строк]. На жаль, я не встигаю, тому що [причина].\n\nПрошу продовжити строк до [новий строк]. Буду вдячний(-на) за коротке підтвердження.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "address",
+   "icon": "house",
+   "group": "office",
+   "title": {
+    "de": "Neue Adresse mitteilen",
+    "ru": "Сообщить новый адрес",
+    "en": "Change of address",
+    "uk": "Повідомити нову адресу"
+   },
+   "text": {
+    "de": {
+     "s": "Neue Anschrift, Kundennummer [Kundennummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "ich bin umgezogen. Bitte ändern Sie meine Anschrift ab dem [Umzugsdatum].\n\nBisherige Anschrift: [alte Anschrift]\n\nNeue Anschrift: [neue Anschrift]\n\nBitte senden Sie Ihre Post künftig nur noch an die neue Adresse.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Новый адрес, номер клиента [номер клиента]",
+     "g": "Здравствуйте!",
+     "b": "Я переехал(а). Прошу изменить мой адрес с [дата переезда].\n\nПрежний адрес: [старый адрес]\n\nНовый адрес: [новый адрес]\n\nПрошу отправлять почту только на новый адрес.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "New address, customer number [customer number]",
+     "g": "Dear Sir or Madam,",
+     "b": "I have moved. Please change my address from [moving date].\n\nPrevious address: [old address]\n\nNew address: [new address]\n\nPlease send all post to the new address only.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Нова адреса, номер клієнта [номер клієнта]",
+     "g": "Доброго дня!",
+     "b": "Я переїхав(-ла). Прошу змінити мою адресу з [дата переїзду].\n\nПопередня адреса: [стара адреса]\n\nНова адреса: [нова адреса]\n\nПрошу надсилати пошту лише на нову адресу.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "proxy",
+   "icon": "person.badge.key",
+   "group": "office",
+   "title": {
+    "de": "Vollmacht",
+    "ru": "Доверенность",
+    "en": "Letter of authority",
+    "uk": "Довіреність"
+   },
+   "text": {
+    "de": {
+     "s": "Vollmacht",
+     "g": "",
+     "b": "Hiermit bevollmächtige ich [Name der bevollmächtigten Person], geboren am [Geburtsdatum], mich in folgender Angelegenheit zu vertreten: [Angelegenheit].\n\nDie Vollmacht gilt bis zum [Gültig bis]. Sie umfasst auch die Entgegennahme von Unterlagen.\n\nEine Kopie meines Ausweises liegt bei.",
+     "c": ""
+    },
+    "ru": {
+     "s": "Доверенность",
+     "g": "",
+     "b": "Настоящим уполномочиваю [имя представителя], дата рождения [дата рождения], представлять меня в следующем деле: [дело].\n\nДоверенность действует до [действует до] и включает право получать документы.\n\nКопия моего удостоверения личности приложена.",
+     "c": ""
+    },
+    "en": {
+     "s": "Letter of authority",
+     "g": "",
+     "b": "I hereby authorise [name of the representative], born on [date of birth], to act for me in the following matter: [matter].\n\nThis authority is valid until [valid until] and includes collecting documents.\n\nA copy of my identity card is enclosed.",
+     "c": ""
+    },
+    "uk": {
+     "s": "Довіреність",
+     "g": "",
+     "b": "Цим уповноважую [ім’я представника], дата народження [дата народження], представляти мене в такій справі: [справа].\n\nДовіреність діє до [діє до] і включає право отримувати документи.\n\nКопію мого посвідчення особи додано.",
+     "c": ""
+    }
+   }
+  },
+  {
+   "id": "flat",
+   "icon": "key",
+   "group": "home",
+   "title": {
+    "de": "Wohnung kündigen",
+    "ru": "Расторжение аренды квартиры",
+    "en": "End a tenancy",
+    "uk": "Розірвання оренди квартири"
+   },
+   "text": {
+    "de": {
+     "s": "Kündigung des Mietvertrags, [Adresse der Wohnung]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit kündige ich den Mietvertrag vom [Datum des Mietvertrags] über die Wohnung [Adresse der Wohnung] fristgerecht zum [Kündigungstermin].\n\nBitte bestätigen Sie mir die Kündigung schriftlich und nennen Sie mir einen Termin für die Übergabe.\n\nDie Kaution überweisen Sie bitte auf das Konto [IBAN].",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Расторжение договора аренды, [адрес квартиры]",
+     "g": "Здравствуйте!",
+     "b": "Настоящим расторгаю договор аренды от [дата договора] на квартиру по адресу [адрес квартиры] с соблюдением срока, с [дата окончания].\n\nПрошу письменно подтвердить расторжение и предложить время для передачи квартиры.\n\nЗалог прошу перевести на счёт [счёт].",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Notice to end the tenancy of [address of the flat]",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby give notice to end the tenancy agreement of [date of agreement] for the flat at [address of the flat], with effect from [end date].\n\nPlease confirm this notice in writing and suggest a date for handing over the flat.\n\nPlease transfer the deposit to account [account].",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Розірвання договору оренди, [адреса квартири]",
+     "g": "Доброго дня!",
+     "b": "Цим листом розриваю договір оренди від [дата договору] на квартиру за адресою [адреса квартири] з дотриманням строку, з [дата завершення].\n\nПрошу письмово підтвердити розірвання та запропонувати час для передання квартири.\n\nЗаставу прошу переказати на рахунок [рахунок].",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Die Kündigung einer Wohnung braucht eine eigenhändige Unterschrift. Alle Mieter müssen unterschreiben.",
+    "ru": "Для расторжения аренды нужна собственноручная подпись. Подписать должны все арендаторы.",
+    "en": "Notice to end a tenancy needs a handwritten signature. All tenants must sign.",
+    "uk": "Для розірвання оренди потрібен власноручний підпис. Підписати мають усі орендарі."
+   }
+  },
+  {
+   "id": "defect",
+   "icon": "wrench.and.screwdriver",
+   "group": "home",
+   "title": {
+    "de": "Mangel in der Wohnung melden",
+    "ru": "Сообщить о неисправности в квартире",
+    "en": "Report a defect in the flat",
+    "uk": "Повідомити про несправність у квартирі"
+   },
+   "text": {
+    "de": {
+     "s": "Mängelanzeige, [Adresse der Wohnung]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "in der Wohnung [Adresse der Wohnung] ist seit dem [Datum] folgender Mangel vorhanden: [Beschreibung des Mangels].\n\nBitte lassen Sie den Mangel bis zum [Frist] beheben und nennen Sie mir einen Termin. Eine Minderung der Miete behalte ich mir vor.\n\nFotos liegen bei.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Неисправность в квартире, [адрес квартиры]",
+     "g": "Здравствуйте!",
+     "b": "В квартире по адресу [адрес квартиры] с [дата] есть неисправность: [описание неисправности].\n\nПрошу устранить её до [срок] и сообщить время визита мастера. Оставляю за собой право на снижение арендной платы.\n\nФотографии приложены.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Defect in the flat at [address of the flat]",
+     "g": "Dear Sir or Madam,",
+     "b": "Since [date] there has been the following defect in the flat at [address of the flat]: [description of the defect].\n\nPlease have it repaired by [deadline] and tell me when someone will come. I reserve the right to reduce the rent.\n\nPhotos are enclosed.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Несправність у квартирі, [адреса квартири]",
+     "g": "Доброго дня!",
+     "b": "У квартирі за адресою [адреса квартири] з [дата] є несправність: [опис несправності].\n\nПрошу усунути її до [строк] і повідомити час візиту майстра. Залишаю за собою право на зменшення орендної плати.\n\nФотографії додано.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "neighbour",
+   "icon": "person.2",
+   "group": "home",
+   "title": {
+    "de": "Nachricht an Nachbarn",
+    "ru": "Записка соседям",
+    "en": "Note to neighbours",
+    "uk": "Записка сусідам"
+   },
+   "text": {
+    "de": {
+     "s": "Kurze Nachricht",
+     "g": "Hallo [Name],",
+     "b": "am [Datum] feiern wir ab [Uhrzeit] in unserer Wohnung. Es kann etwas lauter werden.\n\nWenn es Sie stört, klingeln Sie bitte einfach oder rufen Sie an: [Telefon].\n\nVielen Dank für Ihr Verständnis!",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Короткое сообщение",
+     "g": "Привет, [имя]!",
+     "b": "[дата] с [время] у нас дома праздник. Может быть немного шумно.\n\nЕсли мы помешаем, просто позвоните в дверь или по телефону [телефон].\n\nСпасибо за понимание!",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "A short note",
+     "g": "Dear [name],",
+     "b": "On [date] we are having a party at home from [time]. It may be a little louder than usual.\n\nIf it disturbs you, just ring the bell or call [phone].\n\nThank you for your understanding!",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Коротке повідомлення",
+     "g": "Привіт, [ім’я]!",
+     "b": "[дата] з [час] у нас удома свято. Може бути трохи гучно.\n\nЯкщо ми заважатимемо, просто подзвоніть у двері або за номером [телефон].\n\nДякуємо за розуміння!",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "application",
+   "icon": "briefcase",
+   "group": "work",
+   "title": {
+    "de": "Bewerbung",
+    "ru": "Отклик на вакансию",
+    "en": "Job application",
+    "uk": "Відгук на вакансію"
+   },
+   "text": {
+    "de": {
+     "s": "Bewerbung als [Stelle]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "mit großem Interesse habe ich Ihre Anzeige auf [Quelle] gelesen und bewerbe mich als [Stelle].\n\nZurzeit arbeite ich als [jetzige Tätigkeit]. Zu meinen Stärken gehören [Stärken]. In den letzten Jahren habe ich vor allem Erfahrung in [Erfahrung] gesammelt.\n\nBeginnen kann ich ab dem [möglicher Beginn]. Über eine Einladung zu einem Gespräch freue ich mich sehr.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Отклик на вакансию: [должность]",
+     "g": "Здравствуйте!",
+     "b": "С большим интересом прочитал(а) вашу вакансию на [источник] и предлагаю свою кандидатуру на должность [должность].\n\nСейчас я работаю [нынешняя работа]. Мои сильные стороны: [сильные стороны]. За последние годы у меня накопился опыт в области [опыт].\n\nГотов(а) приступить с [дата начала]. Буду рад(а) приглашению на собеседование.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Application for the position of [position]",
+     "g": "Dear Sir or Madam,",
+     "b": "I read your advertisement on [source] with great interest and would like to apply for the position of [position].\n\nI currently work as [current job]. My strengths include [strengths]. In recent years I have gained experience in [experience].\n\nI could start on [start date]. I would be very pleased to be invited to an interview.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Відгук на вакансію: [посада]",
+     "g": "Доброго дня!",
+     "b": "З великим інтересом прочитав(-ла) вашу вакансію на [джерело] і пропоную свою кандидатуру на посаду [посада].\n\nЗараз я працюю [нинішня робота]. Мої сильні сторони: [сильні сторони]. За останні роки маю досвід у сфері [досвід].\n\nГотовий(-а) почати з [дата початку]. Буду радий(-а) запрошенню на співбесіду.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "resign",
+   "icon": "figure.walk.departure",
+   "group": "work",
+   "title": {
+    "de": "Arbeitsvertrag kündigen",
+    "ru": "Увольнение по собственному желанию",
+    "en": "Resign from a job",
+    "uk": "Звільнення за власним бажанням"
+   },
+   "text": {
+    "de": {
+     "s": "Kündigung meines Arbeitsvertrags",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit kündige ich mein Arbeitsverhältnis vom [Datum des Vertrags] fristgerecht zum [letzter Arbeitstag].\n\nBitte bestätigen Sie mir den Erhalt der Kündigung und das Beendigungsdatum schriftlich. Außerdem bitte ich um ein qualifiziertes Arbeitszeugnis.\n\nFür die gute Zusammenarbeit danke ich Ihnen.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Расторжение трудового договора",
+     "g": "Здравствуйте!",
+     "b": "Настоящим расторгаю трудовой договор от [дата договора] с соблюдением срока. Последний рабочий день: [последний рабочий день].\n\nПрошу письменно подтвердить получение заявления и дату увольнения, а также выдать характеристику с места работы.\n\nБлагодарю за сотрудничество.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Notice of resignation",
+     "g": "Dear Sir or Madam,",
+     "b": "I hereby resign from my employment under the contract of [date of contract]. My last working day will be [last working day].\n\nPlease confirm receipt of this notice and the end date in writing. I would also like to ask for a reference.\n\nThank you for the good cooperation.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Розірвання трудового договору",
+     "g": "Доброго дня!",
+     "b": "Цим листом розриваю трудовий договір від [дата договору] з дотриманням строку. Останній робочий день: [останній робочий день].\n\nПрошу письмово підтвердити отримання заяви та дату звільнення, а також надати характеристику з місця роботи.\n\nДякую за співпрацю.",
+     "c": "З повагою,"
+    }
+   },
+   "note": {
+    "de": "Eigenhändig unterschreiben. Vorher mit der Agentur für Arbeit sprechen: Es kann eine Sperrzeit geben.",
+    "ru": "Подпишите от руки. Сначала поговорите с Agentur für Arbeit: выплаты могут на время приостановить.",
+    "en": "Sign by hand. Talk to the Agentur für Arbeit first: benefits may be blocked for a time.",
+    "uk": "Підпишіть від руки. Спершу поговоріть з Agentur für Arbeit: виплати можуть на час призупинити."
+   }
+  },
+  {
+   "id": "leave",
+   "icon": "sun.max",
+   "group": "work",
+   "title": {
+    "de": "Urlaubsantrag",
+    "ru": "Заявление на отпуск",
+    "en": "Request for leave",
+    "uk": "Заява на відпустку"
+   },
+   "text": {
+    "de": {
+     "s": "Urlaubsantrag vom [erster Tag] bis [letzter Tag]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "hiermit beantrage ich Erholungsurlaub vom [erster Tag] bis einschließlich [letzter Tag], insgesamt [Anzahl] Arbeitstage.\n\nMeine Vertretung übernimmt [Vertretung]. Bitte bestätigen Sie mir den Urlaub.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Отпуск с [первый день] по [последний день]",
+     "g": "Здравствуйте!",
+     "b": "Прошу предоставить мне отпуск с [первый день] по [последний день] включительно, всего [количество] рабочих дней.\n\nМеня будет замещать [кто замещает]. Прошу подтвердить отпуск.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Leave from [first day] to [last day]",
+     "g": "Dear Sir or Madam,",
+     "b": "I would like to request annual leave from [first day] to [last day] inclusive, [number] working days in total.\n\n[substitute] will cover for me. Please confirm the leave.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Відпустка з [перший день] до [останній день]",
+     "g": "Доброго дня!",
+     "b": "Прошу надати мені відпустку з [перший день] до [останній день] включно, усього [кількість] робочих днів.\n\nМене заміщатиме [хто заміщає]. Прошу підтвердити відпустку.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "offer",
+   "icon": "text.badge.checkmark",
+   "group": "work",
+   "title": {
+    "de": "Anfrage für ein Angebot",
+    "ru": "Запрос предложения",
+    "en": "Request a quotation",
+    "uk": "Запит пропозиції"
+   },
+   "text": {
+    "de": {
+     "s": "Anfrage: [Leistung]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "wir interessieren uns für [Leistung] und bitten Sie um ein Angebot mit folgenden Angaben:\n– Preis für [Menge]\n– Liefertermin\n– Zahlungsbedingungen\n\nBitte senden Sie uns Ihr Angebot bis zum [Frist]. Bei Fragen erreichen Sie mich unter [Telefon].",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Запрос: [услуга или товар]",
+     "g": "Здравствуйте!",
+     "b": "Нас интересует [услуга или товар]. Просим прислать предложение и указать:\n– цену за [количество]\n– срок поставки\n– условия оплаты\n\nПросим ответить до [срок]. По вопросам звоните: [телефон].",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Enquiry: [service or goods]",
+     "g": "Dear Sir or Madam,",
+     "b": "We are interested in [service or goods] and would like a quotation that includes:\n– price for [quantity]\n– delivery date\n– terms of payment\n\nPlease send us your quotation by [deadline]. If you have questions, call me on [phone].",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Запит: [послуга або товар]",
+     "g": "Доброго дня!",
+     "b": "Нас цікавить [послуга або товар]. Просимо надіслати пропозицію й зазначити:\n– ціну за [кількість]\n– строк постачання\n– умови оплати\n\nПросимо відповісти до [строк]. Із запитаннями телефонуйте: [телефон].",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "reminder",
+   "icon": "bell",
+   "group": "work",
+   "title": {
+    "de": "Zahlungserinnerung",
+    "ru": "Напоминание об оплате",
+    "en": "Payment reminder",
+    "uk": "Нагадування про оплату"
+   },
+   "text": {
+    "de": {
+     "s": "Zahlungserinnerung zur Rechnung [Rechnungsnummer]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "sicher ist es Ihnen entgangen: Unsere Rechnung [Rechnungsnummer] vom [Rechnungsdatum] über [Betrag] ist noch offen.\n\nBitte überweisen Sie den Betrag bis zum [Frist] auf das Konto [IBAN]. Falls Sie bereits gezahlt haben, betrachten Sie dieses Schreiben als gegenstandslos.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Напоминание об оплате счёта [номер счёта]",
+     "g": "Здравствуйте!",
+     "b": "Возможно, это ускользнуло от вашего внимания: счёт [номер счёта] от [дата счёта] на сумму [сумма] ещё не оплачен.\n\nПросим перевести сумму до [срок] на счёт [реквизиты]. Если вы уже заплатили, не обращайте внимания на это письмо.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Reminder: invoice [invoice number]",
+     "g": "Dear Sir or Madam,",
+     "b": "This may have escaped your attention: our invoice [invoice number] of [invoice date] for [amount] is still open.\n\nPlease transfer the amount by [deadline] to account [account]. If you have already paid, please ignore this letter.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Нагадування про оплату рахунку [номер рахунку]",
+     "g": "Доброго дня!",
+     "b": "Можливо, це випало з вашої уваги: рахунок [номер рахунку] від [дата рахунку] на суму [сума] ще не сплачено.\n\nПросимо переказати суму до [строк] на рахунок [реквізити]. Якщо ви вже сплатили, не зважайте на цей лист.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "school",
+   "icon": "graduationcap",
+   "group": "family",
+   "title": {
+    "de": "Entschuldigung für die Schule",
+    "ru": "Записка в школу",
+    "en": "School absence note",
+    "uk": "Записка до школи"
+   },
+   "text": {
+    "de": {
+     "s": "Entschuldigung für [Name des Kindes], Klasse [Klasse]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "mein Kind [Name des Kindes] konnte am [Datum] wegen [Grund] nicht am Unterricht teilnehmen. Ich bitte Sie, das Fehlen zu entschuldigen.\n\nDen versäumten Stoff holen wir zu Hause nach.",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "Отсутствие ученика: [имя ребёнка], класс [класс]",
+     "g": "Здравствуйте!",
+     "b": "Мой ребёнок [имя ребёнка] не был на занятиях [дата] по причине: [причина]. Прошу считать пропуск уважительным.\n\nПропущенный материал мы наверстаем дома.",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "Absence of [name of the child], class [class]",
+     "g": "Dear Sir or Madam,",
+     "b": "My child [name of the child] could not attend school on [date] because of [reason]. Please excuse the absence.\n\nWe will catch up on the missed lessons at home.",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "Відсутність учня: [ім’я дитини], клас [клас]",
+     "g": "Доброго дня!",
+     "b": "Моя дитина [ім’я дитини] не була на заняттях [дата] з причини: [причина]. Прошу вважати пропуск поважним.\n\nПропущений матеріал ми надолужимо вдома.",
+     "c": "З повагою,"
+    }
+   }
+  },
+  {
+   "id": "friend",
+   "icon": "heart.text.square",
+   "group": "family",
+   "title": {
+    "de": "Persönlicher Brief",
+    "ru": "Личное письмо",
+    "en": "Personal letter",
+    "uk": "Особистий лист"
+   },
+   "text": {
+    "de": {
+     "s": "",
+     "g": "Hallo [Name],",
+     "b": "wie geht es Dir? Ich habe lange nichts von mir hören lassen, und heute möchte ich Dir endlich wieder schreiben.\n\nBei mir gibt es Neues: [Neuigkeiten]\n\nErzähl mir auch von Dir. Ich freue mich auf Deine Antwort und hoffe, dass wir uns bald sehen.",
+     "c": "Herzliche Grüße"
+    },
+    "ru": {
+     "s": "",
+     "g": "Привет, [имя]!",
+     "b": "Как ты поживаешь? Давно не писал(а) тебе и сегодня наконец хочу это исправить.\n\nУ меня есть новости: [новости]\n\nРасскажи и о себе. Жду ответа и надеюсь скоро увидеться.",
+     "c": "С теплом,"
+    },
+    "en": {
+     "s": "",
+     "g": "Dear [name],",
+     "b": "How are you? I have not written for a long time, and today I finally want to change that.\n\nI have some news: [news]\n\nTell me about yourself too. I look forward to your answer and hope we will see each other soon.",
+     "c": "With best wishes,"
+    },
+    "uk": {
+     "s": "",
+     "g": "Привіт, [ім’я]!",
+     "b": "Як ти поживаєш? Давно не писав(-ла) тобі й сьогодні нарешті хочу це виправити.\n\nУ мене є новини: [новини]\n\nРозкажи й про себе. Чекаю на відповідь і сподіваюся скоро побачитися.",
+     "c": "З теплом,"
+    }
+   }
+  },
+  {
+   "id": "thanks",
+   "icon": "hands.clap",
+   "group": "family",
+   "title": {
+    "de": "Dankesbrief",
+    "ru": "Благодарность",
+    "en": "Thank-you letter",
+    "uk": "Подяка"
+   },
+   "text": {
+    "de": {
+     "s": "",
+     "g": "Hallo [Name],",
+     "b": "von Herzen danke ich Dir für [wofür]. Du hast mir damit eine große Freude gemacht.\n\nIch denke gern daran zurück und hoffe, dass ich mich bald revanchieren kann.",
+     "c": "Herzliche Grüße"
+    },
+    "ru": {
+     "s": "",
+     "g": "Привет, [имя]!",
+     "b": "От всего сердца благодарю тебя за [за что]. Ты очень меня порадовал(а).\n\nЯ с удовольствием это вспоминаю и надеюсь скоро ответить тем же.",
+     "c": "С теплом,"
+    },
+    "en": {
+     "s": "",
+     "g": "Dear [name],",
+     "b": "Thank you from the bottom of my heart for [what for]. You made me very happy.\n\nI often think of it and hope to return the favour soon.",
+     "c": "With best wishes,"
+    },
+    "uk": {
+     "s": "",
+     "g": "Привіт, [ім’я]!",
+     "b": "Від щирого серця дякую тобі за [за що]. Ти дуже мене порадував(-ла).\n\nЯ з приємністю це згадую й сподіваюся скоро відповісти тим самим.",
+     "c": "З теплом,"
+    }
+   }
+  },
+  {
+   "id": "congrats",
+   "icon": "gift",
+   "group": "family",
+   "title": {
+    "de": "Glückwunsch",
+    "ru": "Поздравление",
+    "en": "Congratulations",
+    "uk": "Привітання"
+   },
+   "text": {
+    "de": {
+     "s": "",
+     "g": "Hallo [Name],",
+     "b": "herzlichen Glückwunsch zum [Anlass]!\n\nIch wünsche Dir Gesundheit, Glück und viele schöne Momente. Mögen Deine Wünsche in Erfüllung gehen.\n\nFeiere schön und lass Dich verwöhnen!",
+     "c": "Herzliche Grüße"
+    },
+    "ru": {
+     "s": "",
+     "g": "Привет, [имя]!",
+     "b": "Поздравляю тебя: [праздник]!\n\nЖелаю здоровья, счастья и много прекрасных моментов. Пусть сбудется всё, о чём ты мечтаешь.\n\nХорошего праздника!",
+     "c": "С теплом,"
+    },
+    "en": {
+     "s": "",
+     "g": "Dear [name],",
+     "b": "Congratulations on [occasion]!\n\nI wish you health, happiness and many beautiful moments. May your wishes come true.\n\nHave a wonderful day!",
+     "c": "With best wishes,"
+    },
+    "uk": {
+     "s": "",
+     "g": "Привіт, [ім’я]!",
+     "b": "Вітаю тебе: [свято]!\n\nБажаю здоров’я, щастя й багато чудових моментів. Нехай збудеться все, про що ти мрієш.\n\nГарного свята!",
+     "c": "З теплом,"
+    }
+   }
+  },
+  {
+   "id": "invite",
+   "icon": "party.popper",
+   "group": "family",
+   "title": {
+    "de": "Einladung",
+    "ru": "Приглашение",
+    "en": "Invitation",
+    "uk": "Запрошення"
+   },
+   "text": {
+    "de": {
+     "s": "",
+     "g": "Hallo [Name],",
+     "b": "wir laden Dich herzlich zu [Anlass] ein.\n\nWann: [Datum und Uhrzeit]\n\nWo: [Ort]\n\nBitte gib uns bis zum [Antwort bis] Bescheid, ob Du kommst. Wir freuen uns auf Dich!",
+     "c": "Herzliche Grüße"
+    },
+    "ru": {
+     "s": "",
+     "g": "Привет, [имя]!",
+     "b": "Сердечно приглашаем тебя: [событие].\n\nКогда: [дата и время]\n\nГде: [место]\n\nСообщи нам, пожалуйста, до [ответить до], придёшь ли ты. Будем очень рады!",
+     "c": "С теплом,"
+    },
+    "en": {
+     "s": "",
+     "g": "Dear [name],",
+     "b": "We would love to invite you to [occasion].\n\nWhen: [date and time]\n\nWhere: [place]\n\nPlease let us know by [reply by] whether you can come. We look forward to seeing you!",
+     "c": "With best wishes,"
+    },
+    "uk": {
+     "s": "",
+     "g": "Привіт, [ім’я]!",
+     "b": "Щиро запрошуємо тебе: [подія].\n\nКоли: [дата й час]\n\nДе: [місце]\n\nПовідом нам, будь ласка, до [відповісти до], чи прийдеш. Будемо дуже раді!",
+     "c": "З теплом,"
+    }
+   }
+  },
+  {
+   "id": "condolence",
+   "icon": "leaf",
+   "group": "family",
+   "title": {
+    "de": "Beileid",
+    "ru": "Соболезнование",
+    "en": "Condolences",
+    "uk": "Співчуття"
+   },
+   "text": {
+    "de": {
+     "s": "",
+     "g": "Hallo [Name],",
+     "b": "mit großer Trauer habe ich vom Tod von [Name] erfahren. Mir fehlen die Worte.\n\nIch denke an Dich und Deine Familie und wünsche Euch viel Kraft. Wenn ich etwas tun kann, bin ich für Dich da.",
+     "c": "In stillem Gedenken"
+    },
+    "ru": {
+     "s": "",
+     "g": "Привет, [имя]!",
+     "b": "С глубокой скорбью узнал(а), что ушёл из жизни близкий вам человек: [имя]. Мне трудно подобрать слова.\n\nМысленно я с тобой и твоей семьёй и желаю вам сил. Если я могу чем-то помочь, я рядом.",
+     "c": "С глубоким сочувствием,"
+    },
+    "en": {
+     "s": "",
+     "g": "Dear [name],",
+     "b": "I was deeply saddened to hear of the death of [name]. I am lost for words.\n\nMy thoughts are with you and your family, and I wish you strength. If there is anything I can do, I am here for you.",
+     "c": "With deepest sympathy,"
+    },
+    "uk": {
+     "s": "",
+     "g": "Привіт, [ім’я]!",
+     "b": "З глибоким сумом дізнався(-лася), що пішла з життя близька вам людина: [ім’я]. Мені важко дібрати слова.\n\nПодумки я з тобою та твоєю родиною й бажаю вам сили. Якщо я можу чимось допомогти, я поруч.",
+     "c": "З глибоким співчуттям,"
+    }
+   }
+  },
+  {
+   "id": "empty",
+   "icon": "square.and.pencil",
+   "group": "family",
+   "title": {
+    "de": "Leerer Brief",
+    "ru": "Пустое письмо",
+    "en": "Blank letter",
+    "uk": "Порожній лист"
+   },
+   "text": {
+    "de": {
+     "s": "[Betreff]",
+     "g": "Sehr geehrte Damen und Herren,",
+     "b": "[Text]",
+     "c": "Mit freundlichen Grüßen"
+    },
+    "ru": {
+     "s": "[тема]",
+     "g": "Здравствуйте!",
+     "b": "[текст]",
+     "c": "С уважением,"
+    },
+    "en": {
+     "s": "[subject]",
+     "g": "Dear Sir or Madam,",
+     "b": "[text]",
+     "c": "Yours faithfully,"
+    },
+    "uk": {
+     "s": "[тема]",
+     "g": "Доброго дня!",
+     "b": "[текст]",
+     "c": "З повагою,"
+    }
+   }
+  }
+ ]
+}

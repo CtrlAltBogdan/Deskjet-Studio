@@ -214,3 +214,31 @@ func single(_ doc: PDFDocument, _ i: Int) throws -> Data {
   guard let d = pdf.dataRepresentation() else { throw Failure("PDF error") }
   return d
 }
+
+enum Sides: Int, CaseIterable {
+  case one, auto, hand
+  var name: String { t(["One side", "Auto sides", "Hand sides"][rawValue]) }
+  var note: String { t(["One side note", "Auto sides note", "Hand sides note"][rawValue]) }
+}
+/// Pages (0-based) on the front and back of every sheet.
+func sheetPlan(_ pages: Int, _ sides: Sides) -> [(front: Int, back: Int?)] {
+  sides == .one
+    ? (0..<max(0, pages)).map { ($0, nil) }
+    : stride(from: 0, to: max(0, pages), by: 2).map { ($0, $0 + 1 < pages ? $0 + 1 : nil) }
+}
+extension Settings {
+  var sides: Sides {
+    if feed == 3 { return .hand }
+    return feed == 0 && get("Duplex").hasPrefix("Duplex") ? .auto : .one
+  }
+  /// Automatic two-sided printing works only through HPLIP; everything else goes back to `usual`.
+  mutating func choose(_ s: Sides, usual: Int?) {
+    if s == sides { return }
+    options["Duplex"] = s == .auto ? "DuplexNoTumble" : "None"
+    engine = s == .auto ? 1 : usual
+    if s == .hand { feed = 3 } else if s == .auto || feed == 3 { feed = 0 }
+  }
+  /// The top edge of the content lies on the long edge of the sheet.
+  var sideways: Bool { landscape }
+  var shortEdge: Bool { sides == .auto && get("Duplex") == "DuplexTumble" }
+}

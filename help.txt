@@ -1,0 +1,671 @@
+@colour|paintpalette
+ru|Цвет
+Выбирает, каким картриджем печатать.
+* Цветная: фото, картинки, цветные схемы. Работают оба картриджа.
+* Чёрно-белая: письма и документы. Основной текст идёт чёрным HP 45, цветной HP 78 почти не тратится.
+! В принтере должны стоять оба картриджа, даже если печать чёрно-белая.
+en|Colour
+Chooses which cartridge does the work.
+* Colour: photos, pictures, coloured charts. Both cartridges are used.
+* Black and white: letters and documents. Text uses the black HP 45, the colour HP 78 is barely used.
+! Both cartridges must be installed even for black and white.
+uk|Колір
+Вибирає, яким картриджем друкувати.
+* Кольоровий: фото, малюнки, кольорові схеми. Працюють обидва картриджі.
+* Чорно-білий: листи й документи. Основний текст друкує чорний HP 45, кольоровий HP 78 майже не витрачається.
+! У принтері мають стояти обидва картриджі, навіть якщо друк чорно-білий.
+de|Farbe
+Legt fest, welche Patrone arbeitet.
+* Farbe: Fotos, Bilder, farbige Grafiken. Beide Patronen werden benutzt.
+* Schwarzweiß: Briefe und Dokumente. Text druckt die schwarze HP 45, die farbige HP 78 wird kaum gebraucht.
+! Beide Patronen müssen eingesetzt sein, auch für Schwarzweiß.
+@profile|slider.horizontal.3
+ru|Профиль
+Готовый набор настроек. Одним выбором меняет качество, цвет и тип бумаги.
+* Экономичный: черновики, меньше чернил.
+* Документы: обычная печать на каждый день.
+* Чёткий чёрный текст: письма и формы.
+* Фото: глянцевая фотобумага.
++ Свой набор можно сохранить под именем в «Мои профили».
+en|Profile
+A ready set of options. One choice changes quality, colour and paper type.
+* Economy: drafts, less ink.
+* Documents: everyday printing.
+* Black text: letters and forms.
+* Photos: glossy photo paper.
++ Save your own set under a name in “My profiles”.
+uk|Профіль
+Готовий набір налаштувань. Одним вибором змінює якість, колір і тип паперу.
+* Економний: чернетки, менше чорнила.
+* Документи: звичайний друк на щодень.
+* Чіткий чорний текст: листи й форми.
+* Фото: глянцевий фотопапір.
++ Свій набір можна зберегти під назвою в «Мої профілі».
+de|Profil
+Ein fertiger Satz Einstellungen. Eine Wahl ändert Qualität, Farbe und Papiertyp.
+* Sparmodus: Entwürfe, weniger Tinte.
+* Dokumente: Druck für jeden Tag.
+* Schwarztext: Briefe und Formulare.
+* Fotos: glänzendes Fotopapier.
++ Eigene Einstellungen lassen sich unter „Meine Profile“ speichern.
+@pages|doc.on.doc
+ru|Какие страницы печатать
+Пустое поле означает весь документ.
+* 1-3: страницы с первой по третью.
+* 1-3, 5: первые три и пятая.
+* Нечётные или чётные: каждая вторая страница.
+* Обратный порядок: последняя страница выходит первой.
+en|Which pages to print
+An empty field means the whole document.
+* 1-3: pages one to three.
+* 1-3, 5: the first three and the fifth.
+* Odd or even: every second page.
+* Reverse: the last page comes out first.
+uk|Які сторінки друкувати
+Порожнє поле означає весь документ.
+* 1-3: сторінки з першої до третьої.
+* 1-3, 5: перші три та п’ята.
+* Непарні або парні: кожна друга сторінка.
+* Зворотний порядок: остання сторінка виходить першою.
+de|Welche Seiten gedruckt werden
+Ein leeres Feld bedeutet das ganze Dokument.
+* 1-3: Seite eins bis drei.
+* 1-3, 5: die ersten drei und die fünfte.
+* Ungerade oder gerade: jede zweite Seite.
+* Rückwärts: die letzte Seite kommt zuerst.
+@sides|rectangle.portrait.on.rectangle.portrait
+ru|Одна или две стороны
+Две стороны экономят половину бумаги.
+* С одной стороны: каждая страница на своём листе.
+* Автоматически: принтер сам переворачивает лист. Он выйдет наполовину, подсохнет и втянется обратно, не вынимайте его.
+* Вручную: приложение печатает одну сторону и ждёт, пока вы перевернёте лист.
++ Если страниц нечётное число, оборот последнего листа останется пустым.
+! Автоматически можно печатать только на A4 и Letter, обычная бумага 60–90 г/м². Нужен задний модуль.
+en|One or two sides
+Two sides save half the paper.
+* One side: every page on its own sheet.
+* Automatic: the printer turns the sheet. It comes out halfway, dries and is pulled back in, so leave it alone.
+* By hand: the app prints one side and waits until you turn the sheet over.
++ With an odd number of pages the back of the last sheet stays blank.
+! Automatic works only on A4 and Letter, plain paper 60–90 g/m². The rear module is required.
+uk|Один чи два боки
+Два боки заощаджують половину паперу.
+* З одного боку: кожна сторінка на своєму аркуші.
+* Автоматично: принтер сам перевертає аркуш. Він вийде наполовину, підсохне й затягнеться назад, не виймайте його.
+* Вручну: застосунок друкує один бік і чекає, доки ви перевернете аркуш.
++ Якщо сторінок непарна кількість, зворот останнього аркуша залишиться порожнім.
+! Автоматично можна друкувати лише на A4 і Letter, звичайний папір 60–90 г/м². Потрібен задній модуль.
+de|Eine oder zwei Seiten
+Beidseitig spart die Hälfte des Papiers.
+* Einseitig: jede Seite auf einem eigenen Blatt.
+* Automatisch: der Drucker wendet das Blatt. Es kommt halb heraus, trocknet und wird wieder eingezogen, also nicht anfassen.
+* Von Hand: die App druckt eine Seite und wartet, bis Sie das Blatt gewendet haben.
++ Bei ungerader Seitenzahl bleibt die letzte Rückseite leer.
+! Automatisch geht nur mit A4 und Letter, Normalpapier 60–90 g/m². Das hintere Modul ist nötig.
+@edge|book
+ru|Как переворачивать лист
+От этого зависит, не окажется ли оборот вверх ногами.
+* Как книга: листаете вбок. Для писем и документов.
+* Как календарь: листаете вверх. Для блокнотов со скрепкой сверху.
++ Нажмите на лист в предпросмотре: он перевернётся так же, как настоящий.
+en|How the sheet turns
+This decides whether the back ends up upside down.
+* Like a book: you turn sideways. For letters and documents.
+* Like a calendar: you turn upwards. For pads bound at the top.
++ Click the sheet in the preview: it turns just like the real one.
+uk|Як перевертати аркуш
+Від цього залежить, чи не опиниться зворот догори дриґом.
+* Як книга: гортаєте вбік. Для листів і документів.
+* Як календар: гортаєте вгору. Для блокнотів зі скріпкою зверху.
++ Натисніть на аркуш у перегляді: він перевернеться так само, як справжній.
+de|Wie das Blatt gewendet wird
+Davon hängt ab, ob die Rückseite auf dem Kopf steht.
+* Wie ein Buch: seitlich blättern. Für Briefe und Dokumente.
+* Wie ein Kalender: nach oben blättern. Für oben gebundene Blöcke.
++ Klicken Sie in der Vorschau auf das Blatt: Es wendet sich wie das echte.
+@feed|tray.and.arrow.down
+ru|Подача листов
+Как листы попадают в принтер.
+* Пакет: весь документ сразу. Подходит почти всегда.
+* По одной странице: следующая страница уходит, когда вышла предыдущая. Помогает, если принтер захватывает по два листа.
+* Ручная подача: приложение просит положить каждый лист и ждёт кнопки «Продолжить».
++ В нижний лоток входит до 150 обычных листов, печатной стороной вниз.
+en|Feeding the sheets
+How the sheets get into the printer.
+* Batch: the whole document at once. Right almost every time.
+* One by one: the next page leaves when the previous one is out. Helps when two sheets are picked up together.
+* Manual feed: the app asks for each sheet and waits for “Continue”.
++ The IN tray holds up to 150 plain sheets, print side down.
+uk|Подавання аркушів
+Як аркуші потрапляють у принтер.
+* Пакет: увесь документ одразу. Підходить майже завжди.
+* По сторінці: наступна сторінка йде, коли вийшла попередня. Допомагає, якщо принтер захоплює по два аркуші.
+* Ручне подавання: застосунок просить покласти кожен аркуш і чекає кнопки «Продовжити».
++ У нижній лоток вміщається до 150 звичайних аркушів, боком для друку вниз.
+de|Papiereinzug
+Wie die Blätter in den Drucker kommen.
+* Stapel: das ganze Dokument auf einmal. Passt fast immer.
+* Einzeln: die nächste Seite folgt, wenn die vorige heraus ist. Hilft, wenn zwei Blätter zugleich eingezogen werden.
+* Manueller Einzug: die App bittet um jedes Blatt und wartet auf „Weiter“.
++ Das IN-Fach fasst bis zu 150 normale Blätter, Druckseite nach unten.
+@size|doc
+ru|Размер бумаги
+Должен совпадать с листом в лотке. Иначе текст обрежется или сдвинется.
+* A4: обычный лист в Европе, 210 × 297 мм.
+* A5: половина A4. A6: открытка.
+* Letter: лист в США, чуть шире и короче A4.
+* DL, C6: конверты. Удобнее печатать их из раздела «Конверты».
+en|Paper size
+Must match the sheet in the tray. Otherwise text is cut off or shifted.
+* A4: the usual sheet in Europe, 210 × 297 mm.
+* A5: half of A4. A6: a postcard.
+* Letter: the US sheet, slightly wider and shorter than A4.
+* DL, C6: envelopes. The “Envelopes” section makes them easier.
+uk|Розмір паперу
+Має збігатися з аркушем у лотку. Інакше текст обріжеться або зсунеться.
+* A4: звичайний аркуш у Європі, 210 × 297 мм.
+* A5: половина A4. A6: листівка.
+* Letter: аркуш у США, трохи ширший і коротший за A4.
+* DL, C6: конверти. Зручніше друкувати їх із розділу «Конверти».
+de|Papierformat
+Muss zum Blatt im Fach passen. Sonst wird Text abgeschnitten oder verschoben.
+* A4: das übliche Blatt in Europa, 210 × 297 mm.
+* A5: halbes A4. A6: eine Postkarte.
+* Letter: das US-Blatt, etwas breiter und kürzer als A4.
+* DL, C6: Umschläge. Einfacher geht es im Bereich „Umschläge“.
+@media|newspaper
+ru|Тип бумаги
+По нему принтер решает, сколько чернил лить и как быстро двигать лист.
+* Обычная: офисная бумага, письма, документы. Если не уверены, выберите её.
+* Плотная писчая (Bond): бумага с фактурой, бланки.
+* Улучшенная (Premium): гладкая бумага для струйной печати.
+* Глянцевая фотобумага: фотографии. До 20 листов в лотке, печатной стороной вниз.
+* Прозрачная плёнка: для проектора, только плёнка для струйных принтеров.
+! На обычной бумаге с настройкой «Глянцевая» чернил будет слишком много: лист промокнет.
+en|Paper type
+Tells the printer how much ink to use and how fast to move the sheet.
+* Plain: office paper, letters, documents. Choose this if unsure.
+* Bond: textured writing paper, letterheads.
+* Premium: smooth inkjet paper.
+* Glossy photo paper: photographs. Up to 20 sheets in the tray, print side down.
+* Transparency: projector film, inkjet film only.
+! The “Glossy” setting on plain paper uses far too much ink and soaks the sheet.
+uk|Тип паперу
+За ним принтер вирішує, скільки чорнила лити і як швидко рухати аркуш.
+* Звичайний: офісний папір, листи, документи. Якщо не впевнені, вибирайте його.
+* Щільний писальний (Bond): папір із фактурою, бланки.
+* Поліпшений (Premium): гладкий папір для струминного друку.
+* Глянцевий фотопапір: фотографії. До 20 аркушів у лотку, боком для друку вниз.
+* Прозора плівка: для проєктора, лише плівка для струминних принтерів.
+! На звичайному папері з налаштуванням «Глянцевий» чорнила буде забагато: аркуш промокне.
+de|Papiertyp
+Danach richtet der Drucker Tintenmenge und Geschwindigkeit.
+* Normalpapier: Büropapier, Briefe, Dokumente. Im Zweifel dieses wählen.
+* Briefpapier (Bond): strukturiertes Papier, Briefbögen.
+* Premium: glattes Tintenstrahlpapier.
+* Glänzendes Fotopapier: Fotos. Bis zu 20 Blatt im Fach, Druckseite nach unten.
+* Folie: für Projektoren, nur Tintenstrahlfolie.
+! „Glänzend“ auf Normalpapier bringt viel zu viel Tinte auf, das Blatt weicht durch.
+@weight|scalemass
+ru|Плотность бумаги
+Памятка: насколько бумага толстая. Число написано на пачке, принтеру оно не передаётся.
+* 60–90 г/м²: обычная бумага. Обычный лист для принтера весит 80 г/м².
+* 75–90 г/м²: конверты.
+* До 200 г/м²: карточки, по данным HP.
+! С двух сторон автоматически можно печатать только на бумаге 60–90 г/м².
+en|Paper weight
+A reminder of how thick the paper is. The number is on the pack and is not sent to the printer.
+* 60–90 g/m²: ordinary paper. A usual printer sheet is 80 g/m².
+* 75–90 g/m²: envelopes.
+* Up to 200 g/m²: cards, according to HP.
+! Automatic two-sided printing needs 60–90 g/m² paper.
+uk|Щільність паперу
+Пам’ятка: наскільки папір товстий. Число написане на пачці, принтеру воно не передається.
+* 60–90 г/м²: звичайний папір. Звичайний аркуш для принтера має 80 г/м².
+* 75–90 г/м²: конверти.
+* До 200 г/м²: картки, за даними HP.
+! З двох боків автоматично можна друкувати лише на папері 60–90 г/м².
+de|Papiergewicht
+Eine Notiz, wie dick das Papier ist. Die Zahl steht auf der Packung und geht nicht an den Drucker.
+* 60–90 g/m²: normales Papier. Üblich sind 80 g/m².
+* 75–90 g/m²: Umschläge.
+* Bis 200 g/m²: Karten, laut HP.
+! Automatisch beidseitig geht nur mit 60–90 g/m².
+@place|arrow.up.left.and.arrow.down.right
+ru|Положение на листе
+Как страница ложится на бумагу.
+* Альбомная: содержимое поворачивается боком. Для широких таблиц.
+* Автоповорот: широкие страницы и фото поворачиваются сами.
+* Вписать в лист: страница уменьшается или увеличивается до печатной области.
+! Без «Вписать» сохраняется точный размер, но края за печатной областью пропадут.
+en|Position on the sheet
+How the page sits on the paper.
+* Landscape: the content is turned sideways. For wide tables.
+* Auto rotate: wide pages and photos turn by themselves.
+* Fit: the page is scaled to the printable area.
+! Without “Fit” the size is exact, but anything outside the printable area is lost.
+uk|Розташування на аркуші
+Як сторінка лягає на папір.
+* Альбомна: вміст повертається боком. Для широких таблиць.
+* Автоповорот: широкі сторінки й фото повертаються самі.
+* Вмістити на аркуші: сторінка зменшується або збільшується до області друку.
+! Без «Вмістити» зберігається точний розмір, але краї поза областю друку зникнуть.
+de|Lage auf dem Blatt
+Wie die Seite auf dem Papier liegt.
+* Querformat: der Inhalt wird gedreht. Für breite Tabellen.
+* Automatisch drehen: breite Seiten und Fotos drehen sich selbst.
+* Einpassen: die Seite wird auf den Druckbereich skaliert.
+! Ohne „Einpassen“ stimmt die Größe genau, aber Ränder außerhalb des Druckbereichs fehlen.
+@nup|square.grid.2x2
+ru|Страниц на листе
+Несколько страниц документа уменьшаются и печатаются на одной стороне листа.
+* 1: обычная печать.
+* 2: читается нормально, экономит половину бумаги.
+* 4 и больше: только для просмотра или шпаргалок.
+en|Pages per sheet
+Several document pages are reduced and printed on one side of a sheet.
+* 1: normal printing.
+* 2: still easy to read, saves half the paper.
+* 4 and more: for overviews and notes only.
+uk|Сторінок на аркуші
+Кілька сторінок документа зменшуються й друкуються на одному боці аркуша.
+* 1: звичайний друк.
+* 2: читається нормально, заощаджує половину паперу.
+* 4 і більше: лише для перегляду чи нотаток.
+de|Seiten pro Blatt
+Mehrere Seiten werden verkleinert auf eine Blattseite gedruckt.
+* 1: normaler Druck.
+* 2: gut lesbar, spart die Hälfte des Papiers.
+* 4 und mehr: nur für Übersichten und Notizen.
+@photo|photo
+ru|Рамка фото
+Печатает снимок точного размера, чтобы вырезать его и вставить в рамку или альбом.
+* 10 × 15 см: самый частый размер фото.
+* Свой размер: ширина и высота в сантиметрах.
++ Ниже видно, хватает ли точек на дюйм. Меньше 150 dpi выглядит размыто.
+en|Photo box
+Prints a picture at an exact size, ready to cut out for a frame or an album.
+* 10 × 15 cm: the most common photo size.
+* Custom size: width and height in centimetres.
++ The line below shows whether there are enough dots per inch. Below 150 dpi looks soft.
+uk|Рамка фото
+Друкує знімок точного розміру, щоб вирізати його й вставити в рамку чи альбом.
+* 10 × 15 см: найчастіший розмір фото.
+* Власний розмір: ширина й висота в сантиметрах.
++ Нижче видно, чи вистачає точок на дюйм. Менше 150 dpi виглядає розмито.
+de|Fotoformat
+Druckt ein Bild in genauer Größe zum Ausschneiden für Rahmen oder Album.
+* 10 × 15 cm: das häufigste Fotoformat.
+* Eigene Größe: Breite und Höhe in Zentimetern.
++ Darunter steht, ob die Auflösung reicht. Unter 150 dpi wirkt das Bild unscharf.
+@margins|squareshape.dashed.squareshape
+ru|Поля и масштаб
+Поля добавляют пустое место по краям. Масштаб меняет размер содержимого.
++ Если лист пойдёт в папку, хватит полей 15–20 мм.
+! Печатать до самого края этот принтер не умеет: часть листа всегда остаётся белой.
+en|Margins and scale
+Margins add empty space at the edges. Scale changes the size of the content.
++ For a ring binder, 15–20 mm is enough.
+! This printer cannot print to the very edge: a border always stays white.
+uk|Поля й масштаб
+Поля додають порожнє місце по краях. Масштаб змінює розмір вмісту.
++ Якщо аркуш піде в папку, вистачить полів 15–20 мм.
+! Друкувати до самого краю цей принтер не вміє: частина аркуша завжди лишається білою.
+de|Ränder und Größe
+Ränder schaffen Platz an den Kanten. Die Größe skaliert den Inhalt.
++ Für einen Ordner reichen 15–20 mm.
+! Randlos kann dieser Drucker nicht: Ein weißer Rand bleibt immer.
+@quality|sparkles
+ru|Качество
+Баланс между скоростью и чёткостью.
+* Черновик: быстро и бледнее. Для проверки.
+* Обычное: письма и документы.
+* Высокое: фото и мелкий текст. Печатает заметно дольше.
++ Если на обычном качестве видны полосы, попробуйте высокое.
+en|Quality
+A balance between speed and sharpness.
+* Draft: fast and paler. For checking.
+* Standard: letters and documents.
+* High: photos and small type. Takes noticeably longer.
++ If you see bands at Standard, try High.
+uk|Якість
+Баланс між швидкістю та чіткістю.
+* Чернетка: швидко й блідіше. Для перевірки.
+* Звичайна: листи й документи.
+* Висока: фото й дрібний текст. Друкує помітно довше.
++ Якщо на звичайній якості видно смуги, спробуйте високу.
+de|Qualität
+Ein Ausgleich zwischen Tempo und Schärfe.
+* Entwurf: schnell und blasser. Zum Prüfen.
+* Normal: Briefe und Dokumente.
+* Hoch: Fotos und kleine Schrift. Dauert deutlich länger.
++ Bei Streifen in Normal hilft oft Hoch.
+@resolution|viewfinder
+ru|Разрешение
+Число точек на дюйм. Обычно его выбирает «Качество».
+* Автоматически: оставьте так в обычной печати.
+* 300 dpi: достаточно для текста.
+* 600 dpi: тонкие линии, медленнее и больше данных.
+! Своё значение отключает готовые уровни качества.
+en|Resolution
+Dots per inch. “Quality” normally chooses it for you.
+* Automatic: leave it here for everyday printing.
+* 300 dpi: enough for text.
+* 600 dpi: fine lines, slower and more data.
+! Choosing a value yourself switches the quality levels off.
+uk|Роздільність
+Кількість точок на дюйм. Зазвичай її вибирає «Якість».
+* Автоматично: залишайте так для звичайного друку.
+* 300 dpi: достатньо для тексту.
+* 600 dpi: тонкі лінії, повільніше й більше даних.
+! Власне значення вимикає готові рівні якості.
+de|Auflösung
+Punkte pro Zoll. Normalerweise wählt sie die „Qualität“.
+* Automatisch: für den Alltag so lassen.
+* 300 dpi: reicht für Text.
+* 600 dpi: feine Linien, langsamer und mehr Daten.
+! Ein eigener Wert schaltet die Qualitätsstufen ab.
+@content|text.below.photo
+ru|Что на странице
+Подсказывает драйверу, что важнее: чёткие края или плавные переходы.
+* Текст: самые чёткие буквы.
+* Текст и графика: обычные документы.
+* Фотография: плавные цвета.
+* Графика и чертёж: ровные заливки и тонкие линии.
+en|What is on the page
+Tells the driver what matters more: sharp edges or smooth tones.
+* Text: the sharpest letters.
+* Text and graphics: ordinary documents.
+* Photograph: smooth colours.
+* Graphics and line art: even fills and thin lines.
+uk|Що на сторінці
+Підказує драйверу, що важливіше: чіткі краї чи плавні переходи.
+* Текст: найчіткіші літери.
+* Текст і графіка: звичайні документи.
+* Фотографія: плавні кольори.
+* Графіка й креслення: рівні заливки та тонкі лінії.
+de|Was auf der Seite ist
+Sagt dem Treiber, was zählt: scharfe Kanten oder weiche Übergänge.
+* Text: die schärfsten Buchstaben.
+* Text und Grafik: normale Dokumente.
+* Foto: weiche Farben.
+* Grafik und Zeichnung: gleichmäßige Flächen und feine Linien.
+@tone|circle.lefthalf.filled
+ru|Яркость, контраст, насыщенность
+Тонкая настройка картинки. 100 % означает «без изменений».
+* Плотность: сколько чернил ложится на бумагу.
+* Яркость: темнее или светлее.
+* Контраст: разница между светлым и тёмным.
+* Насыщенность: сила цвета, 0 % даёт серое изображение.
++ Меняйте по одному параметру и шагами по 10 %.
+! Большая плотность сильно тратит чернила и мочит бумагу.
+en|Brightness, contrast, saturation
+Fine tuning of the picture. 100% means “unchanged”.
+* Density: how much ink goes on the paper.
+* Brightness: darker or lighter.
+* Contrast: the difference between light and dark.
+* Saturation: strength of colour, 0% gives grey.
++ Change one value at a time, in steps of 10%.
+! High density uses a lot of ink and soaks the paper.
+uk|Яскравість, контраст, насиченість
+Тонке налаштування зображення. 100 % означає «без змін».
+* Щільність: скільки чорнила лягає на папір.
+* Яскравість: темніше чи світліше.
+* Контраст: різниця між світлим і темним.
+* Насиченість: сила кольору, 0 % дає сіре зображення.
++ Змінюйте по одному параметру й кроками по 10 %.
+! Велика щільність сильно витрачає чорнило й мочить папір.
+de|Helligkeit, Kontrast, Sättigung
+Feineinstellung des Bildes. 100 % heißt „unverändert“.
+* Dichte: wie viel Tinte aufs Papier kommt.
+* Helligkeit: dunkler oder heller.
+* Kontrast: Unterschied zwischen hell und dunkel.
+* Sättigung: Farbstärke, 0 % ergibt Grau.
++ Immer nur einen Wert ändern, in Schritten von 10 %.
+! Hohe Dichte braucht viel Tinte und weicht das Papier auf.
+@correction|eyedropper.halffull
+ru|Коррекция цвета
+Как драйвер переводит цвета экрана в чернила.
+* По умолчанию: подходит почти всегда.
+* Точная: цвета ближе к оригиналу.
+* Яркие цвета: сочнее, для открыток и плакатов.
+* Остальные варианты: для проверки и настройки, в обычной печати не нужны.
+en|Colour correction
+How the driver turns screen colours into ink.
+* Default: right almost every time.
+* High accuracy: colours closer to the original.
+* Bright colours: stronger, for cards and posters.
+* The other options: for testing and calibration, not needed every day.
+uk|Корекція кольору
+Як драйвер перетворює кольори екрана на чорнило.
+* Типово: підходить майже завжди.
+* Точна: кольори ближчі до оригіналу.
+* Яскраві кольори: соковитіше, для листівок і плакатів.
+* Інші варіанти: для перевірки й налаштування, у звичайному друці не потрібні.
+de|Farbkorrektur
+Wie der Treiber Bildschirmfarben in Tinte umsetzt.
+* Standard: passt fast immer.
+* Hohe Genauigkeit: Farben näher am Original.
+* Kräftige Farben: für Karten und Plakate.
+* Die übrigen Werte: für Tests und Abgleich, im Alltag unnötig.
+@driver|cpu
+ru|Драйвер
+Программа, которая переводит страницу на язык принтера.
+* Gutenprint: для ежедневной печати. Все размеры, фото, конверты, много настроек.
+* HPLIP: умеет автоматически печатать с двух сторон. Только A4 и Letter.
++ Когда вы выбираете «Автоматически» в разделе «Стороны», приложение само переключается на HPLIP.
+en|Driver
+The software that translates the page for the printer.
+* Gutenprint: for everyday printing. All sizes, photos, envelopes, many options.
+* HPLIP: can print two sides automatically. A4 and Letter only.
++ Choosing “Automatic” under “Sides” switches to HPLIP by itself.
+uk|Драйвер
+Програма, яка перекладає сторінку мовою принтера.
+* Gutenprint: для щоденного друку. Усі розміри, фото, конверти, багато налаштувань.
+* HPLIP: уміє автоматично друкувати з двох боків. Лише A4 і Letter.
++ Коли ви вибираєте «Автоматично» в розділі «Боки», застосунок сам перемикається на HPLIP.
+de|Treiber
+Die Software, die die Seite für den Drucker übersetzt.
+* Gutenprint: für den Alltag. Alle Formate, Fotos, Umschläge, viele Optionen.
+* HPLIP: druckt automatisch beidseitig. Nur A4 und Letter.
++ „Automatisch“ unter „Seiten des Blatts“ schaltet von selbst auf HPLIP um.
+@envsize|envelope
+ru|Какой у меня конверт
+Приложите линейку или сложенный лист A4.
+* DL, 110 × 220 мм: длинный. A4, сложенный втрое. Самый частый для официальных писем.
+* C6, 114 × 162 мм: маленький. A4, сложенный вчетверо, или открытка A6.
+* C5, 162 × 229 мм: средний. A4, сложенный пополам.
+* No. 10, 105 × 241 мм: американский.
+! Не печатайте на конвертах с окном, застёжкой или глянцем: так пишет HP.
+en|Which envelope do I have
+Use a ruler or a folded A4 sheet.
+* DL, 110 × 220 mm: the long one. A4 folded in three. Most common for official letters.
+* C6, 114 × 162 mm: the small one. A4 folded in four, or an A6 card.
+* C5, 162 × 229 mm: the medium one. A4 folded once.
+* No. 10, 105 × 241 mm: American.
+! Do not print on envelopes with windows, clasps or gloss, says HP.
+uk|Який у мене конверт
+Прикладіть лінійку або складений аркуш A4.
+* DL, 110 × 220 мм: довгий. A4, складений утричі. Найчастіший для офіційних листів.
+* C6, 114 × 162 мм: маленький. A4, складений учетверо, або листівка A6.
+* C5, 162 × 229 мм: середній. A4, складений навпіл.
+* No. 10, 105 × 241 мм: американський.
+! Не друкуйте на конвертах із вікном, застібкою або глянцем: так пише HP.
+de|Welchen Umschlag habe ich
+Mit Lineal oder gefaltetem A4-Blatt prüfen.
+* DL, 110 × 220 mm: der lange. A4 zweimal gefaltet. Am häufigsten für Behördenbriefe.
+* C6, 114 × 162 mm: der kleine. A4 auf ein Viertel gefaltet oder A6-Karte.
+* C5, 162 × 229 mm: der mittlere. A4 einmal gefaltet.
+* No. 10, 105 × 241 mm: amerikanisch.
+! Laut HP keine Umschläge mit Fenster, Klammer oder Glanz bedrucken.
+@post|globe.europe.africa
+ru|Правила почты
+Определяют, где стоят адреса и марка.
+* Германия: отправитель слева вверху, получатель справа внизу. Место марки 74 × 40 мм и полоса для сортировки остаются чистыми.
+* Россия: подписи «От кого» и «Кому», индекс в отдельных клетках, кодовый штамп по ГОСТ Р 51506-99.
+* Просто: адреса без почтовых отметок, для открыток и подарков.
++ За границу пишите город и страну латиницей или на языке страны назначения.
+en|Postal rules
+They decide where the addresses and the stamp go.
+* Germany: sender top left, recipient bottom right. The stamp area of 74 × 40 mm and the sorting strip stay clear.
+* Russia: captions for sender and recipient, separate postcode boxes and the code stamp of GOST R 51506-99.
+* Simple: addresses without postal marks, for cards and gifts.
++ For mail abroad write the city and country in Latin letters or in the language of the destination.
+uk|Правила пошти
+Визначають, де стоять адреси й марка.
+* Німеччина: відправник ліворуч угорі, одержувач праворуч унизу. Місце марки 74 × 40 мм і смуга для сортування лишаються чистими.
+* Росія: підписи «От кого» та «Кому», індекс в окремих клітинках, кодовий штамп за ГОСТ Р 51506-99.
+* Просто: адреси без поштових позначок, для листівок і подарунків.
++ За кордон пишіть місто й країну латиницею або мовою країни призначення.
+de|Postregeln
+Sie legen fest, wo Anschriften und Marke stehen.
+* Deutschland: Absender oben links, Empfänger unten rechts. Das Markenfeld von 74 × 40 mm und die Codierzone bleiben frei.
+* Russland: Beschriftung für Absender und Empfänger, eigene Felder für die Postleitzahl, Code nach GOST R 51506-99.
+* Einfach: Anschriften ohne Postzeichen, für Karten und Geschenke.
++ Ins Ausland Ort und Land in lateinischer Schrift oder in der Sprache des Ziellands schreiben.
+@series|person.3
+ru|Несколько получателей
+Одинаковые конверты с разными адресами, до 15 штук.
+* Щель: приложение просит вставлять конверты по одному и показывает, чей сейчас.
+* Лоток: конверты лежат стопкой и печатаются подряд.
++ Получателей берут из адресной книги. Сначала сохраните их туда.
+en|Several recipients
+The same envelope with different addresses, up to 15.
+* Slot: the app asks for one envelope at a time and shows whose it is.
+* Tray: the envelopes lie in a stack and print one after another.
++ Recipients come from the address book. Save them there first.
+uk|Кілька одержувачів
+Однакові конверти з різними адресами, до 15 штук.
+* Щілина: застосунок просить вставляти конверти по одному й показує, чий зараз.
+* Лоток: конверти лежать стосом і друкуються поспіль.
++ Одержувачів беруть з адресної книги. Спершу збережіть їх туди.
+de|Mehrere Empfänger
+Gleiche Umschläge mit verschiedenen Anschriften, bis zu 15.
+* Schlitz: die App bittet um einen Umschlag nach dem anderen und zeigt, für wen er ist.
+* Fach: die Umschläge liegen als Stapel und werden nacheinander gedruckt.
++ Empfänger kommen aus dem Adressbuch. Dort zuerst speichern.
+@decor|photo.on.rectangle.angled
+ru|Рисунок на конверте
+Выберите готовый рисунок или загрузите свой, можно просто перетащить файл.
+* Как картинка: рядом с адресом, на свободном месте.
+* Как фон: бледно по всему конверту, вокруг адресов остаётся чистое поле.
++ Картинку можно двигать мышью прямо на конверте.
+! Место марки и полоса для сортировки не закрываются, чтобы письмо не вернулось.
+en|Picture on the envelope
+Choose a ready picture or load your own, or simply drop a file.
+* As picture: next to the address, in the free space.
+* As background: pale over the whole envelope, with clear space around the addresses.
++ Move the picture with the mouse right on the envelope.
+! The stamp area and the sorting strip are never covered, so the letter is not returned.
+uk|Малюнок на конверті
+Виберіть готовий малюнок або завантажте свій, можна просто перетягнути файл.
+* Як картинка: поруч з адресою, на вільному місці.
+* Як тло: блідо по всьому конверту, навколо адрес лишається чисте поле.
++ Картинку можна рухати мишею просто на конверті.
+! Місце марки та смуга для сортування не закриваються, щоб лист не повернувся.
+de|Bild auf dem Umschlag
+Ein fertiges Bild wählen oder ein eigenes laden, auch per Ziehen.
+* Als Bild: neben der Anschrift, im freien Bereich.
+* Als Hintergrund: blass über den ganzen Umschlag, um die Anschriften bleibt Platz.
++ Das Bild lässt sich direkt auf dem Umschlag verschieben.
+! Markenfeld und Codierzone werden nie verdeckt, damit der Brief ankommt.
+@tray|arrow.down.to.line
+ru|Куда вставлять конверт
+Клапан всегда слева и смотрит вверх.
+* Щель: для одного конверта. Она в выходном лотке, лоток опущен. Протолкните конверт до упора.
+* Лоток: стопка до 15 конвертов. Уберите бумагу и придвиньте направляющие.
++ Нажмите «Показать, как вставить»: анимация покажет каждый шаг.
+! Перед первым конвертом проверьте положение на листе бумаги того же размера.
+en|Where the envelope goes
+The flap is always on the left and faces up.
+* Slot: for one envelope. It is in the OUT tray, with the tray down. Push until it stops.
+* Tray: a stack of up to 15. Take the paper out and move the guides close.
++ Click “Show how to load it”: the animation shows every step.
+! Before the first envelope, check the position on plain paper cut to the same size.
+uk|Куди вставляти конверт
+Клапан завжди ліворуч і дивиться вгору.
+* Щілина: для одного конверта. Вона у вихідному лотку, лоток опущений. Проштовхніть конверт до упору.
+* Лоток: стос до 15 конвертів. Приберіть папір і присуньте напрямні.
++ Натисніть «Показати, як вставити»: анімація покаже кожен крок.
+! Перед першим конвертом перевірте положення на аркуші паперу такого самого розміру.
+de|Wohin mit dem Umschlag
+Die Klappe liegt immer links und zeigt nach oben.
+* Schlitz: für einen Umschlag. Er ist im OUT-Fach, das Fach ist unten. Bis zum Anschlag einschieben.
+* Fach: ein Stapel bis 15 Stück. Papier herausnehmen und Führungen anlegen.
++ „Einlegen zeigen“ führt jeden Schritt als Animation vor.
+! Vor dem ersten Umschlag die Lage auf gleich großem Papier prüfen.
+@style|doc.richtext
+ru|Оформление письма
+Где стоят адреса, дата и тема.
+* DIN 5008 B: немецкий стандарт, подходит всегда. Адрес виден в окне конверта DL.
+* DIN 5008 A: то же, но адрес выше и больше места для текста.
+* Современное: крупное имя и линия сверху.
+* Классическое: отправитель слева, получатель справа.
+* Личное: только дата и текст, для друзей и семьи.
++ Для ведомств в Германии оставьте DIN 5008 B.
+en|Letter layout
+Where the addresses, the date and the subject go.
+* DIN 5008 B: the German standard, always right. The address shows in the window of a DL envelope.
+* DIN 5008 A: the same, with the address higher and more room for text.
+* Modern: a large name and a line at the top.
+* Classic: sender on the left, recipient on the right.
+* Personal: only date and text, for friends and family.
++ For German authorities keep DIN 5008 B.
+uk|Оформлення листа
+Де стоять адреси, дата й тема.
+* DIN 5008 B: німецький стандарт, підходить завжди. Адресу видно у вікні конверта DL.
+* DIN 5008 A: те саме, але адреса вище й більше місця для тексту.
+* Сучасне: велике ім’я та лінія вгорі.
+* Класичне: відправник ліворуч, одержувач праворуч.
+* Особисте: лише дата й текст, для друзів і родини.
++ Для установ у Німеччині залишайте DIN 5008 B.
+de|Briefgestaltung
+Wo Anschriften, Datum und Betreff stehen.
+* DIN 5008 B: der deutsche Standard, passt immer. Die Anschrift steht im Fenster des DL-Umschlags.
+* DIN 5008 A: wie B, aber mit höherer Anschrift und mehr Platz für Text.
+* Modern: großer Name und Linie oben.
+* Klassisch: Absender links, Empfänger rechts.
+* Persönlich: nur Datum und Text, für Freunde und Familie.
++ Für Behörden bei DIN 5008 B bleiben.
+@form|pencil.line
+ru|Бланк для ручки
+Печатает письмо, которое можно дописать от руки.
+* Пустые поля становятся линиями.
+* Пустые адреса получают подписи «Absender» и «Empfänger» и строки под них.
+* «Пустое письмо» превращается в разлинованный лист.
++ Заполненные поля печатаются как обычно. Удобно внести свой адрес один раз и распечатать несколько бланков.
+en|Form to fill in by hand
+Prints a letter that you finish with a pen.
+* Open fields become lines.
+* Empty addresses get captions and lines to write on.
+* The “Empty letter” becomes a ruled sheet.
++ Fields you filled in print as usual. Enter your own address once and print several forms.
+uk|Бланк для ручки
+Друкує лист, який можна дописати від руки.
+* Порожні поля стають лініями.
+* Порожні адреси отримують підписи «Absender» і «Empfänger» та рядки під них.
+* «Порожній лист» перетворюється на розлінований аркуш.
++ Заповнені поля друкуються як зазвичай. Зручно внести свою адресу один раз і надрукувати кілька бланків.
+de|Vordruck für den Stift
+Druckt einen Brief, den Sie von Hand ergänzen.
+* Offene Felder werden zu Linien.
+* Leere Anschriften bekommen Beschriftung und Schreiblinien.
+* Der „Leere Brief“ wird zum linierten Blatt.
++ Ausgefüllte Felder werden normal gedruckt. Die eigene Anschrift einmal eintragen und mehrere Vordrucke drucken.
+@folds|rectangle.split.1x2
+ru|Метки сгиба
+Короткие чёрточки у левого края по DIN 5008.
+* Верхняя и нижняя: здесь сложите лист, чтобы он вошёл в конверт DL и адрес попал в окно.
+* Средняя, чуть длиннее: середина для дырокола.
+en|Fold marks
+Short lines at the left edge, following DIN 5008.
+* Top and bottom: fold here so that the sheet fits a DL envelope and the address shows in the window.
+* The middle one, slightly longer: the centre for a hole punch.
+uk|Позначки згину
+Короткі риски біля лівого краю за DIN 5008.
+* Верхня й нижня: тут складіть аркуш, щоб він увійшов у конверт DL, а адреса потрапила у вікно.
+* Середня, трохи довша: середина для діркопробивача.
+de|Faltmarken
+Kurze Striche am linken Rand nach DIN 5008.
+* Oben und unten: hier falten, dann passt das Blatt in DL und die Anschrift ins Fenster.
+* Die mittlere, etwas längere: Mitte für den Locher.

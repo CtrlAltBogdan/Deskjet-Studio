@@ -17,7 +17,7 @@ install_name_tool -id @executable_path/../Frameworks/libusb-1.0.0.dylib "$lib"
 codesign -fs - "$lib"
 cp "$USB/COPYING" "$R/LGPL.txt"
 cp COPYING "$R/GPL.txt"
-cp Clean.pdf NOTICE.txt capabilities.json Native/hp-deskjet_980c.ppd "$R/"
+cp Clean.pdf NOTICE.txt capabilities.json letters.json help.txt Native/hp-deskjet_980c.ppd "$R/"
 cp Native/hpcups/COPYING.hplip "$R/HPLIP-COPYING.txt"
 # Offline HPLIP helpers. Signed first: the bundle signature covers them.
 mkdir -p "$APP/Helpers"

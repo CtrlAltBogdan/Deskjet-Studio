@@ -6,6 +6,10 @@ import UniformTypeIdentifiers
 
 @main struct Test {
   static func main() throws {
+    Library.folder = URL(fileURLWithPath: ".")
+    Store.folder = FileManager.default.temporaryDirectory.appendingPathComponent("deskjet-test-\(UUID().uuidString)")
+    defer { try? FileManager.default.removeItem(at: Store.folder) }
+    if CommandLine.arguments.contains("letters") { return try writing() }
     let dev = Device("S:00808080800010002C110004EC2080041;")
     precondition(dev.code == 1000 && dev.pens[1]?.level == 78 && dev.pens[2]?.level == 65)
     precondition(Device("S:008080808000100E0;").code == 1014)
@@ -253,8 +257,8 @@ import UniformTypeIdentifiers
     for kind in Envelope.kinds {
       var e = Envelope()
       e.media = kind
-      e.recipient = "Name\nStreet 1\n00000 City"
-      e.sender = "Sender\nStreet 2"
+      e.to = .parse("Name\nStreet 1\n00000 City")
+      e.from = .parse("Sender\nStreet 2")
       for flip in [false, true] {
         e.flip = flip
         let page = try e.pdf().page(at: 0)!.bounds(for: .mediaBox).size

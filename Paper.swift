@@ -10,6 +10,8 @@ struct Block: Identifiable, Codable, Equatable {
   var photo: Data?
   // Optional so that drafts of earlier versions still open.
   var font: String?, rule: Bool?, role: Int?
+  /// Extra space between lines in points, for forms filled in by hand.
+  var lead: Double?
   var rect: CGRect { CGRect(x: x, y: y, width: w, height: h) }
   mutating func limit() {
     w = min(200, max(8, w))
@@ -55,7 +57,8 @@ struct Block: Identifiable, Codable, Equatable {
     }
     let style = NSMutableParagraphStyle()
     style.alignment = align == 1 ? .center : (align == 2 ? .right : .left)
-    style.lineSpacing = 2
+    style.lineSpacing = lead ?? 2
+    style.paragraphSpacing = (lead ?? 0) / 2
     let str = NSAttributedString(
       string: text,
       attributes: [
