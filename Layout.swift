@@ -11,6 +11,8 @@ struct Source: Identifiable {
     applied = Adjustments()
   var frameIndex = 0, frameCount = 1, format = ""
   var fixed = false
+  /// Test sheet of the app, replaced as soon as a document is opened.
+  var test = false
   var testName = "CMYK • 980C"
   var name: String { url?.lastPathComponent ?? testName }
   init(chart: PDFDocument, black: Bool = false) {

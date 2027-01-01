@@ -32,6 +32,7 @@ class Center: ObservableObject {
   let scans = Comparison()
   let draft = Draft()
   let desk = Desk()
+  let colour = ColourDesk()
   /// Loading guide: visible, and whether its button prints.
   @Published var guide = false
   /// All answers of the "?" marks in one window.
@@ -268,6 +269,14 @@ class Center: ObservableObject {
     UserDefaults.standard.set(try? JSONEncoder().encode(profiles), forKey: "profiles")
   }
   func add(_ urls: [URL]) {
+    // A document after a test sheet must not inherit the switched-off inks of the test.
+    if !urls.isEmpty, !files.isEmpty, files.allSatisfy(\.test) {
+      files = []
+      prefs = Settings()
+      prefs.options["PageSize"] = "A4"
+      prefs.preset(1)
+      profile = 1
+    }
     for url in urls {
       if files.contains(where: { $0.url == url }) {
         alert(t("Already open") + " · " + url.lastPathComponent, log: t("Already open"))
@@ -328,7 +337,8 @@ class Center: ObservableObject {
   }
   func test(_ black: Bool) {
     do {
-      let f = Source(chart: try chart(black), black: black)
+      var f = Source(chart: try chart(black), black: black)
+      f.test = true
       files = [f]
       range = ""
       parity = 0
@@ -338,6 +348,7 @@ class Center: ObservableObject {
       prefs = Settings()
       prefs.options["PageSize"] = size
       prefs.preset(profile)
+      prefs.raw = true
       section = 0
       render()
     } catch { alert(error.localizedDescription) }
@@ -346,6 +357,7 @@ class Center: ObservableObject {
     do {
       var item = Source(chart: try mono ? blackTarget() : myTarget())
       item.testName = mono ? "HP 45 · K" : "HP 78 · M + Y"
+      item.test = true
       files = [item]
       range = ""
       parity = 0
@@ -359,6 +371,7 @@ class Center: ObservableObject {
         prefs.options["StpCyanDensity"] = "0"
         prefs.options["StpBlackDensity"] = "0"
       }
+      prefs.raw = true
       section = 0
       render()
     } catch { alert(error.localizedDescription) }
@@ -369,7 +382,9 @@ class Center: ObservableObject {
       return
     }
     do {
-      files = [try Source(url)]
+      var sheet = try Source(url)
+      sheet.test = true
+      files = [sheet]
       range = ""
       parity = 0
       copies = 1
@@ -377,6 +392,7 @@ class Center: ObservableObject {
       prefs = Settings()
       prefs.options["PageSize"] = "A4"
       prefs.preset(6)
+      prefs.raw = true
       section = 0
       render()
     } catch { alert(error.localizedDescription) }
@@ -420,7 +436,7 @@ class Center: ObservableObject {
     }
     trace = [:]
     mark("PDF ready")
-    var opts = driver.valid(prefs.options)
+    var opts = prefs.output
     let title = files.count == 1 ? files[0].name : "Deskjet · \(files.count)"
     opts["PageSize"] = prefs.get("PageSize")
     opts["number-up"] = "1"

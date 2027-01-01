@@ -19,7 +19,8 @@ struct Ink {
       bitmapInfo: CGBitmapInfo(rawValue: 0), provider: p, decode: nil, shouldInterpolate: true,
       intent: .defaultIntent)
   }
-  static func decode(_ data: Data, picture: Bool = false) throws -> Ink {
+  /// `each` receives plane, row, byte column and the number of dots in that byte.
+  static func decode(_ data: Data, picture: Bool = false, each: ((Int, Int, Int, Int) -> Void)? = nil) throws -> Ink {
     let bad = Failure("Unknown raster")
     guard let start = data.range(of: Data("\u{1b}*r1A".utf8)), start.lowerBound < 1024 else {
       throw bad
@@ -103,6 +104,7 @@ struct Ink {
             let bits = bytes[j].nonzeroBitCount
             ink.dots[plane] += bits
             if picture { plot(decoded + j - pos, rows, bits) }
+            each?(plane, rows, decoded + j - pos, bits)
           }
           pos += n
           decoded += n
@@ -111,6 +113,7 @@ struct Ink {
           let bits = bytes[pos].nonzeroBitCount
           ink.dots[plane] += (257 - code) * bits
           if picture && bits > 0 { for j in 0..<(257 - code) { plot(decoded + j, rows, bits) } }
+          if let each, bits > 0 { for j in 0..<(257 - code) { each(plane, rows, decoded + j, bits) } }
           pos += 1
           decoded += 257 - code
         }
@@ -138,7 +141,7 @@ struct Ink {
       "-p", "/etc/cups/ppd/" + queueName + ".ppd", "-m", "printer/" + queueName, "-e", "-o",
       "print-scaling=none", "-o", "number-up=1",
     ]
-    for (key, value) in driver.valid(prefs.options) { args += ["-o", key + "=" + value] }
+    for (key, value) in prefs.output { args += ["-o", key + "=" + value] }
     proc.arguments = args + [input.path]
     proc.standardError = FileHandle.nullDevice
     proc.standardOutput = pipe

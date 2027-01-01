@@ -669,3 +669,36 @@ de|Faltmarken
 Kurze Striche am linken Rand nach DIN 5008.
 * Oben und unten: hier falten, dann passt das Blatt in DL und die Anschrift ins Fenster.
 * Die mittlere, etwas längere: Mitte für den Locher.
+@tone|camera.filters
+ru|Цвет по фото
+Подбирает количество каждой краски под ваш принтер, картридж и бумагу.
+* Насыщенность: сколько краски ложится на лист. 100 % это заводское значение.
+* Средние тона: светлые и средние оттенки. Самый плотный цвет не меняется.
+* Доля в сером: убирает цветной оттенок у серого.
++ После настройки напечатайте лист для проверки и снимите его. Второй снимок уточнит результат.
++ Поставили новый картридж или другую бумагу: настройте заново.
+! Забитые сопла настройкой не исправить. Сначала нужна чистка.
+en|Colour by photo
+Finds the amount of every ink for your printer, cartridge and paper.
+* Saturation: how much ink goes onto the sheet. 100 % is the factory value.
+* Middle tones: light and medium shades. The strongest colour stays the same.
+* Share in grey: removes a colour cast from grey.
++ After tuning, print the check sheet and take a photo of it. A second photo makes the result more exact.
++ With a new cartridge or another paper, tune again.
+! A setting cannot repair clogged nozzles. Clean them first.
+uk|Колір за фото
+Добирає кількість кожної фарби під ваш принтер, картридж і папір.
+* Насиченість: скільки фарби лягає на аркуш. 100 % це заводське значення.
+* Середні тони: світлі й середні відтінки. Найщільніший колір не змінюється.
+* Частка в сірому: прибирає кольоровий відтінок сірого.
++ Після налаштування надрукуйте аркуш для перевірки й зніміть його. Другий знімок уточнить результат.
++ Поставили новий картридж або інший папір: налаштуйте знову.
+! Забиті сопла налаштуванням не виправити. Спершу потрібне чищення.
+de|Farbe nach Foto
+Findet die Menge jeder Farbe für Ihren Drucker, die Patrone und das Papier.
+* Sättigung: wie viel Tinte auf das Blatt kommt. 100 % ist der Werkswert.
+* Mitteltöne: helle und mittlere Töne. Die kräftigste Farbe bleibt gleich.
+* Anteil im Grau: entfernt einen Farbstich aus dem Grau.
++ Drucken Sie danach das Prüfblatt und fotografieren Sie es. Ein zweites Foto macht das Ergebnis genauer.
++ Mit neuer Patrone oder anderem Papier bitte neu einstellen.
+! Verstopfte Düsen lassen sich so nicht beheben. Zuerst reinigen.

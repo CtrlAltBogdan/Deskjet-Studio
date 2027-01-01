@@ -3,8 +3,8 @@
 <plist version="1.0"><dict>
 <key>CFBundleName</key><string>Deskjet Studio</string>
 <key>CFBundleIdentifier</key><string>local.deskjet.studio980</string>
-<key>CFBundleVersion</key><string>7</string>
-<key>CFBundleShortVersionString</key><string>0.12.0</string>
+<key>CFBundleVersion</key><string>8</string>
+<key>CFBundleShortVersionString</key><string>0.13.0</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleIconFile</key><string>Studio</string>
 <key>CFBundleExecutable</key><string>DeskjetStudio</string>

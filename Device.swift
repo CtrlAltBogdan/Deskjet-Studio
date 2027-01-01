@@ -133,6 +133,8 @@ struct Settings: Codable, Equatable {
   // Optional so that profiles saved by earlier versions still load.
   /// 1 = HPLIP PCL3GUI, otherwise Gutenprint.
   var engine: Int?, photoW: Double?, photoH: Double?
+  /// Test sheets show the cartridges as they are, without the saved colour setting.
+  var raw: Bool?
   var native: Bool { engine == 1 }
   func get(_ k: String) -> String { options[k] ?? driver.defaults[k] ?? "" }
   mutating func preset(_ i: Int) {
@@ -153,6 +155,7 @@ struct Settings: Codable, Equatable {
     options = driver.valid(p)
     icc = ""
     engine = nil
+    raw = nil
   }
 }
 

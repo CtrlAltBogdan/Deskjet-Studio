@@ -4,14 +4,14 @@ import UserNotifications
 
 let sections = [
   "Print", "Queue", "Cartridges", "Print defects", "Paper feed", "Diagnostics", "Composition",
-  "Envelopes", "Engineering", "Letters",
+  "Envelopes", "Engineering", "Letters", "Colours",
 ]
 let symbols = [
   "printer", "list.bullet.rectangle", "drop", "chart.bar.xaxis", "doc.on.doc", "waveform.path.ecg",
-  "doc.badge.plus", "envelope", "wrench.and.screwdriver", "doc.text",
+  "doc.badge.plus", "envelope", "wrench.and.screwdriver", "doc.text", "paintpalette",
 ]
 /// Order on screen. The numbers stay fixed because other screens refer to them.
-let areas = [("Documents", [0, 1]), ("Write", [9, 7, 6]), ("Printer", [2, 3, 4, 5, 8])]
+let areas = [("Documents", [0, 1]), ("Write", [9, 7, 6]), ("Printer", [2, 10, 3, 4, 5, 8])]
 @main struct Studio: App {
   @StateObject var m = Center()
   @Environment(\.openWindow) var window
@@ -199,6 +199,7 @@ struct Root: View {
           case 7: EnvelopeView(m: m, desk: m.desk)
           case 8: Engineer(m: m)
           case 9: LetterView(m: m, desk: m.desk)
+          case 10: ColourView(m: m, desk: m.colour)
           default: PrintView(m: m)
           }
         }.frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -391,6 +392,14 @@ struct PrintView: View {
               } label: {
                 Asked(t("Color Model"), "colour")
               }.pickerStyle(.segmented)
+            }
+            if Tones.current.media[m.prefs.get("MediaType")] != nil {
+              Toggle(
+                isOn: Binding(
+                  get: { m.prefs.tone != nil }, set: { m.prefs.raw = $0 ? nil : true })
+              ) {
+                Asked(t("Colour by photo"), "tone")
+              }.disabled(m.prefs.native || m.prefs.get("ColorModel") != "RGB" || !Tones.current.on)
             }
             Picker(selection: $m.profile) {
               ForEach(presets.indices, id: \.self) { i in Text(t(presets[i])).tag(i) }

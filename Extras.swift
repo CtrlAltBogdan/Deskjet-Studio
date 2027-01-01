@@ -80,6 +80,8 @@ extension Center {
           prefs.options["Stp" + ["Cyan", "Magenta", "Yellow", "Black"][j] + "Density"] = "0"
         }
       }
+      prefs.raw = true
+      files[0].test = true
       render()
     } catch { alert(error.localizedDescription) }
   }

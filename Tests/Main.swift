@@ -10,6 +10,7 @@ import UniformTypeIdentifiers
     Store.folder = FileManager.default.temporaryDirectory.appendingPathComponent("deskjet-test-\(UUID().uuidString)")
     defer { try? FileManager.default.removeItem(at: Store.folder) }
     if CommandLine.arguments.contains("letters") { return try writing() }
+    if let i = CommandLine.arguments.firstIndex(of: "colour") { return try colours(CommandLine.arguments[i + 1]) }
     let dev = Device("S:00808080800010002C110004EC2080041;")
     precondition(dev.code == 1000 && dev.pens[1]?.level == 78 && dev.pens[2]?.level == 65)
     precondition(Device("S:008080808000100E0;").code == 1014)

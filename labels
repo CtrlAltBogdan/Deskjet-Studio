@@ -704,3 +704,61 @@ GCR Lower Bound|GCR lower bound|GCR, нижняя граница|GCR, нижня
 GCR Lower Bound Fine Adjustment|GCR lower bound, fine|GCR, нижняя граница, точно|GCR, нижня межа, точно|GCR-Untergrenze, fein
 GCR Upper Bound|GCR upper bound|GCR, верхняя граница|GCR, верхня межа|GCR-Obergrenze
 GCR Upper Bound Fine Adjustment|GCR upper bound, fine|GCR, верхняя граница, точно|GCR, верхня межа, точно|GCR-Obergrenze, fein
+Colours|Colour|Цвет|Колір|Farbe
+Colour sheet|Colour sheet|Цветной лист|Кольоровий аркуш|Farbblatt
+Top|top|верх|верх|oben
+Mixed colours|Mixed colours|Составные цвета|Змішані кольори|Mischfarben
+Rainbow|Rainbow|Радуга|Веселка|Regenbogen
+Skin tones|Skin tones|Телесные|Тілесні|Hauttöne
+Pastel|Pastel|Пастельные|Пастельні|Pastell
+Grey scale|Grey scale|Серая шкала|Сіра шкала|Graustufen
+Inks|Inks and mixes|Краски и смеси|Фарби та суміші|Farben und Mischungen
+Colour lead|Tune colours from a photo|Настройка цвета по фото|Налаштування кольору за фото|Farben nach Foto einstellen
+Colour how|The app finds the sheet in the photo, evens out the light, compares the colours with the original and picks the amount of every ink.|Приложение находит лист на снимке, выравнивает свет, сравнивает цвета с оригиналом и подбирает количество каждой краски.|Програма знаходить аркуш на знімку, вирівнює світло, порівнює кольори з оригіналом і добирає кількість кожної фарби.|Die App findet das Blatt im Foto, gleicht das Licht aus, vergleicht die Farben mit dem Original und bestimmt die Menge jeder Farbe.
+Use colour setting|Use the setting when printing|Применять настройку при печати|Застосовувати налаштування під час друку|Einstellung beim Drucken verwenden
+Saved setting|Saved setting|Сохранённая настройка|Збережене налаштування|Gespeicherte Einstellung
+Without setting|No setting|Без настройки|Без налаштування|Ohne Einstellung
+With setting|Saved setting|С настройкой|З налаштуванням|Mit Einstellung
+Colour step 1|1. The sheet|1. Лист|1. Аркуш|1. Das Blatt
+Colour sheet note|You need one printed colour sheet. If you already have the full colour page printed without a setting, take a photo of it. The buttons open a sheet in the print menu, it starts only with “Print”.|Нужен один напечатанный цветной лист. Если полная цветная страница без настройки уже есть, снимайте её. Кнопки открывают лист в меню печати. Печать начнётся только по кнопке «Печать».|Потрібен один надрукований кольоровий аркуш. Якщо повна кольорова сторінка без налаштування вже є, знімайте її. Кнопки відкривають аркуш у меню друку. Друк почнеться лише кнопкою «Друк».|Sie brauchen ein gedrucktes Farbblatt. Ist die volle Farbseite ohne Einstellung schon gedruckt, fotografieren Sie diese. Die Tasten öffnen das Blatt im Druckmenü, gedruckt wird erst mit „Drucken“.
+Open sheet|Open sheet|Открыть лист|Відкрити аркуш|Blatt öffnen
+Open check sheet|Open check sheet with the setting|Открыть лист для проверки настройки|Відкрити аркуш для перевірки налаштування|Prüfblatt mit Einstellung öffnen
+Colour step 2|2. The photo|2. Фото|2. Фото|2. Das Foto
+Photo tip light|Daylight at a window, no shadow on the sheet|Дневной свет у окна, без тени на листе|Денне світло біля вікна, без тіні на аркуші|Tageslicht am Fenster, kein Schatten auf dem Blatt
+Photo tip flash|No flash, no filters|Без вспышки и фильтров|Без спалаху та фільтрів|Ohne Blitz und Filter
+Photo tip frame|The whole sheet in the frame, phone parallel to it|Весь лист в кадре, телефон параллельно листу|Увесь аркуш у кадрі, телефон паралельно аркушу|Ganzes Blatt im Bild, Telefon parallel dazu
+Sheet printed|The sheet was printed|Лист напечатан|Аркуш надруковано|Das Blatt wurde gedruckt
+Choose photo|Choose or drop a photo|Выберите или перетащите фото|Виберіть або перетягніть фото|Foto auswählen oder hierher ziehen
+Another photo|Another photo|Другое фото|Інше фото|Anderes Foto
+Finding sheet|Looking for the sheet|Ищу лист на фото|Шукаю аркуш на фото|Blatt wird gesucht
+Trying settings|Trying settings in the driver, nothing is printed|Пробую настройки в драйвере, печати нет|Пробую налаштування в драйвері, друку немає|Einstellungen werden im Treiber probiert, ohne Druck
+Photo small|The photo is too small. It needs at least 500 pixels on the short side.|Фото слишком маленькое. Нужно хотя бы 500 пикселей по короткой стороне.|Фото замале. Потрібно щонайменше 500 пікселів за короткою стороною.|Das Foto ist zu klein. Die kurze Seite braucht mindestens 500 Pixel.
+Photo no sheet|The colour sheet was not found in the photo. Take it again: the whole sheet, straight from above.|Цветной лист на фото не найден. Снимите ещё раз: весь лист, прямо сверху.|Кольоровий аркуш на фото не знайдено. Зніміть ще раз: увесь аркуш, просто зверху.|Das Farbblatt wurde im Foto nicht gefunden. Bitte noch einmal: ganzes Blatt, gerade von oben.
+Photo cut|Part of the sheet is outside the photo.|Часть листа не попала в кадр.|Частина аркуша не потрапила в кадр.|Ein Teil des Blatts fehlt im Foto.
+Photo unclear|The colours in the photo do not match a print of this sheet.|Цвета на фото не похожи на отпечаток этого листа.|Кольори на фото не схожі на відбиток цього аркуша.|Die Farben im Foto passen nicht zu einem Druck dieses Blatts.
+Photo shade|The light is uneven. A photo without shadow gives a better result.|Свет неровный. Снимок без тени даст более точный результат.|Світло нерівномірне. Знімок без тіні дасть точніший результат.|Das Licht ist ungleichmäßig. Ohne Schatten wird das Ergebnis genauer.
+Photo burnt|The paper is overexposed. Make the photo a little darker.|Бумага пересвечена. Сделайте снимок чуть темнее.|Папір пересвічений. Зробіть знімок трохи темнішим.|Das Papier ist überbelichtet. Machen Sie das Foto etwas dunkler.
+Photo soft|The photo is blurred or the sheet is bent.|Снимок смазан или лист изогнут.|Знімок розмитий або аркуш вигнутий.|Das Foto ist unscharf oder das Blatt gewölbt.
+Colour result|Result|Результат|Результат|Ergebnis
+Ink missing|Hardly any print from:|Почти не печатает:|Майже не друкує:|Druckt kaum:
+Ink missing note|A setting does not help here. Clean the cartridge first.|Настройка тут не поможет. Сначала прочистите картридж.|Налаштування тут не допоможе. Спершу прочистьте картридж.|Eine Einstellung hilft hier nicht. Reinigen Sie zuerst die Patrone.
+Now|Now|Сейчас|Зараз|Jetzt
+Expected|Expected|Ожидается|Очікується|Erwartet
+On screen|On screen|На экране|На екрані|Bildschirm
+Strip note|“Expected” is a calculation. Ordinary paper never reaches the brightest screen colours.|«Ожидается» это расчёт. Самых ярких цветов экрана обычная бумага не даёт.|«Очікується» це розрахунок. Найяскравіших кольорів екрана звичайний папір не дає.|„Erwartet“ ist berechnet. Die kräftigsten Bildschirmfarben erreicht normales Papier nicht.
+Colour distance|Difference from the original, lower is better|Отличие от оригинала, меньше лучше|Відмінність від оригіналу, менше краще|Abstand zum Original, kleiner ist besser
+Character|Colours|Характер цвета|Характер кольору|Farbcharakter
+Natural|Natural|Естественный|Природний|Natürlich
+Vivid|Vivid|Насыщенный|Насичений|Kräftig
+Ink C|Cyan|Голубой|Блакитний|Cyan
+Ink M|Magenta|Пурпурный|Пурпуровий|Magenta
+Ink Y|Yellow|Жёлтый|Жовтий|Gelb
+Ink K|Black|Чёрный|Чорний|Schwarz
+Ink strength|Saturation|Насыщенность|Насиченість|Sättigung
+Ink middle|Middle tones|Средние тона|Середні тони|Mitteltöne
+Grey share|Share in grey|Доля в сером|Частка в сірому|Anteil im Grau
+Colour step 3|3. Ink amounts|3. Краски|3. Фарби|3. Farbmengen
+Save setting|Save setting|Сохранить настройку|Зберегти налаштування|Einstellung speichern
+Factory colours|Factory colours|Заводские цвета|Заводські кольори|Werksfarben
+Colour limits|The setting applies to colour printing through Gutenprint on this paper type. Black and white and two-sided printing through HPLIP stay unchanged. Ink and firmware in the cartridge are not touched.|Настройка действует для цветной печати через Gutenprint на этом типе бумаги. Чёрно-белая печать и двусторонняя через HPLIP не меняются. Сам картридж и прошивка не затрагиваются.|Налаштування діє для кольорового друку через Gutenprint на цьому типі паперу. Чорно-білий друк і двосторонній через HPLIP не змінюються. Сам картридж і прошивка не зачіпаються.|Die Einstellung gilt für Farbdruck über Gutenprint auf diesem Papiertyp. Schwarzweiß und beidseitiger Druck über HPLIP bleiben gleich. Patrone und Firmware werden nicht verändert.
+Colour by photo|Colour by photo|Цвет по фото|Колір за фото|Farbe nach Foto
